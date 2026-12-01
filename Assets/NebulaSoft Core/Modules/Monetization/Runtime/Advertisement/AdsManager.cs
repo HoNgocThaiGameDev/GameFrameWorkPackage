@@ -9,17 +9,25 @@ namespace NebulaSoft
     public struct BannerLayoutInfo
     {
         public static readonly BannerLayoutInfo Hidden = new BannerLayoutInfo(AdProvider.Disable, false, Vector2Int.zero, 0);
+        /// <summary>Legacy enum. Providers outside the enum (AdsKit networks, new SDKs) map to an
+        /// approximate value; use <see cref="ProviderId"/> instead.</summary>
         public AdProvider Provider { get; }
+        /// <summary>Provider or network id reported by the ads provider, e.g. "AdMob", "AdsKit". Null when hidden.</summary>
+        public string ProviderId { get; }
         public bool IsVisible { get; }
         public Vector2Int PixelSize { get; }
         public float TopEdge { get; }
         public float Height => IsVisible ? PixelSize.y : 0;
         public BannerLayoutInfo(AdProvider provider, bool isVisible, Vector2Int pixelSize, float topEdge)
+            : this(provider, isVisible, pixelSize, topEdge, provider == AdProvider.Disable ? null : provider.ToString()) { }
+
+        public BannerLayoutInfo(AdProvider provider, bool isVisible, Vector2Int pixelSize, float topEdge, string providerId)
         {
             Provider = provider;
             IsVisible = isVisible && pixelSize.x > 0 && pixelSize.y > 0;
             PixelSize = IsVisible ? pixelSize : Vector2Int.zero;
             TopEdge = IsVisible ? Mathf.Max(pixelSize.y, topEdge) : 0;
+            ProviderId = IsVisible ? providerId : null;
         }
     }
 
@@ -47,6 +55,12 @@ namespace NebulaSoft
         public static event Action<string, bool> AnalyticsRequested;
         public static event AdsModuleCallback AdProviderInitialized;
         public static event AdsEventsCallback AdLoaded, AdDisplayed, AdClosed;
+        /// <summary>Every ad event from the active provider, with the provider id as a string and the
+        /// placement. Use this instead of the enum-based events for providers outside <see cref="AdProvider"/>.</summary>
+        public static event Action<AdEvent> AdEventReceived;
+
+        /// <summary>Id of the active ads provider (<c>IAdsProvider.Id</c>), or null before the module is configured.</summary>
+        public static string ActiveProviderId => module != null ? module.ProviderId : null;
         public static AdsBoolCallback InterstitialConditions;
         public static AdsBoolCallback RewardedVideoConditions;
 
@@ -216,6 +230,7 @@ namespace NebulaSoft
         }
         private static void OnAdEvent(AdEvent value)
         {
+            AdEventReceived?.Invoke(value);
             var provider = Provider(value.ProviderId);
             var format = (AdType)value.Format;
             if (value.Kind == AdEventKind.Loaded) AdLoaded?.Invoke(provider, format);
@@ -225,7 +240,7 @@ namespace NebulaSoft
         }
         private static void OnBanner(BannerInfo info)
         {
-            BannerLayout = info.IsVisible ? new BannerLayoutInfo(Provider(info.ProviderId), true, new Vector2Int(info.Width, info.Height), info.TopEdge) : BannerLayoutInfo.Hidden;
+            BannerLayout = info.IsVisible ? new BannerLayoutInfo(Provider(info.ProviderId), true, new Vector2Int(info.Width, info.Height), info.TopEdge, info.ProviderId) : BannerLayoutInfo.Hidden;
             BannerLayoutChanged?.Invoke(BannerLayout);
         }
         public static bool IsModuleEnabled(AdProvider provider) => configuration != null && configuration.IsEnabled &&
@@ -268,7 +283,7 @@ namespace NebulaSoft
             Configured = null; Initialized = null; ForcedAdDisabled = null; NoAdsEntitlementChanged = null;
             RewardedVideoRewarded = null; BannerLayoutChanged = null; ErrorMessageRequested = null;
             LoadingPresentationChanged = null; AnalyticsRequested = null;
-            AdProviderInitialized = null; AdLoaded = null; AdDisplayed = null; AdClosed = null; InterstitialConditions = null;
+            AdProviderInitialized = null; AdLoaded = null; AdDisplayed = null; AdClosed = null; InterstitialConditions = null; AdEventReceived = null;
             RewardedVideoConditions = null;
         }
         public delegate void AdsModuleCallback(AdProvider provider);

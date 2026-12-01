@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.8.0 — 2026-12-01
+
+Ads provider identity and SDK assemblies. Public APIs are kept.
+
+- `AdsManager.ActiveProviderId` and `AdsManager.AdEventReceived` expose the provider as a string id together with the full `AdEvent`, so providers outside the legacy `AdProvider` enum are reported correctly.
+- `BannerLayoutInfo.ProviderId` and a constructor overload that keeps the provider id string. The existing constructor fills it from the enum name.
+- `DefineAttribute` moved from Assembly-CSharp to `NebulaSoft.Foundation` (same namespace and GUID) so an SDK adapter in its own assembly can declare its scripting define. The Define Manager already scans every assembly.
+- Docs: `docs/ads-module.md` explains how to add an ads SDK in its own assembly.
+- Tests: new `AdsProviderIdTests` (3).
+
+Validation: runtime, Editor and test assemblies compile with 0 errors. Not yet run: the Unity EditMode suite.
+
 ## 1.7.0 — 2026-12-01
 
 Consent providers: the consent platform (CMP) becomes a plug-in. Public APIs are kept; the SDKs prefab keeps working unchanged with Google UMP.

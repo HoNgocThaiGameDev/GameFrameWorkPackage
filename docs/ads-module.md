@@ -96,6 +96,17 @@ When separately adding Ads Kit:
 
 Updating the SDK should require changing this adapter/configuration translation only. Gameplay references `IAdsService` and AdPlacement assets; network selection comes from initialized SDK adapters, with no hardcoded network-name switch. Vendor files are not patched. To use another SDK, implement `IAdsProvider` and an `AdsProviderConfig` factory, then select the new configuration asset. Preserve request IDs when emitting reward/close events and release native subscriptions in Dispose.
 
+## Add an ads SDK in its own assembly
+
+An ads SDK is a provider (`IAdsProvider`, assembly `NebulaSoft.Ads.Contracts`) plus a config asset (`AdsProviderConfig`, assembly `NebulaSoft.Ads.Configuration`). Adding one needs no change to the core:
+
+1. Create a folder with an asmdef that references `NebulaSoft.Ads.Contracts`, `NebulaSoft.Ads.Configuration`, `NebulaSoft.Foundation` and the SDK's assemblies.
+2. Implement `IAdsProvider` (initialize, load, show, banner, raise `AdEvent` with the request id) and an `AdsProviderConfig` subclass whose `CreateProvider()` returns it.
+3. Declare the SDK define on the config class, for example `[Define("MODULE_MAX", "MaxSdk", "Assets/MaxSdk")]`. `DefineAttribute` lives in `NebulaSoft.Foundation` (since 1.8.0), so any assembly can use it, and the Define Manager scans all assemblies. Keep the config compiled without the define (wrap only SDK calls in `#if MODULE_MAX`) so the Define Manager can discover it and turn the define on; put SDK-only code in a second asmdef with `defineConstraints` if you prefer.
+4. Create the config asset and assign it as the provider in **Ads Module Settings**.
+
+Game code should identify providers by string: `AdEvent.ProviderId`, `BannerLayoutInfo.ProviderId`, `AdsManager.ActiveProviderId` and `AdsManager.AdEventReceived`. The `AdProvider` enum and the enum-based events remain for compatibility, but ids outside the enum map to an approximate value.
+
 ## Verification
 
 Unity 6000.3.12f1, Android build target: **77/77** selected cases passed after SDK installation, covering AdsModuleTests, AdsDummyPlayModeTests, AdsKitPlayModeTests, IAPModuleTests, SaveModuleTests and FrameworkSceneSmokeTests. Tests are under `Assets/Tests/Editor`.
