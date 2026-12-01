@@ -169,21 +169,122 @@ The core is organized under `Assets/NebulaSoft Core/Modules`. The table describe
 | **Audio** | Audio clips, music sources, sound playback, audio save state | `AudioInitModule`, `AudioController`, `MusicSource` | Central playback service; content references belong to game assets |
 | **Currency** | Currency definitions, balances, remote overrides, rewards and UI views | `CurrencyInitModule`, `CurrencyController`, `CurrencyDatabase` | General economy primitives; game features request grants/spends through it |
 | **Reward** | Extensible reward definitions, holders, previews and application helpers | `Reward`, `RewardsHolder`, registration attributes | Compose rewards for game features without hard-coding UI or store logic |
-| **Monetization** | Ads, rewarded ads, IAP products, entitlement state, privacy/consent integration | `MonetizationSettings`, `AdsManager`, `IAPManager` | Provider adapters are isolated behind framework managers and compile symbols |
+| **Monetization** | Ads, rewarded ads, IAP products, entitlement state | `MonetizationSettings`, `AdsManager`, `IAPManager`, `IAPSettings.StoreConfig`, `AdsModuleSettings` | SDKs plug in as adapters (`IAdsProvider`, `IIAPStore`) selected by config assets; static managers stay as the game-facing facade |
+| **Consent** | Startup consent (GDPR/CMP) and the privacy options entry point | `IConsentProvider`, `ConsentProviderConfig`, `UMPTaskBehavior`, `ConsentTaskBehavior`, `ConsentData` | Google UMP is one adapter; another CMP plugs in without core changes |
 | **Haptic** | Cross-platform haptic patterns, settings, priority and native wrappers | `HapticInitModule`, `Haptic` | Gameplay/UI choose feedback intent; platform wrappers implement it |
 | **Pool** | Reusable object pools and scene holders | `PoolManager`, `Pool`, `PoolGeneric` | Owns object reuse, not game-object behavior rules |
 | **Analytics** | Analytics module registration and event dispatch integration | `AnalyticsModules`, `AnalyticsController` | Provider/event plumbing; event semantics are defined by the game feature |
-| **Defines** | Attributes and tooling for conditional compile definitions | `DefineAttribute` and project symbols | Controls feature compilation; not a runtime dependency container |
+| **Defines** | Attributes and tooling for conditional compile definitions | `DefineAttribute` (in `NebulaSoft.Foundation` since 1.8.0) and project symbols | Controls feature compilation; any assembly, including an SDK adapter assembly, can declare a define |
 | **Skins** | Shared skin-selection extension point used by game data | `SkinController` and game-specific skin databases | The template's concrete level skins live under `Project Files/Data/Skins` |
 | **Inspector** | Custom inspector styles and editor presentation support | Core inspector assemblies/settings | Editor-only tooling; no runtime gameplay dependency |
 
 ## IAP module
 
-IAP can be configured through **Project Init Settings → Monetization/IAP** with a standalone **IAP Settings** asset. Add products using stable string keys and select them on the existing **IAPRewardsHolder** prefab component; new products do not require editing an enum. See [IAP module setup and migration](docs/iap-module.md).
+IAP can be configured through **Project Init Settings → Monetization/IAP** with a standalone **IAP Settings** asset. Add products using stable string keys and select them on the existing **IAPRewardsHolder** prefab component; new products do not require editing an enum.
+
+Since 1.6.0 the store is a plug-in. `IAPManager` talks to one port, `IIAPStore`, through `IAPStoreWrapper`, which owns the framework rules (grant and save before confirming, deduplication, redelivery, restore without re-granting). Pick the store with **IAP Settings → Store Config**, or pass one from code with `IAPManager.Init(settings, store)`. An empty Store Config keeps the previous define-based selection (Unity IAP with `MODULE_IAP`, otherwise the dummy store). See [IAP module setup and migration](docs/iap-module.md).
 
 ## Ads module
 
-Configure **Project Init Settings → Monetization/Ads** using **AdsModuleSettings**, an **AdsCatalog**, placement assets and a provider configuration. Gameplay uses `IAdsService`; SDK translation, existing No Ads save state and game UI each have their own boundary. Ads Kit 2.3.0 with AdMob 11.0.0 is installed and configured with test IDs; Dummy remains available as another provider. See [Ads module setup and migration](docs/ads-module.md).
+Configure **Project Init Settings → Monetization/Ads** using **AdsModuleSettings**, an **AdsCatalog**, placement assets and a provider configuration. Gameplay uses `IAdsService`; SDK translation, existing No Ads save state and game UI each have their own boundary. Ads Kit 2.3.0 with AdMob 11.0.0 is installed and configured with test IDs; Dummy remains available as another provider. Identify providers by string (`AdsManager.ActiveProviderId`, `AdsManager.AdEventReceived`, `BannerLayoutInfo.ProviderId`); the `AdProvider` enum is kept for compatibility. See [Ads module setup and migration](docs/ads-module.md).
+
+## Consent module
+
+Startup consent runs as an SDK loading task before ads start. The task and `ConsentData` only use `IConsentProvider`; Google UMP (`UmpConsentProvider`) is the default adapter and the SDKs prefab keeps `UMPTaskBehavior`. To use another CMP, implement `IConsentProvider` plus a `ConsentProviderConfig`, then replace `UMPTaskBehavior` with `ConsentTaskBehavior` on the SDKs prefab. Add a privacy settings button with `ConsentData.IsPrivacyOptionsRequired` and `ConsentData.ShowPrivacyOptions()`. See [Consent module](docs/consent-module.md).
+
+## What changed in 1.5–1.9
+
+Releases 1.5.0 to 1.9.0 fix startup, monetization, save and lives bugs, then turn the Ads, IAP and consent SDKs into plug-in adapters. Public APIs and overloads were kept, except the two unused `AdsManager` members listed under 1.9.0. Full entries, validation scope and known issues are in [CHANGELOG.md](CHANGELOG.md).
+
+| Version | Area | Summary |
+| --- | --- | --- |
+| 1.5.0 | Network, consent, IAP, Save, utilities | Configurable network probe and fixed popup; late consent answers start ads; IAP starts without ad consent and reconnects; WebGL saves with backup and blocked writes; privacy options API |
+| 1.5.1 | Lives | Correct refill after a long background pause; clock-back protection; refill timer after `OverrideMaxLivesCount`; reload after cloud restore |
+| 1.6.0 | IAP | Store port `IIAPStore`, store selection by asset, `SimulatedIAPStore`, store tests without reflection |
+| 1.7.0 | Consent | Consent port `IConsentProvider`; UMP becomes an adapter; `ConsentTaskBehavior` for any CMP |
+| 1.8.0 | Ads | String provider ids on the `AdsManager` facade; `DefineAttribute` moved to `NebulaSoft.Foundation` |
+| 1.9.0 | Ads | Removed legacy containers and two `AdsManager` members with no remaining references |
+
+### Architecture after 1.9
+
+Ads, IAP and consent follow one shape: a static facade for game code, a service that owns the shared rules, a port interface, and SDK adapters created by a ScriptableObject config. Adding an SDK means adding an adapter and a config asset; the core does not change. No dependency-injection container is used: services receive their dependencies through constructors, and tests pass fakes the same way.
+
+| Layer | Ads | IAP | Consent |
+| --- | --- | --- | --- |
+| Facade used by game code | `AdsManager` | `IAPManager` | `ConsentData` |
+| Shared rules | `AdsService` | `IAPStoreWrapper` | `ConsentLoadingTask` |
+| Port (contracts assembly) | `IAdsProvider` (`NebulaSoft.Ads.Contracts`) | `IIAPStore` (`NebulaSoft.Purchasing.Contracts`) | `IConsentProvider` (`NebulaSoft.Consent.Contracts`) |
+| Selection | `AdsProviderConfig` in `AdsModuleSettings` | `IAPStoreConfig` in `IAPSettings.StoreConfig`, or `IAPManager.Init(settings, store)` | `ConsentProviderConfig` on `ConsentTaskBehavior`, or `UMPTaskBehavior` |
+| Adapters in the repo | AdsKit (AdMob), Dummy | `SimulatedIAPStore`; Unity IAP 4/5 still on the legacy `IAPWrapper` path | `UmpConsentProvider`, `ConsentNotRequiredProvider` |
+
+### Startup: consent, then monetization
+
+```mermaid
+flowchart TD
+    A[Consent task<br/>UMPTaskBehavior or ConsentTaskBehavior] -->|IConsentProvider| B[ATT task, iOS]
+    B --> C{SDKInitializer:<br/>every consent task resolved?}
+    C -->|yes| D[OnUserConsentReceived<br/>Ads + IAP start]
+    C -->|failed, refused or timed out| E[OnConsentUnavailable<br/>IAP only, ads off]
+    E -.->|answer arrives after the 30 s timeout| F[Late result]
+    F --> D2[OnUserConsentReceived<br/>ads start, IAP is not restarted]
+```
+
+- A consent task that times out still lets loading continue. Its answer is recorded with `LoadingTask.ReportLateResult` and `SDKInitializer` then calls `OnUserConsentReceived` once.
+- `MonetizationSDKBehavior` starts IAP in both branches; ads need consent.
+- The privacy options form changes consent at any time; `ConsentData.OnConsentUpdated` starts ads when the player grants it.
+
+### IAP: one purchase through an adapter
+
+```mermaid
+flowchart TD
+    A[IAPManager.BuyProduct<br/>purchase lock] --> B[IIAPStore.Purchase]
+    B --> C[PurchasePending<br/>paid, not confirmed]
+    C --> D[IAPStoreWrapper:<br/>grant rewards and save]
+    D -->|success| E[IIAPStore.ConfirmPurchase]
+    D -->|reward or save failed| F[Order stays unconfirmed]
+    F -.->|store delivers it again on next Initialize| C
+```
+
+- Grants are deduplicated by `SHA-256(transactionId) + ":" + storeProductId`, the same identity the Unity IAP 5 wrapper uses.
+- Restored purchases only restore entitlements (`RestoreReward`) of non-consumables; they never grant rewards again.
+- Store selection order: store passed to `IAPManager.Init(settings, store)` → `IAPSettings.StoreConfig` → previous define-based selection.
+- After a failed connection (offline launch), `IAPReconnectAgent` retries after 10, 10, 20, 40, 80 s, then every 120 s, and immediately when the app regains focus. It never interrupts a purchase or restore.
+
+### Add an SDK
+
+| SDK type | Implement | Select it with | Guide |
+| --- | --- | --- | --- |
+| Ads network or mediation (AppLovin MAX, LevelPlay, ...) | `IAdsProvider` + `AdsProviderConfig` | Provider field of **AdsModuleSettings** | [docs/ads-module.md](docs/ads-module.md) |
+| Store or purchasing SDK (RevenueCat, native store, ...) | `IIAPStore` + `IAPStoreConfig` | **IAP Settings → Store Config** | [docs/iap-module.md](docs/iap-module.md) |
+| Consent platform (MAX CMP, IronSource, custom form) | `IConsentProvider` + `ConsentProviderConfig` | `ConsentTaskBehavior` on the SDKs prefab | [docs/consent-module.md](docs/consent-module.md) |
+
+Put each adapter in its own folder and asmdef that references the matching contracts assembly and the SDK. Declare the SDK's scripting define on the config class with `[Define("MODULE_X", "Sdk.Type", "Assets/SdkFolder")]`, and keep the config compiled without the define so the Define Manager can find it.
+
+### Other fixes
+
+**Network check (1.5.0).** The probe defaults to `https://www.gstatic.com/generate_204` and can be changed with `NetworkCheckInitModule.probeUrl` or `NetworkConnection.SetProbeUrl` (HTTPS only). WebGL builds probe the page origin to avoid CORS failures. Set your own probe URL for markets where Google domains are blocked. `NetworkCheckPopup` resets its loading state after a successful retry, appears immediately when there is no network, and restores `Time.timeScale` only when it paused the game.
+
+**WebGL save (1.5.0).** Browser saves use the native versioned envelope (`LastExitTime` and version checks included) and keep a `.bak` copy. When both copies are damaged, writes are blocked instead of starting an empty save. Every `localStorage` call is guarded: blocked storage (sandboxed iframes, private mode, full quota) keeps progress for the session instead of crashing. Saves from earlier releases still load and keys stay `prefix_save`. Set a unique **WebGL Prefix** in the Save Controller module before release; the framework warns while it is still `gameName`. `IWebSaveStorage` lets a game route web saves to another backend.
+
+**Lives (1.5.1).**
+
+- A long background pause restores every earned life, the same as reopening the game.
+- Moving the device clock back no longer extends infinite lives or pushes the next life more than one period away.
+- `OverrideMaxLivesCount` starts the refill timer.
+- Infinite mode that expires while the game is closed refills lives.
+- `LivesSystem.ReloadFromSave()` is called after a Firebase cloud restore.
+- New helpers: `CalculateRestoredLives` and `ClampRemaining`.
+
+**Utilities (1.5.0).** `SetRandomSign` returns the value with a random sign; zero stays zero.
+
+### Upgrade checklist for a game on 1.4.x
+
+1. Pull the release and let Unity reimport. Script GUIDs of moved files were kept, so existing assets keep their references.
+2. Run the full EditMode suite in **Test Runner**. The new tests are listed under [Tests and validation](#tests-and-validation).
+3. Set a unique WebGL save prefix if you ship WebGL.
+4. Add a privacy settings button that calls `ConsentData.ShowPrivacyOptions()` when `ConsentData.IsPrivacyOptionsRequired` is true (EEA players).
+5. If code called `AdsManager.GetAdProvider` or `AdsManager.IsModuleInititalized`, use `AdsManager.Service.Status` or `AdsManager.ActiveProviderId`.
+6. On a device, check: consent form with UMP debug geography set to EEA; answering it after 30 seconds; an offline launch followed by a purchase once online; a long background pause with missing lives.
 
 ## Reference-game modules
 
@@ -249,7 +350,7 @@ Use this pattern when building a new capability:
 
 ## Tests and validation
 
-Current EditMode tests cover areas including coin-safe progress, Firebase progress/name registry behavior, network connection behavior, quest rotation, and the IAP module. Run them in Unity Test Runner after changing framework logic or configuration that affects those systems.
+Current EditMode tests cover areas including coin-safe progress, Firebase progress/name registry behavior, network connection behavior, quest rotation, and the IAP module. Releases 1.5–1.9 added `WebGLSaveWrapperTests`, `SDKConsentTests`, `ConsentProviderTests`, `IAPStorePortTests`, `LivesSystemTests`, `AdsProviderIdTests` and `CoreExtensionsTests`, and extended `IAPModuleTests`, `NetworkConnectionTests` and `SaveModuleTests`. These additions were compiled outside the Editor but have not yet been run in the Unity Test Runner. Run them in Unity Test Runner after changing framework logic or configuration that affects those systems.
 
 Before publishing changes, verify:
 
