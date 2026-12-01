@@ -603,6 +603,11 @@ namespace NebulaSoft
                 return false;
             }
 
+            // Systems that keep runtime state must re-read their restored save objects; otherwise
+            // their next Flush writes the pre-restore state back over the cloud values.
+            if (cloudProgress.FrameworkSave != null && LivesSystem.IsInitialized)
+                LivesSystem.ReloadFromSave();
+
             PlayerProfileSave profile = GetLocalProfile();
             profile.FirebaseUid = cloudProgress.Uid;
             if (cloudProgress.HasProfile)

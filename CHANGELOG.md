@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.5.1 — 2026-12-01
+
+Lives fixes. Public APIs are kept; new members are additive.
+
+- A long background pause now restores every life earned during the pause, the same as closing and reopening the game. Previously the refill timer restarted from "now" and granted a single life.
+- Moving the device clock back no longer extends infinite lives (offline or while running) and no longer pushes the next life more than one refill period away. `LivesSave` stores the remaining infinite time (`InfiniteLivesRemainingSeconds`, `-1` for saves from earlier releases).
+- `OverrideMaxLivesCount` starts or stops the refill timer and marks the save dirty, so a raised maximum refills on its own.
+- Infinite mode that expires while the game is closed refills lives, matching expiry during play.
+- Add `LivesSystem.ReloadFromSave` and `LivesSystem.IsInitialized`. The Firebase cloud restore calls it so restored lives are no longer overwritten by the pre-restore in-memory state.
+- `GetFormatedTime` shows durations of a day or more as total hours (`26:03:04`) instead of dropping the days.
+- Add public helpers `LivesSystem.CalculateRestoredLives` and `LivesSystem.ClampRemaining`, used by startup and the running timers.
+- Tests: new `LivesSystemTests` (7).
+
+Validation: runtime, Editor and test assemblies compile with 0 errors; the refill, clock and formatting checks passed 15/15 outside Unity. Not yet run: the Unity EditMode suite and an on-device background/clock-change check.
+
 ## 1.5.0 — 2026-12-01
 
 Fix-focused release. Public APIs and overloads are kept; every change below is additive or a behavior fix.

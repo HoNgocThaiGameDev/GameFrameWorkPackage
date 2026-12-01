@@ -33,6 +33,8 @@ namespace NebulaSoft
 
         public static LivesData Data { get; private set; }
 
+        public static bool IsInitialized => Status != null && save != null;
+
         public static event StatusChangedDelegate StatusChanged;
 
         public static void Init(LivesData livesData)
@@ -83,73 +85,39 @@ namespace NebulaSoft
             if (save.InfiniteLives)
             {
                 DateTime date = DateTime.FromBinary(save.InfiniteLivesDateBinary).ToUniversalTime();
-                if (date > Clock.UtcNow)
+                // Remaining time can only shrink while the game is closed. A larger value means
+                // the device clock was moved back, so the saved remaining time is used instead.
+                TimeSpan savedRemaining = save.InfiniteLivesRemainingSeconds >= 0
+                    ? TimeSpan.FromSeconds(save.InfiniteLivesRemainingSeconds)
+                    : TimeSpan.MaxValue;
+                TimeSpan span = ClampRemaining(date, Clock.UtcNow, savedRemaining);
+                if (span > TimeSpan.Zero)
                 {
-                    TimeSpan span = date - Clock.UtcNow;
-
                     EnableInfiniteMode(span.TotalSeconds);
                 }
                 else
                 {
                     Status.SetInfiniteModeState(false);
+
+                    // Same outcome as infinite mode ending while the game is running.
+                    if (Lives < MaxLivesCount)
+                        Lives = MaxLivesCount;
                 }
             }
 
             if (!Status.InfiniteMode && Lives < MaxLivesCount)
             {
                 DateTime lastSavedDate = DateTime.FromBinary(save.NewLifeDateBinary).ToUniversalTime();
-                TimeSpan offlineTime = Clock.UtcNow - lastSavedDate;
 
-                // Check if the NewLifeDate is in the future
-                if (offlineTime < TimeSpan.Zero)
+                Lives = CalculateRestoredLives(Lives, MaxLivesCount, lastSavedDate, Clock.UtcNow, OneLifeSpan, out DateTime nextLifeDate);
+
+                if (Lives < MaxLivesCount)
                 {
-                    // NewLifeDate is in the future, set the new life date to lastSavedDate
-                    Status.SetNewLifeDate(lastSavedDate);
+                    Status.SetNewLifeDate(nextLifeDate);
                     Status.SetNewLifeTimerState(true);
 
                     // Start the coroutine to handle the life restoration process
                     newLifeCoroutine = Tween.InvokeCoroutine(LivesCoroutine());
-                }
-                else
-                {
-                    // NewLifeDate has already passed, add one life for reaching the NewLifeDate
-                    Lives = Mathf.Clamp(Lives + 1, 0, MaxLivesCount);
-
-                    // Check if lives are still not full
-                    if (Lives < MaxLivesCount)
-                    {
-                        // Calculate additional lives that can be added based on the offline time
-                        int additionalLives = Math.Max(0, (int)(offlineTime.TotalSeconds / OneLifeSpan.TotalSeconds));
-
-                        if (additionalLives > 0)
-                        {
-                            // Add the additional lives
-                            Lives = Mathf.Clamp(Lives + additionalLives, 0, MaxLivesCount);
-
-                            // Check if lives are still not full
-                            if (Lives < MaxLivesCount)
-                            {
-                                // Calculate the remaining time for the next life
-                                TimeSpan remainingTime = TimeSpan.FromSeconds(OneLifeSpan.TotalSeconds - (offlineTime.TotalSeconds % OneLifeSpan.TotalSeconds));
-
-                                // Set the new life date and start the timer
-                                Status.SetNewLifeDate(Clock.UtcNow + remainingTime);
-                                Status.SetNewLifeTimerState(true);
-
-                                // Start the coroutine to handle the life restoration process
-                                newLifeCoroutine = Tween.InvokeCoroutine(LivesCoroutine());
-                            }
-                        }
-                        else
-                        {
-                            // If no additional lives can be added, set the new life date based on the remaining time
-                            Status.SetNewLifeDate(Clock.UtcNow + TimeSpan.FromSeconds(OneLifeSpan.TotalSeconds - offlineTime.TotalSeconds));
-                            Status.SetNewLifeTimerState(true);
-
-                            // Start the coroutine to handle the life restoration process
-                            newLifeCoroutine = Tween.InvokeCoroutine(LivesCoroutine());
-                        }
-                    }
                 }
             }
 
@@ -266,7 +234,9 @@ namespace NebulaSoft
 
             Status.RequestUpdate();
 
-            UpdateStatus();
+            // Starts the refill timer when the new maximum is above the current lives (and stops
+            // it when lives are now full), then saves and notifies listeners.
+            UpdateNewLife();
         }
 
         public static void EnableInfiniteMode(double seconds)
@@ -313,7 +283,14 @@ namespace NebulaSoft
             WaitForSecondsRealtime wait = new WaitForSecondsRealtime(0.25f);
             while (Clock.UtcNow < Status.InfiniteModeDate)
             {
-                TimeSpan time = Status.InfiniteModeDate - Clock.UtcNow;
+                DateTime utcNow = Clock.UtcNow;
+
+                // The remaining time only grows through EnableInfiniteMode. A jump here means the
+                // device clock moved back; keep the previous remaining time instead.
+                if (Status.InfiniteModeDate - utcNow > Status.InfiniteModeTime)
+                    Status.SetInfiniteModeDate(utcNow + Status.InfiniteModeTime);
+
+                TimeSpan time = Status.InfiniteModeDate - utcNow;
 
                 Status.SetInfiniteModeTime(time);
 
@@ -342,27 +319,21 @@ namespace NebulaSoft
 
             while (Lives < MaxLivesCount)
             {
-                TimeSpan timespan = Clock.UtcNow - Status.NewLifeDate;
+                DateTime utcNow = Clock.UtcNow;
 
-                Status.SetNewLifeTime(timespan);
+                // Counts every life earned since the scheduled date, so a long background pause
+                // restores the same lives as closing and reopening the game.
+                int restoredLives = CalculateRestoredLives(Lives, MaxLivesCount, Status.NewLifeDate, utcNow, OneLifeSpan, out DateTime nextLifeDate);
+                if (restoredLives != Lives)
+                    Lives = restoredLives;
 
-                if (timespan.Ticks > 0)
-                {
-                    Lives++;
+                if (Lives >= MaxLivesCount)
+                    break;
 
-                    if(Lives < MaxLivesCount)
-                    {
-                        Status.SetNewLifeDate(Clock.UtcNow + OneLifeSpan);
+                if (nextLifeDate != Status.NewLifeDate)
+                    Status.SetNewLifeDate(nextLifeDate);
 
-                        UpdateStatus();
-
-                        continue;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
+                Status.SetNewLifeTime(utcNow - Status.NewLifeDate);
 
                 UpdateStatus();
 
@@ -380,8 +351,77 @@ namespace NebulaSoft
             newLifeCoroutine = null;
         }
 
+        /// <summary>
+        /// Lives after refilling from <paramref name="newLifeDate"/> (when the next life is due) up to
+        /// <paramref name="utcNow"/>. <paramref name="nextLifeDate"/> is when the following life is due,
+        /// or default when lives are full. A due date further away than one life (device clock moved
+        /// back) is pulled in to one life from now.
+        /// </summary>
+        public static int CalculateRestoredLives(int lives, int maxLives, DateTime newLifeDate, DateTime utcNow, TimeSpan oneLifeSpan, out DateTime nextLifeDate)
+        {
+            nextLifeDate = default;
+            if (lives >= maxLives)
+                return lives;
+
+            if (oneLifeSpan <= TimeSpan.Zero)
+                return maxLives;
+
+            if (newLifeDate - utcNow > oneLifeSpan)
+                newLifeDate = utcNow + oneLifeSpan;
+
+            if (utcNow < newLifeDate)
+            {
+                nextLifeDate = newLifeDate;
+                return lives;
+            }
+
+            long gained = 1 + (utcNow - newLifeDate).Ticks / oneLifeSpan.Ticks;
+            long restored = Math.Min((long)maxLives, lives + gained);
+            if (restored < maxLives)
+                nextLifeDate = newLifeDate + TimeSpan.FromTicks(gained * oneLifeSpan.Ticks);
+
+            return (int)restored;
+        }
+
+        /// <summary>Time left until <paramref name="endUtc"/>, never negative and never above
+        /// <paramref name="maxRemaining"/>.</summary>
+        public static TimeSpan ClampRemaining(DateTime endUtc, DateTime utcNow, TimeSpan maxRemaining)
+        {
+            TimeSpan remaining = endUtc - utcNow;
+            if (remaining < TimeSpan.Zero) return TimeSpan.Zero;
+            return remaining > maxRemaining ? maxRemaining : remaining;
+        }
+
+        /// <summary>
+        /// Rebuilds the runtime state from the save, for example after cloud progress replaced the
+        /// local lives save. Listeners stay subscribed and receive the new status.
+        /// </summary>
+        public static void ReloadFromSave()
+        {
+            if (!IsInitialized || Data == null)
+            {
+                Debug.LogWarning("[Lives]: ReloadFromSave was called before LivesSystem.Init.");
+                return;
+            }
+
+            StopCoroutines();
+            Init(Data);
+        }
+
+        private static void StopCoroutines()
+        {
+            if (infiniteModeCoroutine != null) Tween.StopCustomCoroutine(infiniteModeCoroutine);
+            if (newLifeCoroutine != null) Tween.StopCustomCoroutine(newLifeCoroutine);
+            infiniteModeCoroutine = null;
+            newLifeCoroutine = null;
+        }
+
         public static string GetFormatedTime(TimeSpan time)
         {
+            // hh only holds 0-23, so a duration of a day or more is shown in total hours.
+            if (time.TotalHours >= 24)
+                return string.Format("{0}:{1:mm\\:ss}", (int)time.TotalHours, time);
+
             if (time.Hours > 0)
                 return string.Format(TEXT_LONG_TIMESPAN_FORMAT, time);
 
@@ -399,8 +439,7 @@ namespace NebulaSoft
 
         public static void Shutdown()
         {
-            if (infiniteModeCoroutine != null) Tween.StopCustomCoroutine(infiniteModeCoroutine);
-            if (newLifeCoroutine != null) Tween.StopCustomCoroutine(newLifeCoroutine);
+            StopCoroutines();
             UnloadStatic();
         }
 

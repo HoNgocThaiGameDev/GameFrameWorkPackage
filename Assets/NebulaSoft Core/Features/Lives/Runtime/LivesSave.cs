@@ -14,6 +14,9 @@ namespace NebulaSoft
 
         public bool InfiniteLives = false;
         public long InfiniteLivesDateBinary;
+        // Infinite-mode time left at the last save; -1 when unknown (saves from earlier releases).
+        // Bounds the restored time if the device clock was moved back while the game was closed.
+        public double InfiniteLivesRemainingSeconds = -1;
 
         [NonSerialized] LivesStatus status;
 
@@ -30,6 +33,7 @@ namespace NebulaSoft
 
             InfiniteLives = status.InfiniteMode;
             InfiniteLivesDateBinary = status.InfiniteModeDate.ToBinary();
+            InfiniteLivesRemainingSeconds = status.InfiniteMode ? status.InfiniteModeTime.TotalSeconds : -1;
 
             if(status.NewLifeTimerEnabled)
             {
