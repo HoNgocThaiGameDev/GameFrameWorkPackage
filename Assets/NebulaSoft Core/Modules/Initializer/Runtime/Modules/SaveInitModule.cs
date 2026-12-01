@@ -23,11 +23,22 @@ namespace NebulaSoft
             if(wrapper is WebGLSaveWrapper)
             {
                 WebGLSaveWrapper webGLWrapper = (WebGLSaveWrapper)wrapper;
+                if (IsDefaultWebGLPrefix(webGLPrefix))
+                    Debug.LogWarning("[Save Controller]: WebGL save prefix is '" + webGLPrefix +
+                        "'. Games served from the same origin will overwrite each other's saves.");
                 webGLWrapper.Init(webGLPrefix);
             }
 #endif
 
             SaveController.Init(autoSaveDelay, cleanSaveStart);
+        }
+
+        /// <summary>The shipped placeholder prefix. Changing it after release orphans existing web saves.</summary>
+        public const string DefaultWebGLPrefix = "gameName";
+
+        public static bool IsDefaultWebGLPrefix(string prefix)
+        {
+            return string.IsNullOrWhiteSpace(prefix) || prefix == DefaultWebGLPrefix;
         }
     }
 }

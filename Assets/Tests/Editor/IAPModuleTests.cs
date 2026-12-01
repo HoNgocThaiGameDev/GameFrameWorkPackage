@@ -451,6 +451,67 @@ namespace NebulaSoft.Tests
             Assert.That(IAPManager.IsInitialized, Is.True);
         }
 
+        [Test]
+        public void Restart_IsIgnoredUntilStartupRequestsIAP()
+        {
+            ResetManager();
+            IAPManager.ConfigureModule(settings);
+            IAPManager.OnInitializationFailed("offline");
+            Assert.That(IAPManager.TryRestartInitialization(), Is.False);
+            Assert.That(IAPManager.IsInitializing, Is.False);
+        }
+
+        [UnityTest]
+        public System.Collections.IEnumerator FailedInitialization_CanReconnect_AndResetsFailureCount()
+        {
+            ResetManager();
+            IAPManager.ConfigureModule(settings);
+            IAPManager.Init(settings);
+            yield return WaitWhileInitializing();
+            Assert.That(IAPManager.IsInitialized, Is.True);
+
+            // Offline launch or store disconnect reported by the adapter.
+            IAPManager.OnInitializationFailed("offline");
+            Assert.That(IAPManager.IsInitialized, Is.False);
+            Assert.That(IAPManager.FailedInitializationAttempts, Is.EqualTo(1));
+
+            Assert.That(IAPManager.TryRestartInitialization(), Is.True);
+            Assert.That(IAPManager.TryRestartInitialization(), Is.False, "A second attempt must not start while one is running.");
+            yield return WaitWhileInitializing();
+            Assert.That(IAPManager.IsInitialized, Is.True);
+            Assert.That(IAPManager.FailedInitializationAttempts, Is.Zero);
+        }
+
+        [Test]
+        public void Restart_NeverInterruptsAnActivePurchase()
+        {
+            IAPManager.Init(settings);
+            IAPManager.OnInitializationFailed("store disconnected");
+            typeof(IAPManager).GetProperty(nameof(IAPManager.ActivePurchaseKey)).SetValue(null, "new_pack");
+            Assert.That(IAPManager.TryRestartInitialization(), Is.False);
+            IAPManager.FinishPurchase();
+            Assert.That(IAPManager.TryRestartInitialization(), Is.True);
+        }
+
+        [Test]
+        public void ReconnectDelay_BacksOffAndCapsAtTwoMinutes()
+        {
+            Assert.That(IAPManager.GetReconnectDelaySeconds(0), Is.EqualTo(10f));
+            Assert.That(IAPManager.GetReconnectDelaySeconds(1), Is.EqualTo(10f));
+            Assert.That(IAPManager.GetReconnectDelaySeconds(2), Is.EqualTo(20f));
+            Assert.That(IAPManager.GetReconnectDelaySeconds(3), Is.EqualTo(40f));
+            Assert.That(IAPManager.GetReconnectDelaySeconds(4), Is.EqualTo(80f));
+            Assert.That(IAPManager.GetReconnectDelaySeconds(5), Is.EqualTo(120f));
+            Assert.That(IAPManager.GetReconnectDelaySeconds(50), Is.EqualTo(120f));
+        }
+
+        private static System.Collections.IEnumerator WaitWhileInitializing()
+        {
+            double deadline = EditorApplication.timeSinceStartup + 5;
+            while (IAPManager.IsInitializing && EditorApplication.timeSinceStartup < deadline) yield return null;
+            Assert.That(IAPManager.IsInitializing, Is.False, "Store initialization did not finish.");
+        }
+
         private GameObject CreateButton()
         {
             var go = new GameObject("IAP test button", typeof(RectTransform), typeof(Button));

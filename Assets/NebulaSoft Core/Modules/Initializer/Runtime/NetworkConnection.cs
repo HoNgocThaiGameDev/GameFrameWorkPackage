@@ -54,7 +54,55 @@ namespace NebulaSoft
 
     public class NetworkConnection
     {
-        public const string ServiceProbeUrl = "https://example.com/";
+        /// <summary>Lightweight HTTPS endpoint that answers 204 with an empty body.
+        /// Replace it with <see cref="SetProbeUrl"/> for regions or networks that block Google.</summary>
+        public const string DefaultProbeUrl = "https://www.gstatic.com/generate_204";
+
+        private static string configuredProbeUrl;
+
+        /// <summary>The probe target every startup/popup/profile check uses. On WebGL, when no
+        /// URL has been configured, the page's own origin is probed so CORS cannot block it.</summary>
+        public static string ServiceProbeUrl
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return ResolveProbeUrl(configuredProbeUrl, true, Application.absoluteURL);
+#else
+                return ResolveProbeUrl(configuredProbeUrl, false, null);
+#endif
+            }
+        }
+
+        /// <summary>Overrides the probe target. Only absolute HTTPS URLs are accepted;
+        /// null or empty restores the default.</summary>
+        public static bool SetProbeUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) { configuredProbeUrl = null; return true; }
+            if (!IsValidProbeUrl(url)) return false;
+            configuredProbeUrl = url.Trim();
+            return true;
+        }
+
+        public static bool IsValidProbeUrl(string url)
+        {
+            return !string.IsNullOrWhiteSpace(url)
+                && Uri.TryCreate(url.Trim(), UriKind.Absolute, out Uri uri)
+                && uri.Scheme == Uri.UriSchemeHttps
+                && uri.UserInfo.Length == 0;
+        }
+
+        public static string ResolveProbeUrl(string configured, bool isWebGL, string pageUrl)
+        {
+            if (!string.IsNullOrWhiteSpace(configured)) return configured;
+            if (isWebGL && Uri.TryCreate(pageUrl, UriKind.Absolute, out Uri page) &&
+                (page.Scheme == Uri.UriSchemeHttps || page.Scheme == Uri.UriSchemeHttp))
+                return page.GetLeftPart(UriPartial.Authority) + "/";
+            return DefaultProbeUrl;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => configuredProbeUrl = null;
 
         private readonly string serverUrl;
 

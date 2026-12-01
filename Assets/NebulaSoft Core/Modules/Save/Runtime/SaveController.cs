@@ -13,7 +13,7 @@ namespace NebulaSoft
 
         private static bool isSaveLoaded;
         public static bool IsSaveLoaded => isSaveLoaded;
-        public static bool IsWriteBlocked => Serializer.IsWriteBlocked(SAVE_FILE_NAME);
+        public static bool IsWriteBlocked => saveWrapper.IsWriteBlocked(SAVE_FILE_NAME);
         public static System.Collections.Generic.Dictionary<string, object> ExportCloudData()
         {
             if (!isSaveLoaded) throw new InvalidOperationException("Save is not initialized.");
@@ -123,6 +123,9 @@ namespace NebulaSoft
             Debug.Log("[Save Controller]: Created clear save!");
 
             isSaveLoaded = true;
+
+            // Listeners refresh the same way whether the save was loaded or started clean.
+            OnSaveLoaded?.Invoke();
         }
 
         private static void Load(float time)

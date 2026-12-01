@@ -95,4 +95,38 @@ public sealed class NetworkConnectionTests
         Assert.That(unauthorized.IsReachable, Is.True);
         Assert.That(missing.IsReachable, Is.True);
     }
+
+    [Test]
+    public void ProbeUrl_DefaultsToControlledEndpoint_NotExampleDomain()
+    {
+        Assert.That(NetworkConnection.ResolveProbeUrl(null, false, null), Is.EqualTo(NetworkConnection.DefaultProbeUrl));
+        Assert.That(NetworkConnection.DefaultProbeUrl, Does.Not.Contain("example.com"));
+    }
+
+    [Test]
+    public void ProbeUrl_OnWebGL_UsesPageOriginToAvoidCors()
+    {
+        Assert.That(NetworkConnection.ResolveProbeUrl(null, true, "https://games.test/play/index.html?x=1"),
+            Is.EqualTo("https://games.test/"));
+        Assert.That(NetworkConnection.ResolveProbeUrl("https://probe.test/ok", true, "https://games.test/"),
+            Is.EqualTo("https://probe.test/ok"));
+        Assert.That(NetworkConnection.ResolveProbeUrl(null, true, "not a url"), Is.EqualTo(NetworkConnection.DefaultProbeUrl));
+    }
+
+    [Test]
+    public void SetProbeUrl_AcceptsOnlyHttps_AndEmptyRestoresDefault()
+    {
+        try
+        {
+            Assert.That(NetworkConnection.SetProbeUrl("http://insecure.test/"), Is.False);
+            Assert.That(NetworkConnection.SetProbeUrl("https://user:pw@probe.test/"), Is.False);
+            Assert.That(NetworkConnection.SetProbeUrl("https://probe.test/204"), Is.True);
+            Assert.That(NetworkConnection.ServiceProbeUrl, Is.EqualTo("https://probe.test/204"));
+        }
+        finally
+        {
+            Assert.That(NetworkConnection.SetProbeUrl(null), Is.True);
+        }
+        Assert.That(NetworkConnection.ServiceProbeUrl, Is.EqualTo(NetworkConnection.DefaultProbeUrl));
+    }
 }

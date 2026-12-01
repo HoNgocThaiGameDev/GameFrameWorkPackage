@@ -58,6 +58,10 @@ namespace NebulaSoft
         private static IAPWrapper wrapper;
         private static Save save;
         private static bool hasModuleConfiguration;
+        // Set once startup asks the store to connect (after the consent stage). Reconnects are
+        // only attempted after that, so IAP never connects earlier than the bootstrap intends.
+        private static bool initializationRequested;
+        private static int failedInitializationAttempts;
         private static readonly HashSet<string> awaitingPresentation = new HashSet<string>();
         private static readonly HashSet<string> fulfilling = new HashSet<string>();
 
@@ -82,13 +86,37 @@ namespace NebulaSoft
         {
             if (!hasModuleConfiguration && !IsInitialized && !IsInitializing)
                 settings = monetizationSettings != null ? monetizationSettings.IAPSettings : null;
+            initializationRequested = true;
             StartInitialization();
         }
 
         public static void Init(IAPSettings iapSettings)
         {
             ConfigureModule(iapSettings);
+            initializationRequested = true;
             StartInitialization();
+        }
+
+        /// <summary>Number of store connection failures since the last successful initialization.</summary>
+        public static int FailedInitializationAttempts => failedInitializationAttempts;
+
+        /// <summary>Starts another store connection after a failure (offline launch, store
+        /// disconnect). Returns true when a new attempt is now running. Never interrupts an
+        /// active purchase or restore, and does nothing before startup requested IAP.</summary>
+        public static bool TryRestartInitialization()
+        {
+            if (!initializationRequested || IsInitialized || IsInitializing || !IsEnabled) return false;
+            if (IsPurchaseInProgress || IsRestoreInProgress) return false;
+            StartInitialization();
+            return IsInitializing;
+        }
+
+        /// <summary>Backoff between automatic reconnects: 10s, 20s, 40s, 80s, then every 120s.</summary>
+        public static float GetReconnectDelaySeconds(int failedAttempts)
+        {
+            if (failedAttempts <= 1) return 10f;
+            int exponent = Mathf.Min(failedAttempts - 1, 4);
+            return Mathf.Min(10f * (1 << exponent), 120f);
         }
 
         private static async void StartInitialization()
@@ -132,7 +160,10 @@ namespace NebulaSoft
         {
             IsInitialized = false;
             IsInitializing = false;
+            failedInitializationAttempts++;
             Debug.LogWarning("[IAP]: Initialization failed: " + message);
+            if (initializationRequested)
+                IAPReconnectAgent.Schedule(GetReconnectDelaySeconds(failedInitializationAttempts));
             Notify(StateChanged);
         }
 
@@ -224,6 +255,8 @@ namespace NebulaSoft
         {
             IsInitializing = false;
             IsInitialized = true;
+            failedInitializationAttempts = 0;
+            IAPReconnectAgent.Stop();
             Notify(Initialized);
             Notify(StateChanged);
         }
@@ -437,6 +470,9 @@ namespace NebulaSoft
             settings = null;
             save = null;
             hasModuleConfiguration = false;
+            initializationRequested = false;
+            failedInitializationAttempts = 0;
+            IAPReconnectAgent.Stop();
             awaitingPresentation.Clear();
             fulfilling.Clear();
             Initialized = null;

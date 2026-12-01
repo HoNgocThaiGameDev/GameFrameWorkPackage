@@ -69,7 +69,9 @@ namespace NebulaSoft
 
                 ConsentInformation.Update(requestParameters, (FormError updateError) =>
                 {
-                    if (IsFinished) return;
+                    // After a timeout the form may still be on screen; its answer is reported
+                    // late so ads can start this session instead of on the next launch.
+                    if (IsFinished && Status != CompleteStatus.TimedOut) return;
                     if (updateError != null)
                     {
                         // UMP retains consent from the previous app session. If that
@@ -80,13 +82,15 @@ namespace NebulaSoft
                             Debug.LogWarning("[Loading]: UMP refresh failed; using the previous consent state. " + updateError.Message);
 
                             ConsentData.SetConsentGiven(true);
-                            CompleteTask(CompleteStatus.Completed);
+                            CompleteOrReportLate(CompleteStatus.Completed);
                         }
                         else
                         {
                             Debug.LogError("[Loading]: Failed to gather consent: " + updateError.Message);
 
-                            CompleteTask(CompleteStatus.Failed);
+                            ConsentData.SetConsentGiven(false);
+
+                            CompleteOrReportLate(CompleteStatus.Failed);
                         }
 
                         return;
@@ -94,12 +98,12 @@ namespace NebulaSoft
 
                     ConsentForm.LoadAndShowConsentFormIfRequired((FormError showError) =>
                     {
-                        if (IsFinished) return;
+                        if (IsFinished && Status != CompleteStatus.TimedOut) return;
                         if (showError != null)
                         {
                             Debug.LogError("[Loading]: Failed to show consent: " + showError.Message);
 
-                            CompleteTask(CompleteStatus.Failed);
+                            CompleteOrReportLate(CompleteStatus.Failed);
 
                             return;
                         }
@@ -113,13 +117,15 @@ namespace NebulaSoft
 
                             ConsentData.SetConsentGiven(true);
 
-                            CompleteTask(CompleteStatus.Completed);
+                            CompleteOrReportLate(CompleteStatus.Completed);
                         }
                         else
                         {
                             Debug.LogWarning("[Loading]: UMP completed without permission to request ads.");
 
-                            CompleteTask(CompleteStatus.Failed);
+                            ConsentData.SetConsentGiven(false);
+
+                            CompleteOrReportLate(CompleteStatus.Failed);
                         }
                     });
 

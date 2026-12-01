@@ -7,6 +7,11 @@ namespace NebulaSoft
     [RequireComponent(typeof(Canvas))]
     public class NetworkCheckPopup : MonoBehaviour
     {
+        // Probing costs data and battery, so a device that reports a transport is
+        // re-verified less often than one that reports no transport at all.
+        private const float OFFLINE_POLL_SECONDS = 5.0f;
+        private const float ONLINE_POLL_SECONDS = 30.0f;
+
         [SerializeField] Button retryButton;
         [SerializeField] GameObject textObject;
         [SerializeField] GameObject loadingObject;
@@ -17,8 +22,10 @@ namespace NebulaSoft
         private NetworkConnection networkConnection;
 
         private bool isLoading;
+        private bool pausedTime;
+        private float storedTimeScale = 1.0f;
 
-        private static bool forceCheck;
+        public bool IsShown => canvas != null && canvas.enabled;
 
         public void Init()
         {
@@ -27,11 +34,10 @@ namespace NebulaSoft
 
             DontDestroyOnLoad(gameObject);
 
-            textObject.SetActive(true);
-            loadingObject.SetActive(false);
+            ResetContent();
 
             CanvasScaler canvasScaler = GetComponent<CanvasScaler>();
-            canvasScaler.MatchSize();
+            if (canvasScaler != null) canvasScaler.MatchSize();
 
             retryButton.onClick.AddListener(OnRetryButtonClicked);
             UIAudioFeedback.RegisterButton(retryButton);
@@ -44,35 +50,55 @@ namespace NebulaSoft
 
         private IEnumerator CheckCoroutine()
         {
-            WaitForSecondsRealtime wait = new WaitForSecondsRealtime(5.0f);
-
             while (true)
             {
-                yield return wait;
+                bool hasTransport = Application.internetReachability != NetworkReachability.NotReachable;
+                yield return new WaitForSecondsRealtime(hasTransport ? ONLINE_POLL_SECONDS : OFFLINE_POLL_SECONDS);
 
-                if(Application.internetReachability == NetworkReachability.NotReachable || forceCheck)
+                bool isConnected = false;
+                // No transport means no route at all; skip the request that is certain to fail.
+                if (Application.internetReachability != NetworkReachability.NotReachable)
+                    yield return networkConnection.CheckConnection(state => isConnected = state);
+
+                if (!isConnected)
                 {
-                    bool isConnected = false;
-                    IEnumerator connectionCheck = networkConnection.CheckConnection((state) => isConnected = state);
-
-                    yield return connectionCheck;
-
-                    if(!isConnected)
-                    {
-                        float storedTimeScale = Time.timeScale;
-
-                        Time.timeScale = 0;
-                        canvas.enabled = true;
-                        
-                        while(canvas.enabled)
-                        {
-                            yield return null;
-                        }
-
-                        Time.timeScale = storedTimeScale;
-                    }
+                    Show();
+                    while (IsShown) yield return null;
                 }
             }
+        }
+
+        private void Show()
+        {
+            ResetContent();
+            canvas.enabled = true;
+
+            storedTimeScale = Time.timeScale;
+            Time.timeScale = 0;
+            pausedTime = true;
+        }
+
+        private void Hide()
+        {
+            canvas.enabled = false;
+            ResetContent();
+            RestoreTimeScale();
+        }
+
+        private void RestoreTimeScale()
+        {
+            if (!pausedTime) return;
+            pausedTime = false;
+            // Only undo our own pause: if something else changed timeScale while the
+            // popup was open, that newer value wins.
+            if (Mathf.Approximately(Time.timeScale, 0f)) Time.timeScale = storedTimeScale;
+        }
+
+        private void ResetContent()
+        {
+            isLoading = false;
+            if (textObject != null) textObject.SetActive(true);
+            if (loadingObject != null) loadingObject.SetActive(false);
         }
 
         private void OnRetryButtonClicked()
@@ -90,23 +116,17 @@ namespace NebulaSoft
             loadingObject.SetActive(true);
 
             bool isConnected = false;
+            yield return networkConnection.CheckConnection(state => isConnected = state);
 
-            IEnumerator connectionCheck = networkConnection.CheckConnection((state) => isConnected = state);
+            if (isConnected) Hide();
+            else ResetContent();
+        }
 
-            yield return connectionCheck;
-
-            if (isConnected)
-            {
-                canvas.enabled = false;
-                isLoading = false;
-            }
-            else
-            {
-                textObject.SetActive(true);
-                loadingObject.SetActive(false);
-            }
-
-            isLoading = false;
+        private void OnDestroy()
+        {
+            if (checkCoroutine != null) StopCoroutine(checkCoroutine);
+            if (retryButton != null) retryButton.onClick.RemoveListener(OnRetryButtonClicked);
+            RestoreTimeScale();
         }
     }
 }

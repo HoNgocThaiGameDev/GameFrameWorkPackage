@@ -77,6 +77,7 @@ namespace NebulaSoft
                 {
                     Debug.Log($"[Loading]: IDFA status - {status} (already set, skipping request).");
 
+                    ConsentData.SetATTStatus((NebulaSoft.AuthorizationTrackingStatus)status);
                     CompleteTask(CompleteStatus.Completed);
 
                     return;
@@ -97,19 +98,25 @@ namespace NebulaSoft
             }
 
 #if UNITY_IOS && MODULE_IDFA && !UNITY_EDITOR
+            // Keeps polling after the loading timeout: the system prompt can stay open while the
+            // game continues, and the answer is still reported late. Gives up after the limit.
+            private const float MAX_POLL_SECONDS = 600f;
+
             private IEnumerator CheckStatusCoroutine()
             {
-                while (!IsFinished)
+                double giveUpAt = Time.realtimeSinceStartupAsDouble + MAX_POLL_SECONDS;
+                while (Time.realtimeSinceStartupAsDouble < giveUpAt && !LateStatus.HasValue &&
+                       (!IsFinished || Status == CompleteStatus.TimedOut))
                 {
                     ATTrackingStatusBinding.AuthorizationTrackingStatus status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
 
-                    Debug.Log($"[Loading]: IDFA status - {status}");
-
                     if (status != ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
                     {
+                        Debug.Log($"[Loading]: IDFA status - {status}");
+
                         ConsentData.SetATTStatus((NebulaSoft.AuthorizationTrackingStatus)status);
 
-                        CompleteTask(CompleteStatus.Completed);
+                        CompleteOrReportLate(CompleteStatus.Completed);
 
                         yield break;
                     }

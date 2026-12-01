@@ -11,8 +11,10 @@ namespace NebulaSoft
 
         private bool isCompleted;
         private readonly HashSet<SDKBehavior> notified = new HashSet<SDKBehavior>();
+        private readonly HashSet<SDKBehavior> consentUnavailableNotified = new HashSet<SDKBehavior>();
         private readonly HashSet<SDKBehavior> startedBehaviors = new HashSet<SDKBehavior>();
         private readonly HashSet<ISDKTaskBehavior> startedTasks = new HashSet<ISDKTaskBehavior>();
+        private readonly HashSet<LoadingTask> lateResultTasks = new HashSet<LoadingTask>();
 
         public void Init()
         {
@@ -35,6 +37,8 @@ namespace NebulaSoft
                     taskBehavior.Init(this);
                     startedTasks.Add(taskBehavior);
                 }
+                if (taskBehavior.Task != null && lateResultTasks.Add(taskBehavior.Task))
+                    taskBehavior.Task.OnLateResult += OnTaskLateResult;
                 GameLoading.AddTask(taskBehavior.Task);
             }
             StopAllCoroutines();
@@ -69,14 +73,64 @@ namespace NebulaSoft
             if (isCompleted) return;
 
             isCompleted = true;
-            foreach (var task in tasksBehaviors)
-                if (task.Task.Status == LoadingTask.CompleteStatus.Failed || task.Task.Status == LoadingTask.CompleteStatus.TimedOut) return;
+            bool consentResolved = AreConsentTasksResolved(tasksBehaviors);
             foreach (SDKBehavior behavior in behaviors)
             {
                 if (behavior == null || notified.Contains(behavior)) continue;
-                try { behavior.OnUserConsentReceived(); notified.Add(behavior); }
+                try
+                {
+                    if (consentResolved)
+                    {
+                        behavior.OnUserConsentReceived();
+                        notified.Add(behavior);
+                    }
+                    else if (consentUnavailableNotified.Add(behavior))
+                    {
+                        // Previously a failed consent task silently skipped every SDK, which also
+                        // left consent-independent services such as IAP uninitialized.
+                        behavior.OnConsentUnavailable();
+                    }
+                }
                 catch (System.Exception exception) { Debug.LogWarning("[SDK Initializer] " + exception.Message); }
             }
+        }
+
+        // A consent task that timed out can still finish later (the player kept reading the form).
+        // Once every task has a usable outcome, SDKs that only got OnConsentUnavailable are told.
+        private void OnTaskLateResult(LoadingTask.CompleteStatus status)
+        {
+            if (!isCompleted) return; // OnTasksCompleted reads the late result itself.
+            if (!AreConsentTasksResolved(tasksBehaviors)) return;
+            foreach (SDKBehavior behavior in behaviors)
+            {
+                if (behavior == null || notified.Contains(behavior)) continue;
+                try
+                {
+                    behavior.OnUserConsentReceived();
+                    notified.Add(behavior);
+                }
+                catch (System.Exception exception) { Debug.LogWarning("[SDK Initializer] " + exception.Message); }
+            }
+        }
+
+        /// <summary>False when any task failed or timed out. Skipped tasks (unsupported platform,
+        /// feature disabled) do not block consent. A result reported after a timeout counts.</summary>
+        public static bool AreConsentTasksResolved(IEnumerable<ISDKTaskBehavior> taskBehaviors)
+        {
+            if (taskBehaviors == null) return true;
+            foreach (ISDKTaskBehavior taskBehavior in taskBehaviors)
+            {
+                if (taskBehavior == null) continue;
+                if (!IsResolved(taskBehavior.Task)) return false;
+            }
+            return true;
+        }
+
+        public static bool IsResolved(LoadingTask task)
+        {
+            if (task == null) return true;
+            LoadingTask.CompleteStatus status = task.EffectiveStatus;
+            return status != LoadingTask.CompleteStatus.Failed && status != LoadingTask.CompleteStatus.TimedOut;
         }
 
         public void Shutdown()
@@ -90,6 +144,9 @@ namespace NebulaSoft
             startedBehaviors.Clear();
             startedTasks.Clear();
             notified.Clear();
+            consentUnavailableNotified.Clear();
+            foreach (LoadingTask task in lateResultTasks) task.OnLateResult -= OnTaskLateResult;
+            lateResultTasks.Clear();
         }
     }
 }

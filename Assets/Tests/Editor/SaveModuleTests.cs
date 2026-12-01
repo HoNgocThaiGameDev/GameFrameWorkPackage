@@ -307,6 +307,19 @@ namespace NebulaSoft.Tests
         }
 
         [Test]
+        public void CleanStart_RaisesSaveLoadedLikeANormalLoad()
+        {
+            Set("globalSave", null);
+            Set("isSaveLoaded", false);
+            int loaded = 0;
+            SaveController.OnSaveLoaded += () => loaded++;
+            SaveController.Init(0, clearSave: true);
+            Assert.That(SaveController.IsSaveLoaded, Is.True);
+            Assert.That(loaded, Is.EqualTo(1));
+            Assert.That(wrapper.Loads, Is.Zero);
+        }
+
+        [Test]
         public void PauseCallback_FlushesPendingAndCurrentDataBeforeReturning()
         {
             Set("globalSave", null);

@@ -24,7 +24,13 @@ namespace NebulaSoft
             SerializedProperty prefixProperty = serializedObject.FindProperty("webGLPrefix");
 
             if (!string.IsNullOrEmpty(prefixProperty.stringValue))
+            {
+                // Not changed automatically: a new prefix would orphan saves of already released builds.
+                if (SaveInitModule.IsDefaultWebGLPrefix(prefixProperty.stringValue))
+                    UnityEngine.Debug.LogWarning("[WebGL Save]: Save prefix is still '" + prefixProperty.stringValue +
+                        "'. Set a unique prefix in the Save Controller module before releasing.");
                 return;
+            }
 
             // Generate a unique prefix based on the current time
             string uniquePrefix = $"build_{DateTime.UtcNow:yyyyMMdd_HHmmss}";

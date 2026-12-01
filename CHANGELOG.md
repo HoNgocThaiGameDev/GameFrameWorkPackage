@@ -1,5 +1,50 @@
 # Changelog
 
+## 1.5.0 — 2026-12-01
+
+Fix-focused release. Public APIs and overloads are kept; every change below is additive or a behavior fix.
+
+### Network check
+- Probe `https://www.gstatic.com/generate_204` by default instead of `example.com`. On WebGL, probe the page origin to avoid CORS failures. `NetworkConnection.ServiceProbeUrl` is now a static property (same name) and can be set per project via `NetworkCheckInitModule.probeUrl` or `NetworkConnection.SetProbeUrl` (HTTPS only).
+- `NetworkCheckPopup` no longer stays in its loading state after a successful retry, shows immediately when there is no transport, polls every 5 s offline and 30 s online, restores `Time.timeScale` only when it paused the game, and cleans up its coroutine and listener on destroy.
+- `NetworkCheckInitModule` validates the probe URL, warns about a missing prefab and destroys the popup on shutdown.
+
+### Consent (UMP / ATT) and SDK startup
+- A consent form answered after the 30 s loading timeout now starts ads in the same session. `LoadingTask` gains `ReportLateResult`, `CompleteOrReportLate`, `LateStatus`, `EffectiveStatus` and `OnLateResult`; `Status` stays `TimedOut` so loading order is unchanged.
+- `SDKInitializer` notifies SDKs with `OnUserConsentReceived` after a late consent, once. New `SDKBehavior.OnConsentUnavailable` runs when consent failed or timed out, so consent-independent services can still start.
+- Add `ConsentData.IsPrivacyOptionsRequired`, `ConsentData.ShowPrivacyOptions` and `ConsentData.OnConsentUpdated` for the privacy options entry point Google requires for EEA users. The game still needs a Settings button that calls them.
+- `ConsentData.SetConsentGiven(false)` is now applied when UMP does not allow ad requests.
+- ATT records `ConsentData.ATTStatus` when the status was already determined, keeps waiting (up to 10 min) after the loading timeout and reports the answer late. Removed the per-poll log spam.
+
+### Monetization / IAP
+- IAP starts even when ad consent is unavailable; ads stay off until consent arrives. A late consent starts only ads, IAP is not restarted.
+- Reconnect the store after a failed initialization (offline launch): retries with backoff 10, 10, 20, 40, 80 s capped at 120 s, immediately on app focus, never during a purchase or restore. New `IAPManager.TryRestartInitialization`, `FailedInitializationAttempts`, `GetReconnectDelaySeconds` and internal `IAPReconnectAgent`.
+
+### Save
+- WebGL saves use the same versioned envelope as native saves, keep `LastExitTime`, refuse to overwrite saves from a newer client, keep a `.bak` copy and block writes when both copies are damaged instead of silently starting a new save. Saves written by earlier WebGL releases still load; keys stay `prefix_save`.
+- `webgLibrary.jslib` guards every `localStorage` call. Blocked storage (sandboxed iframes, private mode, full quota) no longer aborts the wasm module; progress is kept for the session and failed writes are reported. Private externs renamed to `NebulaSave_*`; the prefix no longer leaks to `window.prefix`.
+- New `IWebSaveStorage`, `MemoryWebSaveStorage`, `WebGLSaveWrapper(IWebSaveStorage)` and `IsUsingSessionFallback` for custom web storage backends and tests.
+- `BaseSaveWrapper.IsWriteBlocked` (virtual) so `SaveController.IsWriteBlocked` is correct on every platform.
+- `SaveController` raises `OnSaveLoaded` after a clean start (`cleanSaveStart`) as it does after a normal load.
+- Warn at startup and before WebGL builds when the save prefix is still `gameName`. The prefix is not changed automatically because that would orphan released saves.
+
+### Utilities
+- `SetRandomSign` (int, float, double) returns the value with a random sign. Zero stays zero.
+
+### Tests
+- New: `WebGLSaveWrapperTests` (9), `SDKConsentTests` (12 cases incl. late consent), `CoreExtensionsTests` (1). Extended: `IAPModuleTests` (+4), `NetworkConnectionTests` (+3), `SaveModuleTests` (+1).
+
+### Validation
+Runtime, Editor and test assemblies compile with 0 errors against Unity 6000.6.8f1 assemblies, including the `UNITY_WEBGL` player path of the Save runtime. Logic checks run outside Unity passed (probe URL 9/9, consent/IAP backoff 12/12, late consent 11/11). **Not yet run:** the Unity EditMode test suite (the Editor had the project open), the iOS ATT path (`MODULE_IDFA` package not installed), WebGL and device builds.
+
+### Known issues (not fixed in this release)
+- Lives: a long background pause restores only one life; moving the device clock back extends infinite lives; `OverrideMaxLivesCount` does not start the refill timer or mark the save dirty; a cloud restore of `LivesSave` is overwritten by the in-memory state; infinite mode that expires while the app is closed does not refill lives.
+- `UIProfilePopup.CheckFirebaseConnectionCoroutine` probes general internet access, not Firebase.
+- Three duplicate network popup prefabs.
+- `gstatic.com` is blocked in mainland China; set `probeUrl` for that market.
+- Game UI calls `GameObject.Find` every frame, and the leaderboard reads the player name from the profile popup.
+- `SaveController.GetSaveObject(int)` / `(string)` log and return `default` before initialization while the other overloads throw; kept for compatibility.
+
 ## 1.4.0 — 2026-11-07
 
 - Introduce SDK-neutral Cloud Auth/document/transaction ports and isolate Firebase calls in the NebulaSoft.Firebase assembly. Share dependency initialization across Analytics/Auth/Firestore and bound Cloud startup with retry/shutdown isolation.

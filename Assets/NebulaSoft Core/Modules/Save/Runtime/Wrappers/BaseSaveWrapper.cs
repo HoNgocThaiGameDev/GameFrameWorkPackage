@@ -16,5 +16,8 @@
         public abstract void Delete(string fileName);
 
         public virtual bool UseThreads() { return false; }
+
+        /// <summary>True when a damaged save was found and writes are refused to preserve it.</summary>
+        public virtual bool IsWriteBlocked(string fileName) { return Serializer.IsWriteBlocked(fileName); }
     }
 }

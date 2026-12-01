@@ -18,31 +18,31 @@ namespace NebulaSoft
     {
         #region Int
         /// <summary>
-        /// Set random sign
+        /// Returns the value with a random sign (50/50); zero stays zero.
         /// </summary>
         public static int SetRandomSign(this int value)
         {
-            return value * Random.value < 0.5f ? 1 : -1;
+            return Random.value < 0.5f ? value : -value;
         }
         #endregion
 
         #region Float
         /// <summary>
-        /// Set random sign
+        /// Returns the value with a random sign (50/50); zero stays zero.
         /// </summary>
         public static float SetRandomSign(this float value)
         {
-            return value * Random.value < 0.5f ? 1 : -1;
+            return Random.value < 0.5f ? value : -value;
         }
         #endregion
 
         #region Double
         /// <summary>
-        /// Set random sign
+        /// Returns the value with a random sign (50/50); zero stays zero.
         /// </summary>
         public static double SetRandomSign(this double value)
         {
-            return value * Random.value < 0.5f ? 1 : -1;
+            return Random.value < 0.5f ? value : -value;
         }
         #endregion
 
