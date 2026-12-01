@@ -22,7 +22,7 @@ Tài liệu cho người triển khai game mới trên GameFrameWorkPackage. M�
 | Dịch vụ dùng chung | `Assets/NebulaSoft Core/Modules/<Module>/Runtime` |
 | Inspector, drawer và công cụ editor | `Editor` của module hoặc `NebulaSoft Core/Editor` nếu dùng xuyên module |
 | Logic retention tái sử dụng | `NebulaSoft Core/Features/<Feature>/Runtime` |
-| Điểm nối giữa runtime và bootstrap | `NebulaSoft Core/Integration` hoặc `Modules/Initializer/Runtime/Modules` |
+| Điểm nối giữa runtime và bootstrap | `NebulaSoft Core/Integration/<Module>/Runtime` |
 | Rule, adapter, UI và prefab của title | `Project Files/Game/Scripts`, `Game/Integration`, `Game/Features` hoặc `Game/UI` theo trách nhiệm |
 | Catalog, level data và cấu hình riêng của game | `Project Files/Data` |
 | Regression test | `Assets/Tests/Editor` |

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.1 — 2026-12-01
+
+Folder reorganization. Files moved with their `.meta` files, so GUIDs, assembly names, namespaces and class names are unchanged; assets and prefabs need no edits.
+
+- IAP is its own module: `Modules/Purchasing/{Runtime, Contracts, Providers/Simulated, Editor}` (was `Modules/Monetization/Runtime/Purchasing` and `Editor/Purchasing`).
+- Consent is gathered in `Modules/Consent`: `UMPTaskBehavior` in `Providers/UMP`; `ATTTaskBehavior`, `ConsentData` (file renamed from `MD_ConsentData.cs`), `AuthorizationTrackingStatus`, `ConsentRequirementStatus` and `IDFALoadingTask` in `Runtime`.
+- Legacy Ads code moved to `Modules/Ads/Legacy` (`AdsManager`, `AdsSettings`, ...) and `Modules/Ads/Editor`. The two Dummy folders were merged into `Modules/Ads/Providers/Dummy`.
+- `Integrations/Firebase` moved to `Integration/Firebase`; there is one `Integration` folder now.
+- `SaveInitModule` moved to `Integration/Save/Runtime`, next to `TweenInitModule`.
+- `Modules/Monetization` keeps only `MonetizationSettings`, `MonetizationSDKBehavior`, `Monetization` and the `UI/btn_close` resource.
+- Updated hard-coded paths in `CloudModuleTests` and `tools/ModuleAudit` (its IAP enum paths had been stale since 1.6.0), and paths in the docs. `docs/project-structure.md` documents the shared layout of Ads, Purchasing and Consent and where InitModules go.
+
+Validation: all assemblies, including `NebulaSoft.Firebase`, compile with 0 errors against the new layout. Not yet run: the Unity EditMode suite and a Unity reimport check for missing scripts. `tools/ModuleAudit` targets .NET 9 and was not built here.
+
 ## 1.9.0 — 2026-12-01
 
 Removed legacy Ads code that nothing in the framework, game layer, tests or assets referenced (confirmed by code search and asset GUID search):

@@ -19,7 +19,7 @@ Gameplay → AnalyticsController.Events           ├─ AnalyticsBridge (Ads / 
 
 - `Runtime/`: assembly `NebulaSoft.Analytics.Runtime`, không phụ thuộc Unity, Firebase, Ads, IAP hoặc kiểu gameplay. Chứa dữ liệu event, service, API event và `LevelTracker`.
 - `Unity/`: module, settings và bridge với callback của Ads/IAP/UI.
-- `Providers/`: Console adapter và factory asset. FirebaseProvider nằm ở `Integrations/Firebase/Runtime`, assembly NebulaSoft.Firebase; chỉ adapter đó tham chiếu Firebase Analytics. [Ranh giới SDK và nâng version](firebase-integration.md).
+- `Providers/`: Console adapter và factory asset. FirebaseProvider nằm ở `Integration/Firebase/Runtime`, assembly NebulaSoft.Firebase; chỉ adapter đó tham chiếu Firebase Analytics. [Ranh giới SDK và nâng version](firebase-integration.md).
 - `Legacy/` giữ facade `AnalyticsController`, payload và module của API cũ.
 - Các API legacy `AnalyticsController.EventFired`, `OnCurrencySource`, `OnCurrencySink` và module tùy chỉnh cũ vẫn tồn tại. Currency được chuyển sang service mới. Legacy IAP/ad request chỉ tiếp tục thông báo `EventFired`; các event tự động của service mới lấy từ callback chuẩn của Ads/IAP để tránh đếm trùng hoặc báo impression khi show thất bại.
 

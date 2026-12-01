@@ -2,7 +2,7 @@
 
 GameFrameWorkPackage is a reusable Unity mobile-game framework for casual, puzzle, idle, merge, tap/drag, and hyper-casual projects. Shared services live in `NebulaSoft Core`; each title adds its own gameplay rules, content, UI, and scenes under `Project Files` without changing the framework layer.
 
-This repository currently targets **Unity 6000.6.8f1** and framework version **1.9.0**. Its enabled build scenes are:
+This repository currently targets **Unity 6000.6.8f1** and framework version **1.9.1**. Its enabled build scenes are:
 
 1. `Assets/Project Files/Game/Scenes/Init.unity`
 2. `Assets/Project Files/Game/Scenes/Menu.unity`
@@ -36,9 +36,9 @@ The [Analytics module](docs/analytics-module.md) is registered in Project Init S
 ├── Assets/
 │   ├── NebulaSoft Core/
 │   │   ├── Foundation/         # Small shared contracts
-│   │   ├── Modules/            # Reusable services, Runtime/Editor per module
+│   │   ├── Modules/            # Reusable services, Runtime/Editor per module; Ads, Purchasing and Consent add Contracts/Providers
 │   │   ├── Features/           # Optional Quest, DailyReward, Lives logic
-│   │   ├── Integration/        # Composition and tools spanning assemblies
+│   │   ├── Integration/        # InitModules spanning assemblies (Save, Tween) and the Firebase SDK adapter
 │   │   ├── Utilities/          # Shared runtime/editor helpers
 │   │   ├── Shared/             # Framework prefabs, animations, images
 │   │   ├── Editor/             # Framework-wide editor tools

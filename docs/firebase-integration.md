@@ -22,7 +22,7 @@ NebulaSoft.Firebase ───────→ hai assembly contract trên + Fireb
 ```
 
 - [Cloud runtime](../Assets/NebulaSoft%20Core/Modules/Cloud/Runtime) không tham chiếu Unity/Firebase. Test được bằng backend fake mà không import SDK.
-- [SDK adapter](../Assets/NebulaSoft%20Core/Integrations/Firebase/Runtime) thuộc assembly `NebulaSoft.Firebase`. Không dùng reflection/dynamic dò API lúc chạy; compiler chỉ ra phần adapter cần sửa trước khi build IL2CPP.
+- [SDK adapter](../Assets/NebulaSoft%20Core/Integration/Firebase/Runtime) thuộc assembly `NebulaSoft.Firebase`. Không dùng reflection/dynamic dò API lúc chạy; compiler chỉ ra phần adapter cần sửa trước khi build IL2CPP.
 - Game giữ đăng nhập, profile, tên người chơi, IAP log và entitlement tại `Game/Integration/Firebase/Runtime`. Logic này dùng port của framework, không dùng FirebaseUser, AuthResult, DocumentSnapshot, Timestamp hoặc số error code SDK.
 - `FirebaseBackendFactory` là điểm tạo Cloud và Analytics provider. Nó sở hữu các define và chỉ trả interface của framework. Settings và Inspector đọc cùng factory để biết adapter có bật hay chưa.
 - Các property native `FirebaseAuthHandler.Auth`, `.Firestore` và overload claim tên nhận native handle đã được bỏ. Dùng `Authentication`, `Documents` và overload nhận `ICloudDocumentStore`. Custom code từng khởi tạo `FirebaseProvider` trực tiếp dùng `FirebaseBackendFactory.CreateAnalytics()` hoặc factory asset.

@@ -4,7 +4,7 @@
 
 ## Save
 
-`SaveController` là API cho game. `GlobalSave` quản lý model theo key. `SavedDataContainer` giữ JSON của từng model, `SaveSchema` chuyển version, `Serializer` và wrapper đọc/ghi file. Phần bootstrap ở `Initializer/Runtime/Modules/SaveInitModule.cs`. Preset và công cụ build WebGL ở `Integration/Save`. [Runtime](../../Assets/NebulaSoft%20Core/Modules/Save/Runtime) · [SaveInitModule](../../Assets/NebulaSoft%20Core/Modules/Initializer/Runtime/Modules/SaveInitModule.cs) · [Integration](../../Assets/NebulaSoft%20Core/Integration/Save)
+`SaveController` là API cho game. `GlobalSave` quản lý model theo key. `SavedDataContainer` giữ JSON của từng model, `SaveSchema` chuyển version, `Serializer` và wrapper đọc/ghi file. Phần bootstrap ở `Integration/Save/Runtime/SaveInitModule.cs`. Preset và công cụ build WebGL ở `Integration/Save`. [Runtime](../../Assets/NebulaSoft%20Core/Modules/Save/Runtime) · [SaveInitModule](../../Assets/NebulaSoft%20Core/Integration/Save/Runtime/SaveInitModule.cs) · [Integration](../../Assets/NebulaSoft%20Core/Integration/Save)
 
 1. Đặt **Save Controller** trước các module đọc dữ liệu. Đặt `cleanSaveStart` là false cho flow giữ progress. `autoSaveDelay = 0` tắt autosave định kỳ.
 2. Định nghĩa model `[Serializable]` và `ISaveObject` trong feature sở hữu dữ liệu. Dùng field public hoặc `[SerializeField]`. Dùng `Flush()` để copy runtime cache vào field serializable khi có cache riêng.

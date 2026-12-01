@@ -4,7 +4,7 @@
 
 ## Ads
 
-`Contracts` định nghĩa `IAdsService`, `IAdsProvider` và kết quả request. `Runtime/AdsService` quản lý placement, trạng thái và callback. `Configuration` chứa catalog, placement và provider config. `Unity/AdsModule` nối service vào vòng đời Unity. `Providers` chứa Dummy và AdsKit. `AdsManager` trong Monetization là facade mà game mẫu đang dùng. [Source Ads](../../Assets/NebulaSoft%20Core/Modules/Ads) · [Source facade](../../Assets/NebulaSoft%20Core/Modules/Monetization/Runtime/Advertisement/AdsManager.cs)
+`Contracts` định nghĩa `IAdsService`, `IAdsProvider` và kết quả request. `Runtime/AdsService` quản lý placement, trạng thái và callback. `Configuration` chứa catalog, placement và provider config. `Unity/AdsModule` nối service vào vòng đời Unity. `Providers` chứa Dummy và AdsKit. `AdsManager` trong `Ads/Legacy` là facade mà game mẫu đang dùng. [Source Ads](../../Assets/NebulaSoft%20Core/Modules/Ads) · [Source facade](../../Assets/NebulaSoft%20Core/Modules/Ads/Legacy/AdsManager.cs)
 
 1. Tạo placement có ID ổn định cho banner, interstitial hoặc rewarded. Thêm placement vào `AdsCatalog` và gắn catalog, provider, placement mặc định trong `AdsModuleSettings`.
 2. Gắn settings vào **Monetization/Ads** của `Project Init Settings`. Dùng Dummy provider để kiểm tra flow của game. Khi dùng AdsKit, map từng placement sang SDK placement trong `AdsKitProviderConfig` và đối chiếu SDK/define đang bật.
@@ -38,7 +38,7 @@ Nếu dùng facade cũ, game gọi `AdsManager.ShowRewardBasedVideo(onResult, "c
 
 ## IAP
 
-`IAPSettings` là catalog các `IAPItem`. `IAPManager` quản lý readiness, purchase/restore và lưu tiến độ fulfillment. `IAPWrapper` chuyển yêu cầu sang Dummy hoặc Unity Purchasing adapter. `IAPRewardsHolder` và `IAPButton` nối prefab offer vào catalog. [Runtime Purchasing](../../Assets/NebulaSoft%20Core/Modules/Monetization/Runtime/Purchasing)
+`IAPSettings` là catalog các `IAPItem`. `IAPManager` quản lý readiness, purchase/restore và lưu tiến độ fulfillment. `IAPWrapper` chuyển yêu cầu sang Dummy hoặc Unity Purchasing adapter. `IAPRewardsHolder` và `IAPButton` nối prefab offer vào catalog. [Runtime Purchasing](../../Assets/NebulaSoft%20Core/Modules/Purchasing/Runtime)
 
 1. Trong `IAP Settings.asset`, thêm sản phẩm với key cố định, loại sản phẩm, ID Android/iOS và `RewardsSet`. Giữ key và mapping legacy đã phát hành khi đổi vị trí hoặc tên hiển thị.
 2. Gắn catalog vào **IAP** trong registry và giữ catalog trùng với reference của Monetization Settings nếu cả hai đường cấu hình được dùng.

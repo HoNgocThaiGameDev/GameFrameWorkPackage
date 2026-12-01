@@ -9,9 +9,9 @@ Framework được quản lý trực tiếp tại `Assets/NebulaSoft Core`, cậ
 | `Assets/NebulaSoft Core/Foundation/Runtime` | Contract nhỏ dùng chung như clock, callback, static unload attribute |
 | `Assets/NebulaSoft Core/Modules/<Module>` | Dịch vụ tổng quát như Save, Currency, UI, Audio, Tween, Pool |
 | `Assets/NebulaSoft Core/Features/<Feature>/Runtime` | Logic feature tùy chọn như Quest, DailyReward, Lives |
-| `Assets/NebulaSoft Core/Integration` | InitModule và công cụ cần phối hợp nhiều assembly |
+| `Assets/NebulaSoft Core/Integration/<Module>` | InitModule và công cụ cần phối hợp nhiều assembly (Save, Tween) |
 | `Assets/NebulaSoft Core/Utilities/Runtime`, `Editor` | Helper runtime và helper editor |
-| `Assets/NebulaSoft Core/Integrations/Firebase/Runtime` | SDK adapter dùng chung, assembly NebulaSoft.Firebase |
+| `Assets/NebulaSoft Core/Integration/Firebase/Runtime` | SDK adapter Firebase dùng chung, assembly NebulaSoft.Firebase |
 | `Assets/NebulaSoft Core/Shared` | Prefab, animation, hình ảnh thực sự thuộc framework |
 | `Assets/NebulaSoft Core/Editor` | Công cụ dùng chung cho framework và chuẩn bị dự án |
 | `Assets/NebulaSoft Core/Examples` | Ví dụ nhỏ minh họa API core |
@@ -26,6 +26,27 @@ Framework được quản lý trực tiếp tại `Assets/NebulaSoft Core`, cậ
 | `docs`, `output` | Source hướng dẫn và tài liệu/report đã xuất |
 
 `Addon/ThirdParty`, `Plugins`, `GoogleMobileAds`, `ExternalDependencyManager`, TextMesh Pro và các thư mục SDK tiếp tục theo cấu trúc vendor. Settings mà SDK tự tìm trong `Assets/Resources` giữ nguyên vị trí.
+
+## Module có SDK cắm vào: Ads, Purchasing, Consent
+
+Ba module này dùng chung một khuôn. Thêm SDK mới chỉ thêm thư mục trong `Providers`, không sửa phần còn lại.
+
+| Thư mục | Ads | Purchasing | Consent |
+| --- | --- | --- | --- |
+| `Contracts` (asmdef riêng) | `NebulaSoft.Ads.Contracts`: `IAdsProvider`, `IAdsService` | `NebulaSoft.Purchasing.Contracts`: `IIAPStore`, `IAPStoreConfig` | `NebulaSoft.Consent.Contracts`: `IConsentProvider`, `ConsentProviderConfig` |
+| Quy tắc chung | `Runtime` (asmdef `NebulaSoft.Ads.Runtime`): `AdsService` | `Runtime`: `IAPManager`, `IAPStoreWrapper` | `Runtime`: `ConsentLoadingTask`, `ConsentData`, ATT |
+| `Providers/<Sdk>` | `AdsKit`, `Dummy` | `Simulated` | `UMP` |
+| Nối với Unity, InitModule | `Unity`, `Configuration` | `Runtime` | `Runtime` |
+| API cũ giữ tương thích | `Legacy`: `AdsManager`, `AdsSettings` | | |
+| Editor | `Editor` | `Editor` | |
+
+`Modules/Monetization` chỉ còn phần dùng chung cho Ads và IAP: `MonetizationSettings`, `MonetizationSDKBehavior` và resource `UI/btn_close`.
+
+## Đặt InitModule
+
+- InitModule nằm cạnh service của nó (`Modules/<Module>/Runtime`, `Unity` hoặc `Features/<Feature>/Runtime`) khi service đó thuộc `Assembly-CSharp`.
+- Khi runtime của module ở asmdef riêng không tham chiếu Initializer (Save, Tween), đặt InitModule ở `Integration/<Module>/Runtime`.
+- `Modules/Initializer` chỉ chứa phần bootstrap: Initializer, InitModule, loading task, SDK initializer và kiểm tra mạng.
 
 ## Thêm module hoặc feature
 
@@ -62,6 +83,11 @@ Khi thêm asmdef, kiểm tra dependency trước, tách `Editor` bằng assembly
 | `Game/Scripts/Firebase`, `Ads` | `Game/Integration/Firebase/Runtime`, `Ads/Runtime` |
 | `Game/Scripts/UI`, `Game/Prefabs/UI` | `Game/UI/Scripts`, `Game/UI/Prefabs` |
 | `docs/tools`, `tmp/build_framework_docx.py` | `tools/Documentation` |
+| `Modules/Monetization/Runtime/Purchasing`, `Editor/Purchasing` (1.9.1) | `Modules/Purchasing/Runtime`, `Contracts`, `Providers`, `Editor` |
+| `Modules/Monetization/Runtime/Advertisement`, `Editor/Advertisement` (1.9.1) | `Modules/Ads/Legacy`, `Modules/Ads/Editor`; legacy Dummy và `AdDummyController` vào `Modules/Ads/Providers/Dummy` |
+| `Initializer/Runtime/Loading Tasks/UMPTaskBehavior`, `ATTTaskBehavior`, `MD_ConsentData` (1.9.1) | `Modules/Consent/Providers/UMP`, `Modules/Consent/Runtime` (`ConsentData.cs`) |
+| `Integrations/Firebase` (1.9.1) | `Integration/Firebase` |
+| `Initializer/Runtime/Modules/SaveInitModule` (1.9.1) | `Integration/Save/Runtime` |
 
 Resource key `UI/btn_close` giữ nguyên. Các asset được di chuyển cùng metadata, không tạo bản sao với GUID mới. Các báo cáo audit lịch sử và PDF/DOCX đã xuất có thể chứa đường dẫn trước thay đổi; hướng dẫn Markdown hiện tại là nguồn để cập nhật tài liệu.
 

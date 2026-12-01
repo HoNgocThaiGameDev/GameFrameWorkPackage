@@ -228,7 +228,7 @@ namespace NebulaSoft.Tests
             foreach (var assembly in new[] { typeof(ICloudBackend).Assembly, typeof(NebulaSoft.Analytics.IAnalyticsProvider).Assembly })
                 Assert.That(assembly.GetReferencedAssemblies().Any(a => a.Name.StartsWith("Firebase") || a.Name.StartsWith("UnityEngine")), Is.False);
             var roots = new[] { "Assets/NebulaSoft Core", "Assets/Project Files", "Assets/Tests" };
-            const string adapter = "Assets/NebulaSoft Core/Integrations/Firebase/Runtime/";
+            const string adapter = "Assets/NebulaSoft Core/Integration/Firebase/Runtime/";
             const string sdkReference = @"(?m)(?<![.\w])Firebase[ \t]*\.[ \t]*[A-Za-z_]|\busing\s+(?:global::\s*)?Firebase\s*;|^\s*#(?:if|elif)\b[^\r\n]*\bFIREBASE(?:_[A-Z]+)?\b";
             foreach (string path in roots.SelectMany(r => Directory.GetFiles(r, "*.cs", SearchOption.AllDirectories)))
             {
