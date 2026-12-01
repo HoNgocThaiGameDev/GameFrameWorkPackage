@@ -1,9 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-#if MODULE_ADMOB
-using GoogleMobileAds.Ump.Api;
-#endif
 
 namespace NebulaSoft
 {
@@ -42,7 +39,9 @@ namespace NebulaSoft
             task = new UMPLoadingTask(initializer, this);
         }
 
-        public sealed class UMPLoadingTask : LoadingTask
+        /// <summary>UMP consent step. Runs the shared <see cref="ConsentLoadingTask"/> flow with a
+        /// <see cref="UmpConsentProvider"/> built from this behavior's settings.</summary>
+        public sealed class UMPLoadingTask : ConsentLoadingTask
         {
             private SDKInitializer initializer;
             private UMPTaskBehavior behavior;
@@ -64,111 +63,28 @@ namespace NebulaSoft
                     return;
                 }
 
-#if MODULE_ADMOB
-                ConsentRequestParameters requestParameters = GetRequestParameters();
-
-                ConsentInformation.Update(requestParameters, (FormError updateError) =>
+                if (!UmpConsentProvider.IsAvailable)
                 {
-                    // After a timeout the form may still be on screen; its answer is reported
-                    // late so ads can start this session instead of on the next launch.
-                    if (IsFinished && Status != CompleteStatus.TimedOut) return;
-                    if (updateError != null)
-                    {
-                        // UMP retains consent from the previous app session. If that
-                        // state is still valid, Google allows ad requests despite this
-                        // launch's refresh failure.
-                        if (ConsentInformation.CanRequestAds())
-                        {
-                            Debug.LogWarning("[Loading]: UMP refresh failed; using the previous consent state. " + updateError.Message);
+                    Debug.Log("[Loading]: UMP SDK is missing, skipping task.");
 
-                            ConsentData.SetConsentGiven(true);
-                            CompleteOrReportLate(CompleteStatus.Completed);
-                        }
-                        else
-                        {
-                            Debug.LogError("[Loading]: Failed to gather consent: " + updateError.Message);
+                    CompleteTask(CompleteStatus.Skipped);
 
-                            ConsentData.SetConsentGiven(false);
-
-                            CompleteOrReportLate(CompleteStatus.Failed);
-                        }
-
-                        return;
-                    }
-
-                    ConsentForm.LoadAndShowConsentFormIfRequired((FormError showError) =>
-                    {
-                        if (IsFinished && Status != CompleteStatus.TimedOut) return;
-                        if (showError != null)
-                        {
-                            Debug.LogError("[Loading]: Failed to show consent: " + showError.Message);
-
-                            CompleteOrReportLate(CompleteStatus.Failed);
-
-                            return;
-                        }
-
-                        bool canRequestAds = ConsentInformation.CanRequestAds();
-                        Debug.Log($"[Loading]: UMP status={ConsentInformation.ConsentStatus}, CanRequestAds={canRequestAds}.");
-
-                        if (canRequestAds)
-                        {
-                            Debug.Log("[Loading]: UMP successfully completed.");
-
-                            ConsentData.SetConsentGiven(true);
-
-                            CompleteOrReportLate(CompleteStatus.Completed);
-                        }
-                        else
-                        {
-                            Debug.LogWarning("[Loading]: UMP completed without permission to request ads.");
-
-                            ConsentData.SetConsentGiven(false);
-
-                            CompleteOrReportLate(CompleteStatus.Failed);
-                        }
-                    });
-
-#if UNITY_EDITOR
-                    // Workaround for AdMob UMP canvas sorting order
-                    GameObject canvasObject = GameObject.Find("ConsentForm(Clone)");
-                    if (canvasObject != null)
-                    {
-                        Canvas canvas = canvasObject.GetComponent<Canvas>();
-                        if (canvas != null)
-                        {
-                            canvas.sortingOrder = 9999;
-                        }
-                    }
-#endif
-                });
-#else
-                Debug.Log("[Loading]: UMP SDK is missing, skipping task.");
-
-                CompleteTask(CompleteStatus.Skipped);
-#endif
-            }
-
-#if MODULE_ADMOB
-            private ConsentRequestParameters GetRequestParameters()
-            {
-                ConsentRequestParameters requestParameters = new ConsentRequestParameters
-                {
-                    TagForUnderAgeOfConsent = behavior.UMPTagForUnderAgeOfConsent
-                };
-
-                if (behavior.UMPDebugMode)
-                {
-                    requestParameters.ConsentDebugSettings = new ConsentDebugSettings()
-                    {
-                        DebugGeography = (GoogleMobileAds.Ump.Api.DebugGeography)behavior.UMPDebugGeography,
-                        TestDeviceHashedIds = behavior.TestDevices
-                    };
+                    return;
                 }
 
-                return requestParameters;
+                base.OnTaskActivated();
             }
-#endif
+
+            protected override IConsentProvider CreateProvider()
+            {
+                return behavior.CreateProvider();
+            }
+        }
+
+        /// <summary>Provider with this behavior's UMP settings.</summary>
+        public UmpConsentProvider CreateProvider()
+        {
+            return new UmpConsentProvider(umpTagForUnderAgeOfConsent, umpDebugMode, umpDebugGeography, testDevices);
         }
 
         public enum DebugGeography

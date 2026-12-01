@@ -1,0 +1,7 @@
+{
+    "name": "NebulaSoft.Consent.Contracts",
+    "rootNamespace": "NebulaSoft",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

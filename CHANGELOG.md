@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.7.0 — 2026-12-01
+
+Consent providers: the consent platform (CMP) becomes a plug-in. Public APIs are kept; the SDKs prefab keeps working unchanged with Google UMP.
+
+- New assembly `NebulaSoft.Consent.Contracts` with the port `IConsentProvider`, `ConsentResult`, `ConsentStatus`, `ConsentProviderConfig` (ScriptableObject factory) and `ConsentNotRequiredProvider` / `ConsentNotRequiredConfig` for builds without a form.
+- `ConsentLoadingTask` runs any provider: registers it with `ConsentData`, maps the result to `Completed`/`Failed`, updates `ConsentData.IsConsentGiven` and reports answers after the loading timeout as late results.
+- `ConsentTaskBehavior` puts any `ConsentProviderConfig` asset on the SDKs prefab.
+- Google UMP moved into `UmpConsentProvider` and `UmpConsentProviderConfig`. `UMPTaskBehavior` keeps its Inspector fields and now runs the shared task with a `UmpConsentProvider` (`UMPLoadingTask` derives from `ConsentLoadingTask`; new `UMPTaskBehavior.CreateProvider()`).
+- `ConsentData.IsPrivacyOptionsRequired` and `ShowPrivacyOptions` go through the registered provider (`ConsentData.Provider`, `SetProvider`), with UMP as the default when it is installed. `ConsentData` no longer references the UMP SDK directly.
+- Docs: new `docs/consent-module.md`.
+- Tests: new `ConsentProviderTests` (9).
+
+Validation: runtime, Editor and test assemblies compile with 0 errors, with and without `MODULE_ADMOB`. Not yet run: the Unity EditMode suite and a device check of the UMP form (EEA debug geography).
+
 ## 1.6.0 — 2026-12-01
 
 IAP store adapters: purchasing SDKs become plug-ins. Public APIs and overloads are kept; projects without a store asset behave as before.
