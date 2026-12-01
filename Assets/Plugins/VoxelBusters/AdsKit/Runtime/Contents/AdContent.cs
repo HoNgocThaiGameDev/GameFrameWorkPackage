@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.AdsKit.Adapters;
@@ -77,6 +77,7 @@ namespace VoxelBusters.AdsKit
             Placement           = placement;
             Manager             = manager;
             Provider            = provider;
+            AdUnitId = provider?.GetAdMetaWithPlacement(placement)?.GetAdUnitIdForActiveOrSimulationPlatform(manager.IsTestMode);
             SetDefaultProperties();
         }
 
@@ -275,6 +276,7 @@ namespace VoxelBusters.AdsKit
                 // Update properties
                 Manager         = (operationHandle as LoadAdRequest).InternalOp.Manager;
                 Provider        = Manager.GetAdNetworkWithId(result.PreferredAdProvider);
+                AdUnitId = result.AdUnitId;
 
                 if (m_showOnLoad)
                 {
@@ -290,7 +292,7 @@ namespace VoxelBusters.AdsKit
         private void HandleShowAdStateChange(AdNetworkAdapter adNetwork,
                                              AdNetworkShowAdStateInfo stateInfo)
         {
-            if (!CanAcceptEvent(stateInfo.Placement)) return;
+            if (IsDone || !CanAcceptEvent(stateInfo.Placement)) return;
 
             // Update state properties
             if (ShowAdState.Started == stateInfo.State)
@@ -356,13 +358,13 @@ namespace VoxelBusters.AdsKit
                     break;
 
                 case ShowAdState.Finished:
-                    OnAdFinish?.Invoke(this);
                     Manager?.OnShowAdComplete(sender: this, stateInfo: stateInfo);
+                    OnAdFinish?.Invoke(this);
                     break;
 
                 case ShowAdState.Failed:
-                    OnAdFail?.Invoke(this);
                     Manager?.OnShowAdFail(sender: this, stateInfo: stateInfo);
+                    OnAdFail?.Invoke(this);
                     break;
 
                 default:

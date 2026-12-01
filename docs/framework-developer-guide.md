@@ -6,7 +6,9 @@ Tài liệu cho developer và technical designer. Bản framework gốc dùng In
 
 Unity 6000.6.8f1 | Framework 1.9.3 | Init > Menu > Game
 
-Ads Kit 2.3.0 | Google Mobile Ads 11.0.0 | EDM4U 1.2.187
+NebulaSoft Ads fork 2.3.0-nebulasoft.1 | GMA 11.0.0 | MAX 8.6.2 | LevelPlay 9.3.0 | EDM4U 1.2.187
+
+Ads lifecycle/consent/upgrade details: [maintained Ads fork](ads-fork.md). Older upstream installation notes below are historical; the fork guide takes precedence for Ads setup.
 
 Đọc chương 1-4 trước khi tích hợp. Mỗi chương module trình bày trách nhiệm, cấu hình, điểm khởi tạo, cách nối controller, ví dụ và giới hạn. Code trong tài liệu là mẫu tích hợp, chưa được cài vào Assets. Các kiểu có tiền tố Guide là kiểu mẫu để phân biệt với API có thật.
 

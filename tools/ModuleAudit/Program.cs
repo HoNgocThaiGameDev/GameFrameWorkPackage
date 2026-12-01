@@ -143,6 +143,7 @@ internal static class Program
     {
         var provider = new AdsProvider(); var placement = new AdPlacementDefinition("revive", AdFormat.Rewarded, preload: false);
         using var service = new AdsService(provider, new[] { placement }, () => 0);
+        service.SetConsentAllowed(true);
         service.InitializeAsync().GetAwaiter().GetResult(); int rewards = 0;
         service.AdEvent += value => { if (value.Kind == AdEventKind.RewardGranted) rewards++; };
         var task = service.ShowAsync("revive");

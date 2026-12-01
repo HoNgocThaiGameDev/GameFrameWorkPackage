@@ -24,6 +24,8 @@ namespace VoxelBusters.AdsKit
 
         private     ApplicationPrivacyConfiguration m_privacyConfiguration;
 
+        private double startedAt;
+
         #endregion
 
         #region Properties
@@ -67,6 +69,7 @@ namespace VoxelBusters.AdsKit
 
         protected override void OnStart()
         {
+            startedAt = Time.realtimeSinceStartupAsDouble;
             // Find all the attribute definitions related to the Ads network
             var     instanceList    = new List<AdNetworkAdapter>();
             var     stateList       = new List<AdNetworkInitialiseStateInfo>();
@@ -118,8 +121,23 @@ namespace VoxelBusters.AdsKit
                                                                             m_isTestMode,
                                                                             networkSettings.Data);
                 instance.OnInitialiseComplete   += HandleOnInitialiseStateChange;
-                instance.Initialise(initProperties);
+                try { instance.Initialise(initProperties); }
+                catch (Exception exception)
+                {
+                    state.Status = AdNetworkInitialiseStatus.Fail;
+                    state.Error = AdError.InitializationError(exception.Message);
+                }
             }
+            if (!IsDone) TryUpdatingInternalState();
+        }
+
+        protected override void OnUpdate()
+        {
+            if (IsDone || Time.realtimeSinceStartupAsDouble - startedAt < Manager.LoadTimeoutSeconds) return;
+            foreach (var state in m_stateArray)
+                if (state.Status == 0 && state.Error == null)
+                { state.Status = AdNetworkInitialiseStatus.Fail; state.Error = AdError.InitializationError("SDK initialization timed out."); }
+            TryUpdatingInternalState();
         }
 
         protected override void OnEnd()
@@ -144,6 +162,7 @@ namespace VoxelBusters.AdsKit
 
         private void UnregisterFromEvents()
         {
+            if (m_stateArray == null) return;
             foreach (var state in m_stateArray)
             {
                 var     instance                = Helpers.FindAdNetwork(m_adNetworks, state.NetworkId);
@@ -212,6 +231,7 @@ namespace VoxelBusters.AdsKit
 
         private void HandleOnInitialiseStateChange(AdNetworkAdapter adNetwork, AdNetworkInitialiseStateInfo stateInfo)
         {
+            if (IsDone) return;
             var     targetState     = FindState(adNetwork.NetworkId);
             if (targetState == null)
             {

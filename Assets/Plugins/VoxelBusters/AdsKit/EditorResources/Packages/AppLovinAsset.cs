@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit.Editor.Clients
@@ -13,7 +13,7 @@ namespace VoxelBusters.AdsKit.Editor.Clients
                    description: "Empowers data-driven marketing, and ensures profitable growth.",
                    importPaths: new string[]
                    {
-                       "https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin/releases", //8.6.2 <- 8.5.1 <- 6.1.1
+                       "https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin/releases/tag/release_8_6_2", //8.6.2 <- 8.5.1 <- 6.1.1
                        $"{AdsKitSettings.Package.GetEditorResourcesPath()}/Packages/AppLovinAdapter.unitypackage",
                    },
                    installPaths: new string[]

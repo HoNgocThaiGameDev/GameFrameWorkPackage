@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using UnityEngine;
@@ -32,7 +32,7 @@ namespace VoxelBusters.AdsKit
             : base(AdType.Banner, placement, manager, provider)
         { 
             BannerAdOptions bannerOptions = (BannerAdOptions) options;
-            AdViewProxy viewProxy = provider.GetAdViewProxy(placement);
+            AdViewProxy viewProxy = provider?.GetAdViewProxy(placement);
 
             if(bannerOptions != null) 
             { 

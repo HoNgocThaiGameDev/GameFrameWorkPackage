@@ -13,10 +13,13 @@ namespace NebulaSoft
         [PostProcessBuild(0)]
         public static void OnPostprocessBuild(BuildTarget buildTarget, string pathToXcode)
         {
+#if !MODULE_ADSKIT
+            // The maintained AdsKit processor owns tracking text when that provider is installed.
             if (buildTarget == BuildTarget.iOS)
             {
                 AddPListValues(pathToXcode);
             }
+#endif
         }
 
         static void AddPListValues(string pathToXcode)
@@ -33,7 +36,8 @@ namespace NebulaSoft
             PlistElementDict plistRoot = plistObj.root;
 
             // Set value in plist
-            plistRoot.SetString("NSUserTrackingUsageDescription", "Your data will be used to deliver personalized ads to you.");
+            if (!plistRoot.values.ContainsKey("NSUserTrackingUsageDescription"))
+                plistRoot.SetString("NSUserTrackingUsageDescription", "Your data will be used to deliver personalized ads to you.");
 
             // save
             File.WriteAllText(plistPath, plistObj.WriteToString());

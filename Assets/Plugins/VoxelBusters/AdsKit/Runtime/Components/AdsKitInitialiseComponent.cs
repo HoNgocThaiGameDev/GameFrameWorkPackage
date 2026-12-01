@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("Voxel Busters/Ads Kit/Initialise")]
+    [AddComponentMenu("NebulaSoft/Ads/Initialise")]
     [DisallowMultipleComponent]
     public class AdsKitInitialiseComponent : ActionTriggerComponent
     {
@@ -25,6 +25,11 @@ namespace VoxelBusters.AdsKit
 
         public void Initialise()
         {
+            if (AdsComponentBridge.Current != null)
+            {
+                AdsComponentBridge.Current.Initialise(error => { if (!this) return; if (error == null) m_onInitialise?.Invoke(); else m_onError?.Invoke(error); });
+                return;
+            }
             var consentFormProvider = AdServices.GetConsentFormProvider();
             Assert.IsNotNull(consentFormProvider, "There are no consent form provider implementations available.Either implement IConsentFormProvider or enable AdMob Ad Network for Google's UMP service.");
 

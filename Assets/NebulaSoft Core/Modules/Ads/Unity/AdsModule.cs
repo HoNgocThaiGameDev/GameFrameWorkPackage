@@ -11,6 +11,10 @@ namespace NebulaSoft
     {
         private CancellationTokenSource lifetime;
         private AdsService service;
+        private IAdsProvider provider;
+#if MODULE_ADSKIT
+        private FrameworkAdsComponentBridge componentBridge;
+#endif
         public IAdsService Service => service;
         public AdsSaveBridge Save { get; private set; }
         public AdsModuleSettings Settings { get; private set; }
@@ -20,11 +24,31 @@ namespace NebulaSoft
         {
             Settings = settings;
             lifetime = new CancellationTokenSource();
-            var provider = settings.Provider.CreateProvider();
+            provider = settings.Provider.CreateProvider();
             ProviderId = provider.Id;
             service = new AdsService(provider, settings.Catalog.CreateDefinitions(),
                 () => Time.realtimeSinceStartupAsDouble, Debug.LogException);
             Save = new AdsSaveBridge(service, () => TimeUtils.GetCurrentUnixTimestamp());
+            ConsentData.OnConsentUpdated += ApplyConsentState;
+            ApplyConsentState(ConsentData.IsConsentGiven);
+#if MODULE_ADSKIT
+            componentBridge = VoxelBusters.AdsKit.AdsComponentBridge.Current as FrameworkAdsComponentBridge ?? new FrameworkAdsComponentBridge();
+            componentBridge.Configure(settings, () => service);
+            VoxelBusters.AdsKit.AdsComponentBridge.Current = componentBridge;
+#endif
+        }
+
+        public void ApplyConsentState(bool canRequestAds)
+        {
+            if (service == null) return;
+            service.SetConsentAllowed(false);
+#if MODULE_ADSKIT
+            componentBridge?.CloseBanners();
+#endif
+#if MODULE_ADSKIT
+            if (provider is AdsKitProvider adsKit) adsKit.ApplyConsentState(canRequestAds);
+#endif
+            service.SetConsentAllowed(canRequestAds);
         }
 
         public Task<bool> InitializeAsync() => service.InitializeAsync(lifetime.Token);
@@ -40,9 +64,15 @@ namespace NebulaSoft
         public void Shutdown()
         {
             if (service == null) return;
+            ConsentData.OnConsentUpdated -= ApplyConsentState;
+#if MODULE_ADSKIT
+            componentBridge?.Dispose();
+            componentBridge = null;
+#endif
             lifetime.Cancel();
             service.Dispose();
             service = null;
+            provider = null;
             lifetime.Dispose();
             lifetime = null;
         }

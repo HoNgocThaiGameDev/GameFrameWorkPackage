@@ -2,8 +2,11 @@
   <packages>
     <package>androidx.constraintlayout:constraintlayout:2.1.4</package>
     <package>androidx.lifecycle:lifecycle-process:2.6.2</package>
+    <package>com.applovin:applovin-sdk:13.6.2</package>
     <package>com.google.android.gms:play-services-ads:25.0.0</package>
+    <package>com.google.android.gms:play-services-ads-identifier:18.1.0</package>
     <package>com.google.android.ump:user-messaging-platform:4.0.0</package>
+    <package>com.unity3d.ads-mediation:mediation-sdk:9.3.0</package>
   </packages>
   <files />
   <settings>

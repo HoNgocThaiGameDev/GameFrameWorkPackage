@@ -59,7 +59,9 @@ namespace VoxelBusters.AdsKit.Editor.Build.Xcode
 
         private void AllowArbitraryLoads(PlistElementDict rootDict)
         {
-            rootDict.CreateDict(InfoPlistKey.kNSAppTransportSecurity).SetBoolean(InfoPlistKey.kNSAllowsArbitraryLoads, true);
+            if (!rootDict.TryGetElement(InfoPlistKey.kNSAppTransportSecurity, out PlistElementDict transport))
+                transport = rootDict.CreateDict(InfoPlistKey.kNSAppTransportSecurity);
+            transport.SetBoolean(InfoPlistKey.kNSAllowsArbitraryLoads, true);
         }
 
         private void AddSkAdNetworkItem(PlistElementDict rootDict)
@@ -71,6 +73,9 @@ namespace VoxelBusters.AdsKit.Editor.Build.Xcode
                 itemsArray = rootDict.CreateArray(skAdNetworkItemsKey);
             }
                 
+            foreach (var item in itemsArray.values)
+                if (item is PlistElementDict existing && existing.values.TryGetValue("SKAdNetworkIdentifier", out var id) &&
+                    id.AsString() == "su67r6k2v3.skadnetwork") return;
             var     skAdNetworkItem    = itemsArray.AddDict();
             skAdNetworkItem.SetString("SKAdNetworkIdentifier", "su67r6k2v3.skadnetwork");
         }

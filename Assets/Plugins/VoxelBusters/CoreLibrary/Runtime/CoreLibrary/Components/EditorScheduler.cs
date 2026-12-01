@@ -5,11 +5,12 @@ using UnityEngine;
 
 namespace VoxelBusters.CoreLibrary
 {
-    internal class EditorScheduler : IScheduler
+    internal class EditorScheduler : IScheduler, System.IDisposable
     {
         #region Fields
 
         private     List<IEnumerator>   m_activeCoroutines;
+        internal bool IsDisposed { get; private set; }
 
         #endregion
 
@@ -22,12 +23,25 @@ namespace VoxelBusters.CoreLibrary
 
             // Register for callback
             UnityEditor.EditorApplication.update    += EditorUpdate;
+            UnityEditor.EditorApplication.playModeStateChanged += OnPlayModeChanged;
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload += Dispose;
         }
 
-        ~EditorScheduler()
+        private void OnPlayModeChanged(UnityEditor.PlayModeStateChange state)
         {
+            if (state == UnityEditor.PlayModeStateChange.ExitingEditMode) Dispose();
+        }
+
+        public void Dispose()
+        {
+            if (IsDisposed) return;
+            IsDisposed = true;
             // Unregister from callback
             UnityEditor.EditorApplication.update    -= EditorUpdate;
+            UnityEditor.EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+            UnityEditor.AssemblyReloadEvents.beforeAssemblyReload -= Dispose;
+            m_activeCoroutines.Clear();
+            Update = null;
         }
 
         #endregion
@@ -36,6 +50,7 @@ namespace VoxelBusters.CoreLibrary
 
         private void EditorUpdate()
         {
+            if (IsDisposed) return;
             UpdateCoroutines();
             SendUpdateEvent();
         }

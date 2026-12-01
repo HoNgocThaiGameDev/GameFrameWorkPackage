@@ -56,6 +56,9 @@ namespace VoxelBusters.CoreLibrary
 
         private static void EnsureInitialised()
         {
+#if UNITY_EDITOR
+            if (s_scheduler is EditorScheduler editor && editor.IsDisposed) s_scheduler = null;
+#endif
             if (s_scheduler != null) return;
 
         #if UNITY_EDITOR

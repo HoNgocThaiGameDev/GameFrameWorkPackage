@@ -13,13 +13,14 @@ using SdkAdType = VoxelBusters.AdsKit.AdType;
 
 namespace NebulaSoft
 {
-    /// <summary>All SDK API translation lives here. Uses public APIs only; does not modify vendor files.</summary>
+    /// <summary>Translates framework contracts to the maintained, attributed AdsKit fork.</summary>
     public sealed class AdsKitProvider : IAdsProvider, IAdLifecycleEventListener
     {
         private readonly Dictionary<string, AdsKitProviderConfig.PlacementMapping> mappings = new Dictionary<string, AdsKitProviderConfig.PlacementMapping>(StringComparer.Ordinal);
         private readonly Dictionary<string, AdNetworkAdapter> networks = new Dictionary<string, AdNetworkAdapter>(StringComparer.Ordinal);
         private readonly AdsKitConsentProviderConfig consent;
         private readonly List<Action> detachContentHandlers = new List<Action>();
+        private readonly Queue<Action> terminalCallbacks = new Queue<Action>();
         private TaskCompletionSource<bool> initialization;
         private AdRequest? banner;
         private BannerAdContent bannerContent;
@@ -40,8 +41,19 @@ namespace NebulaSoft
         {
             if (disposed || cancellation.IsCancellationRequested) return false;
             if (!registered) { SdkAds.RegisterListener(this); registered = true; }
+            var enabled = new List<string>();
+            var autoLoad = new List<string>();
+            foreach (var mapping in mappings.Values)
+            {
+                var definition = mapping.Placement.ToDefinition();
+                enabled.Add(mapping.SdkPlacement);
+                if (definition.Enabled && definition.Preload) autoLoad.Add(mapping.SdkPlacement);
+            }
+            SdkAds.ConfigureFrameworkPlacements(enabled, autoLoad);
             if (SdkAds.IsInitialised)
             {
+                if (consent.CreateProvider() is FrameworkConsentFormProvider bridge)
+                    SdkAds.ApplyFrameworkPrivacy(bridge.CreateConfiguration());
                 CacheNetwork(SdkAds.AdMob); CacheNetwork(SdkAds.AppLovin); CacheNetwork(SdkAds.LevelPlay);
                 return true;
             }
@@ -69,6 +81,16 @@ namespace NebulaSoft
         }
 
         private void CacheNetwork(AdNetworkAdapter network) { if (network != null) networks[network.NetworkId] = network; }
+
+        public void ApplyConsentState(bool allowed)
+        {
+            if (disposed || !SdkAds.IsInitialised) return;
+            HideBanner(true);
+            var configuration = consent.CreateProvider() is FrameworkConsentFormProvider bridge
+                ? bridge.CreateConfiguration()
+                : new ApplicationPrivacyConfiguration(VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: allowed);
+            SdkAds.ApplyFrameworkPrivacy(configuration);
+        }
         private string Resolve(AdPlacementDefinition placement) => mappings[placement.Id].SdkPlacement;
 
         public AdState GetState(AdPlacementDefinition placement)
@@ -76,14 +98,10 @@ namespace NebulaSoft
             if (disposed || !SdkAds.IsInitialised) return AdState.Unavailable;
             switch (SdkAds.GetAdPlacementState(Resolve(placement)))
             {
-#if NEBULASOFT_ADSKIT_LEGACY_STATES
-                case AdPlacementState.Ready: return AdState.Ready;
-                case AdPlacementState.Waiting: return AdState.Loading;
-#else
                 case AdPlacementState.ReadyToShow: return AdState.Ready;
                 case AdPlacementState.Loading: return AdState.Loading;
                 case AdPlacementState.Showing: return AdState.Showing;
-#endif
+
                 default: return AdState.Unavailable;
             }
         }
@@ -92,9 +110,9 @@ namespace NebulaSoft
 
         public void Show(AdRequest request)
         {
-            var content = SdkAds.ShowAd(Resolve(request.Placement));
+            var content = SdkAds.PrepareAdContent(Resolve(request.Placement));
             if (content == null) { Emit(request, AdEventKind.ShowFailed, null, "SDK did not accept the show request."); return; }
-            bool started = false, ended = false, impressed = false;
+            bool started = false, ended = false, closing = false, impressed = false;
             networks.TryGetValue(content.ProviderId ?? "", out var network);
             AdNetworkAdapter.AdImpressionRecordedDelegate onImpression = (sender, info) =>
             {
@@ -105,10 +123,17 @@ namespace NebulaSoft
             Callback<AdContent> onStart = value => { if (disposed || started) return; started = true; Emit(request, AdEventKind.Started, value.ProviderId); };
             Callback<AdContent> onClick = value => { if (!disposed && !ended) Emit(request, AdEventKind.Clicked, value.ProviderId); };
             Callback<(AdContent content, AdReward reward)> onReward = value =>
-            { if (!disposed && !ended) Emit(request, AdEventKind.RewardGranted, value.content.ProviderId); };
+            { if (!disposed && !ended) Emit(request, AdEventKind.RewardGranted, value.content.ProviderId, rewardAmount: value.reward.Amount, rewardType: value.reward.Type); };
             Action detach = null;
             Callback<AdContent> onFinish = value =>
-            { if (disposed || ended) return; ended = true; detach(); Emit(request, AdEventKind.Closed, value.ProviderId); };
+            {
+                if (disposed || ended || closing) return;
+                closing = true;
+                // Some SDKs dispatch reward immediately after close. Keep this content's original
+                // request handlers until the next service tick; never attach them to a newer show.
+                terminalCallbacks.Enqueue(() =>
+                { if (disposed || ended) return; ended = true; detach(); Emit(request, AdEventKind.Closed, value.ProviderId); });
+            };
             Callback<AdContent> onFail = value =>
             { if (disposed || ended) return; ended = true; detach(); Emit(request, AdEventKind.ShowFailed, value.ProviderId, value.Error?.ToString()); };
             detach = () =>
@@ -122,6 +147,7 @@ namespace NebulaSoft
             content.OnAdStart += onStart; content.OnAdClick += onClick; content.OnAdReward += onReward;
             content.OnAdFinish += onFinish; content.OnAdFail += onFail;
             if (network != null) network.OnAdImpressionRecorded += onImpression;
+            if (!content.IsShowingOrWillShow) content.ShowAd();
             if (content.IsShowing) onStart(content);
             if (content.IsDone) { if (content.Error != null) onFail(content); else onFinish(content); }
         }
@@ -138,10 +164,11 @@ namespace NebulaSoft
         private void ShowLoadedBanner()
         {
             if (disposed || !bannerRequested || !banner.HasValue || bannerShowing) return;
-            var content = SdkAds.ShowAd(Resolve(banner.Value.Placement)) as BannerAdContent;
+            var content = SdkAds.PrepareAdContent(Resolve(banner.Value.Placement)) as BannerAdContent;
             if (content == null) { var request = banner.Value; bannerRequested = false; Emit(request, AdEventKind.ShowFailed, null, "SDK did not accept the banner request."); return; }
             bannerContent = content;
             bannerHidden = false;
+            if (!content.IsShowingOrWillShow) content.ShowAd();
             if (content.IsShowing) { bannerShowing = true; RefreshBannerGeometry(); }
         }
 
@@ -153,12 +180,11 @@ namespace NebulaSoft
             banner = null;
             if (bannerContent != null)
             {
-                if (bannerContent.IsShowing) bannerContent.HideAd(destroy);
-                else if (destroy && bannerHidden && networks.TryGetValue(bannerContent.ProviderId ?? "", out var network))
-                    network.HideBanner(bannerContent.Placement, true);
+                SdkAds.HideAd(bannerContent.Placement, destroy);
                 bannerHidden = !destroy;
                 if (destroy) bannerContent = null;
             }
+            else if (destroy && previous.HasValue) SdkAds.HideAd(Resolve(previous.Value.Placement), true);
             BannerChanged?.Invoke(BannerInfo.Hidden);
             if (previous.HasValue) Emit(previous.Value, AdEventKind.Closed, null);
         }
@@ -174,9 +200,14 @@ namespace NebulaSoft
             // No guessed 320x50 size: UI moves only when the SDK reports actual geometry.
         }
 
-        public void Tick() { if (!disposed) RefreshBannerGeometry(); }
-        private void Emit(AdRequest request, AdEventKind kind, string network, string error = null) =>
-            AdEvent?.Invoke(new AdEvent(request.Id, request.Placement.Id, request.Placement.Format, kind, network ?? Id, error));
+        public void Tick()
+        {
+            if (disposed) return;
+            while (terminalCallbacks.Count > 0) terminalCallbacks.Dequeue()();
+            RefreshBannerGeometry();
+        }
+        private void Emit(AdRequest request, AdEventKind kind, string network, string error = null, double? rewardAmount = null, string rewardType = null) =>
+            AdEvent?.Invoke(new AdEvent(request.Id, request.Placement.Id, request.Placement.Format, kind, network ?? Id, error, rewardAmount, rewardType));
 
         public void OnInitialisationComplete(InitialiseResult result)
         {
@@ -240,11 +271,17 @@ namespace NebulaSoft
         {
             if (disposed) return;
             HideBanner(true);
+            if (SdkAds.IsInitialised)
+            {
+                SdkAds.ConfigureFrameworkPlacements(Array.Empty<string>(), Array.Empty<string>());
+                SdkAds.ApplyFrameworkPrivacy(new ApplicationPrivacyConfiguration(VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: false, usesExternalCmp: true));
+            }
             disposed = true;
             foreach (var detach in detachContentHandlers.ToArray()) detach();
             if (registered) SdkAds.UnregisterListener(this);
             registered = false;
             initialization?.TrySetResult(false);
+            terminalCallbacks.Clear();
             AdEvent = null; BannerChanged = null;
         }
     }

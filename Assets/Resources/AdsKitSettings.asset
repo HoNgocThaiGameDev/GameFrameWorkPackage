@@ -15,8 +15,8 @@ MonoBehaviour:
   m_isEnabled: 1
   m_forceTestMode: 1
   m_autoLoadRetryDelay: 15
-  m_userTrackingUsageDescription: This identifier will be used by advertising networks
-    to deliver personalized ads based on your interests.
+  m_loadTimeoutSeconds: 30
+  m_userTrackingUsageDescription: This identifier will be used by advertising networks to deliver personalized ads based on your interests.
   m_autoInitOnStart: 0
   m_loadAdMode: 1
   m_networkSettingsArray:

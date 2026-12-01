@@ -1,0 +1,3524 @@
+{
+  "Assets/Plugins/VoxelBusters/AdsKit/CHANGELOG-NebulaSoft.md": {
+    "sha256": "9651b4e2da8d620924e510e3c86e53dbced303950ea6689fecbfe06c5809a856"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/CHANGELOG-NebulaSoft.md.meta": {
+    "guid": "dc40b4645728ad2448e58da93bdd02ad"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor.meta": {
+    "guid": "d46306935b5734cc28daa4fc55382f3f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitAdNetworkAssetsImportChecker.cs": {
+    "sha256": "f8e22008cbd0dbffac3ac8b6f92783923cfa23ead28fa22a1fb4d3dc2c04fb11"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitAdNetworkAssetsImportChecker.cs.meta": {
+    "guid": "148dda0938cd24fd3aca710654f57d73"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitEditorUtility.cs": {
+    "sha256": "ea40a608f9af64594e3382755c2e96f2f311dbafb32ddc52b185a546467e163e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitEditorUtility.cs.meta": {
+    "guid": "503575fa92eb24cf1b01357089e033e5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitMenuManager.cs": {
+    "sha256": "9f4f916617702fceda8e0388d7cb452bfe555c2e8fd259adc54794b04e8e423d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitMenuManager.cs.meta": {
+    "guid": "987ba56104e574a03984af6b837f73e2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitPackageLayout.cs": {
+    "sha256": "a1ee97f27e90e7052f85e42cc12a772d92ec9cedc54ae05c6f2f2d3c784ee034"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitPackageLayout.cs.meta": {
+    "guid": "5905f82ff154b4d50b48c9a0f0f865e9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitSettingsEditorUtility.cs": {
+    "sha256": "6a47bf28916a5f69e230ffc9d6471973dd9979d7efdce05bcc981960f6dff1cc"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/AdsKitSettingsEditorUtility.cs.meta": {
+    "guid": "bc3366778ad1b4f108e7488b5439f68c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline.meta": {
+    "guid": "e210ce579d3df4766b4101c492c298a0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Android.meta": {
+    "guid": "5403c863fb2f343ffbfb5c2ee2add513"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Android/AndroidManifestGenerator.cs": {
+    "sha256": "1140984767f827042c1e122e2ae8783b3117b95f4aae2ed676768d83d0ab2787"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Android/AndroidManifestGenerator.cs.meta": {
+    "guid": "324e8c83543e04c15bff28bd5b2a4038"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Android/GradlePostProcessor.cs": {
+    "sha256": "80df512e147d153d197137e60d11fe9a2a3d6265ba4440f51ee55c8b8d84744c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Android/GradlePostProcessor.cs.meta": {
+    "guid": "72069f949aaee4c8cbf6eef62ebc3985"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Xcode.meta": {
+    "guid": "4a195b9a14be94d50aa0c3e949f7e009"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Xcode/PBXNativePluginsProcessor.cs": {
+    "sha256": "c873b5907f8d969e682a3f54de82e5dafdd333c9ac87e08fce73e1699a3f7e8c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Xcode/PBXNativePluginsProcessor.cs.meta": {
+    "guid": "5d979bf6440af457da1a28fea84a5619"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors.meta": {
+    "guid": "18bdb3de5a9fd4c6ca70ff72a1802509"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdPlacementAttributeDrawer.cs": {
+    "sha256": "4780f420acb111e5752e132e07d89539f5c50e09c264a1c54cfc0855e8b4fe50"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdPlacementAttributeDrawer.cs.meta": {
+    "guid": "95f6c8531fb23461a90ff74201472024"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdPlacementComponentInspector.cs": {
+    "sha256": "51d5a39d14165a6032240d43afe5a092dcbbcb9bf29888c2ea2b565a486d164e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdPlacementComponentInspector.cs.meta": {
+    "guid": "1f969c516f90742a7ad3237d5012a3f0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdPlacementMetaDrawer.cs": {
+    "sha256": "b163aa409cdfb37a5e369b1293ad6258766eb1b333eab20db775cd939ed7a12f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdPlacementMetaDrawer.cs.meta": {
+    "guid": "91d5935f46c474c6db3e039319bf3e73"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs": {
+    "sha256": "fa6f906a4cb86c85f676439f175f56bd176ef089d155d2c15400554f6065b4c8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs.meta": {
+    "guid": "1f86c886f29eb45bd9675adbc410e91c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/BannerAdOptionsAssetInspector.cs": {
+    "sha256": "262511c49c56e881d696a83d3abc15552fd8e6e27e6c438f4c4f50b0c9b2f790"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/BannerAdOptionsAssetInspector.cs.meta": {
+    "guid": "de5797563fa7e445d8861542862a9948"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces.meta": {
+    "guid": "c6bb69ea696ec459eb669a1ca434c1e5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces/AdNetworkAssetInfo.cs": {
+    "sha256": "4769bef744f6c661b90989497143a621f992c68dac60a633f36d60aa30a9cad8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces/AdNetworkAssetInfo.cs.meta": {
+    "guid": "0f25a0f5e533847ae975989c207d93f3"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces/AdNetworkSettingsSyncer.cs": {
+    "sha256": "5849bf1ea06cef8962af32442de88f68256f8becaa587920e1fea7395513d9df"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces/AdNetworkSettingsSyncer.cs.meta": {
+    "guid": "6a42a55c3b7464c209818ac5f598366e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces/AssetImportManager.cs": {
+    "sha256": "f2db7295ddb9904e66a81e56a55501e1243c038fc936e20ecf310fe1de8b4146"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/Interfaces/AssetImportManager.cs.meta": {
+    "guid": "3b73e90e683df439c9f320513b4560e9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/UninstallPlugin.cs": {
+    "sha256": "2f032c9cbdfaa275e7dee4e33258f3ae0efce1eae2db37a63ebcfe3fa494fb6e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/UninstallPlugin.cs.meta": {
+    "guid": "2205ba2f0f76d426e91fabf37be68283"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/VoxelBusters.AdsKit.Editor.asmdef": {
+    "sha256": "8006fd066eb628b0f0c2a1e0ae0ce859bd8cdbcb7531ec001ae0d0fdb3aacc60"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Editor/VoxelBusters.AdsKit.Editor.asmdef.meta": {
+    "guid": "42b7c61b3b70c4a17930a5ddb28a5a50"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources.meta": {
+    "guid": "4d7819592cb8847098c0fc8b22a59797"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Documentation.pdf": {
+    "sha256": "1f4f77f6be849536dbf66a72dd957496429cb2168b6ff123fcd4cc6e8636d72a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Documentation.pdf.meta": {
+    "guid": "117dc8e2b303b402899115ef1b8261c7"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages.meta": {
+    "guid": "e8f023159716d483d865145741215203"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAdapter.unitypackage": {
+    "sha256": "c41f37ce90448ac407dbe3a234e62d7553b1d24833bd0ad531cb3e8753a16722"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAdapter.unitypackage.meta": {
+    "guid": "7428bfadd29d2461b8a026bef350553a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAsset.cs": {
+    "sha256": "bf7b29c0bd75a2cb532f04df90a97c27e7efa481eafa9e8e907761a7fb1b8173"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAsset.cs.meta": {
+    "guid": "0da4d81f8339d470ea467caaa922cb55"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAdapter.unitypackage": {
+    "sha256": "828b69d41f2d055cb4163df15633ad486e3f9f5e8d7701f6029390a02c7039bc"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAdapter.unitypackage.meta": {
+    "guid": "e28fda64487ed44e78b19ee1e0f9efbb"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAsset.cs": {
+    "sha256": "e65e1db48331672719dd7dde5d76c0d0169d65527ae80c2c797d40645ac6ac08"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAsset.cs.meta": {
+    "guid": "b59bffa8ef816482a88ea714c396480c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAdapter.unitypackage": {
+    "sha256": "7fa3eceaffe0da78f149040e4458fe84472ebca99e6a8a2c862289d3db0ed08f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAdapter.unitypackage.meta": {
+    "guid": "617ad8d8d46064bb0a0a9e0d266197e5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAsset.cs": {
+    "sha256": "19a0f7b7a46b87804ccbb9503025e9c36b304359d727918263332756c53984d9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAsset.cs.meta": {
+    "guid": "e199ade4b4ef6451589285dfc2b0154c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Textures.meta": {
+    "guid": "e4ad6a9a747174fec81c3bc12f1f5539"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Textures/logo.png": {
+    "sha256": "60617ad60e2a75cba77dbd631f45834827c2b167949f8e82d10545aae0258869"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Textures/logo.png.meta": {
+    "guid": "37129a3ead4094b2fade6df71b94232e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples.meta": {
+    "guid": "2fdd5bd0862344afdb19067d2daf67ab"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scenes.meta": {
+    "guid": "78a668d1ab2dd4041b8c1db3188eb6b6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scenes/AdsKitDemo.unity": {
+    "sha256": "d39755066e123988de2b78a92051170c06169507fd8bc25ac86972335bfe01d1"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scenes/AdsKitDemo.unity.meta": {
+    "guid": "dcc2c5b48aab8471382c4dbbced5ba73"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scenes/AdsKitNoCodeDemo.unity": {
+    "sha256": "96a05f1fca70deef657bf77d004966eeb70e1a3bcfdbb004dffb7158ada0381e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scenes/AdsKitNoCodeDemo.unity.meta": {
+    "guid": "0f0abfe5f1b72431aac0217c7215db62"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts.meta": {
+    "guid": "6e2d013fa0945416a96f968fc8baa4e4"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts/AdsKitDemo.cs": {
+    "sha256": "70c96fe270084de9c29c1a7bd7284ce026b11ee7b644f47359f4fee6f2c8b7fb"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts/AdsKitDemo.cs.meta": {
+    "guid": "a6c687ae7c1b846798127f63abcbf34b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts/AdsKitDemoAction.cs": {
+    "sha256": "e9cce888cb6e62ed583fe95e496889359eb0369fb7b7d64e93d6329040538445"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts/AdsKitDemoAction.cs.meta": {
+    "guid": "67d8ed3c5004e454d8a3508e68a36fbd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts/AdsKitNoCodeDemo.cs": {
+    "sha256": "2230a64d9598180c763fd21ba757e8941ecce710fe0a3366307f9cf96e48757a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Examples/Scripts/AdsKitNoCodeDemo.cs.meta": {
+    "guid": "37767cbdc2efb46d18dd4003172f1b8a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated.meta": {
+    "guid": "b6ababa70e761be4f9c2e08a961d0f57"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob.meta": {
+    "guid": "449bdc1ad9aa9438ca79da0961bcdd52"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/AdMobAdapter.cs": {
+    "sha256": "d385a7884274d6cc23ee69ddf49cb2ee53e5f8d5bcfd921c5be599e4190f4fac"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/AdMobAdapter.cs.meta": {
+    "guid": "5962dec362c164b60a1fcdacda19620f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/AdMobConsentProvider.cs": {
+    "sha256": "80cf2f2851e161097556b7bcd911ce78269eb4f46d1a16811391886caa9a9e42"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/AdMobConsentProvider.cs.meta": {
+    "guid": "582b769ba49074568b13bd5d136aa1b0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/AdMobUtility.cs": {
+    "sha256": "e2171aee028fdea9ee7967073ea385661ddb620a91f6d6ee05d59dd56bcb60d8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/AdMobUtility.cs.meta": {
+    "guid": "9ac31221212a642e98bfc2a3bb486978"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor.meta": {
+    "guid": "442039a26622a4e658cb1e497813d80b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor/AdMobSettingsSyncer.cs": {
+    "sha256": "38ec51e5a2dd9c7f65e9b3de3789f30376b0a22951bdfe3f8e5bad34d92842e6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor/AdMobSettingsSyncer.cs.meta": {
+    "guid": "25a920bbd26b7445cb1096ee35554e7f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor/AdMobTestAdUnitsSyncer.cs": {
+    "sha256": "93337c7ed9b6a76730e742fbc19bcdbbdc1b0ff2d8adc9b8856ffe4a04ba9e89"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor/AdMobTestAdUnitsSyncer.cs.meta": {
+    "guid": "af9a8fb5df4f04a629c956d9dad49289"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor/GoogleAdMobSettingsProxy.cs": {
+    "sha256": "9a62e860ae54d06da1f66c1c3fed92e40d6f218ab827ae23273bdf6746d21c34"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AdMob/Editor/GoogleAdMobSettingsProxy.cs.meta": {
+    "guid": "4f64ee2cf5b3e4115b48608488caace2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin.meta": {
+    "guid": "8ede490dde9374e6099ba7ea50dc8781"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/AppLovinAdapter.cs": {
+    "sha256": "9421172a752db3168f0827935e2abd75c07d9a982ec65837164c0a41bcc1aa07"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/AppLovinAdapter.cs.meta": {
+    "guid": "5370ba3acfb8e451797268c6307e6407"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/AppLovinUtility.cs": {
+    "sha256": "90bebbd1845ee71ca7766ab2ca2eb9c31eac9782bafcd8b2ece8a5029e4b1b52"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/AppLovinUtility.cs.meta": {
+    "guid": "d8f3acb30ce3140d7b7d9e22a39de472"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/Editor.meta": {
+    "guid": "be461b6b4cfdd40ebb37c70a124ae777"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/Editor/AppLovinSettingsSyncer.cs": {
+    "sha256": "daba3ad068f600c920f62f4201ab846fb7db226876b19c97edc5f5ee5d06f239"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/AppLovin/Editor/AppLovinSettingsSyncer.cs.meta": {
+    "guid": "f5f93677f0585452596043bb56dabe9e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/LevelPlay.meta": {
+    "guid": "28b8a00700a124b228586341fd20124e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/LevelPlay/LevelPlayAdapter.cs": {
+    "sha256": "1439799f596503103095250231026ad05d47184bd7e21ebb21ba9cfa155c285f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/LevelPlay/LevelPlayAdapter.cs.meta": {
+    "guid": "a233b26eed1284bd29cdc0ef43c388f9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/LevelPlay/LevelPlayUtility.cs": {
+    "sha256": "4d96d5a9667c4eb027353e08ce03974a61ffdd5c9af89187937bb98af79b0559"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Generated/LevelPlay/LevelPlayUtility.cs.meta": {
+    "guid": "1b2b9ef355a694fdc8a544c7440581b8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/LICENSE": {
+    "sha256": "296e286dcef200c7719278554dbb6c93a660f5fb8076c2b5ed5eca74279f37b1"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/LICENSE.meta": {
+    "guid": "0565e746aa0f45647815295157ef4bc8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins.meta": {
+    "guid": "4eab45945c5444642aa4f91fc261f7fd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins/Android.meta": {
+    "guid": "a270be899ade2400cb9d87d4a9e3b5c9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins/Android/com.voxelbusters.adskit.androidlib.meta": {
+    "guid": "112f3b6a11a0d4469b8042d125b71daf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins/Android/com.voxelbusters.adskit.androidlib/AndroidManifest.xml": {
+    "sha256": "caa73bea9383dba8e24fd3f3c593f92a4d677cd08e3f113b73b2a29364f81077"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins/Android/com.voxelbusters.adskit.androidlib/FindMethodCount.command": {
+    "sha256": "c982aa1428437b03a661f6ad0a087ebfc1919e7941ad282f4d9154cbf4c41711"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins/Android/com.voxelbusters.adskit.androidlib/build.gradle": {
+    "sha256": "8de76282d89a3d197519f53e9cc797ce7a597be9f89f856a09a30218d26aee4d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Plugins/Android/com.voxelbusters.adskit.androidlib/project.properties": {
+    "sha256": "55e6fe588c21140b8e75833bfb3a283dbd2013cc661852ac5a29e91334c0bd56"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Resources.meta": {
+    "guid": "684e337909b5548a698e255605b4616d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Resources/AdPlacement.prefab": {
+    "sha256": "f271a9a1c5a4f268693c703867890d1d1503e85260294668feff958c790e68ec"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Resources/AdPlacement.prefab.meta": {
+    "guid": "bed817b25076340eaaf2a619b8db7b45"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Resources/Internal.meta": {
+    "guid": "3db1c63d58f094cfc9df15889b4a274c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Resources/Internal/TapjoyUnity.prefab": {
+    "sha256": "495eb70f89efb8f1efc5f8fbcb14a19335cc5ba699a805309fff5ae6de6ecdd5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Resources/Internal/TapjoyUnity.prefab.meta": {
+    "guid": "4a5c73817c3d14121b6ccac362e84ce0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime.meta": {
+    "guid": "d8320a811c89b48edab466453297dca7"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters.meta": {
+    "guid": "340ff780fd63448139ebc097900013e3"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdBasicInfo.cs": {
+    "sha256": "d6a13b0bb4375260aa3d80ebfc809edb4f112faf4f46a64af37e207de6f78120"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdBasicInfo.cs.meta": {
+    "guid": "2953b29fe7f4840c5a4ec4f89236a816"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdImpressionInfo.cs": {
+    "sha256": "21421076881064c04c733f5fe2cef17f62d90c46066a1c0332dcea3be0623aad"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdImpressionInfo.cs.meta": {
+    "guid": "72662950a6c944785bf5c22c9dceaf25"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdapter.cs": {
+    "sha256": "6ec5a23ec8dafbbf736f60c91e5a45ecebacd117866a5952bb40fb8c4f5c0ce6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdapter.cs.meta": {
+    "guid": "9e7b629cc28a54250b2938210c80284c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkInitialiseProperties.cs": {
+    "sha256": "f87c716373dd00d06eebdacd172d3c28dd81b6f514d7177e17c71c362e8f0541"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkInitialiseProperties.cs.meta": {
+    "guid": "673aa0697ae654ad397fcbb55604242d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkInitialiseStateInfo.cs": {
+    "sha256": "91df3e4f20f7723d77640281235adcffa3bca6530b383b154da5b44c09efc059"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkInitialiseStateInfo.cs.meta": {
+    "guid": "d096a588a73e04c23a1c1222c2dc26d1"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkLoadAdStateInfo.cs": {
+    "sha256": "19712e4c2027f0ac615ba3aeffa44e147d81628644231cbe166374f01ce0745a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkLoadAdStateInfo.cs.meta": {
+    "guid": "c3f522609e89c4b218d84d5350b7aaf6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkShowAdStateInfo.cs": {
+    "sha256": "6b2a8cd073b8d7f5c870be5892785eceaab3b88a20207c0dffa267765c99e45b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkShowAdStateInfo.cs.meta": {
+    "guid": "33ed12bf140cc4a4986dcc8b940c1c89"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/AssemblyInfo.cs": {
+    "sha256": "10ec1db7465f4ba03f1359e82fb657c85675bde504ef5243a01cef5a6ad73f7f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/AssemblyInfo.cs.meta": {
+    "guid": "140c5e9987f434abd8c0e2da946c6504"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes.meta": {
+    "guid": "60bec298c261d4c2d91b437dfb201b85"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdNetworkAttribute.cs": {
+    "sha256": "a953d4ee21609a87dc511e0688cc08177d1d98e827b1e959dde47136fd1a21d5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdNetworkAttribute.cs.meta": {
+    "guid": "2d1deafa29da54b89b701833685d7df9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdNetworkCreateMethodAttribute.cs": {
+    "sha256": "551a51d8e9d94f15e940075d2d19829c1c639716743cf5cb229524e7a3815297"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdNetworkCreateMethodAttribute.cs.meta": {
+    "guid": "8c742848e59d346b6988fbd6d68754cf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdNetworkIdAttribute.cs": {
+    "sha256": "f95d5a45e2bc5e348c783abf4bcc74c1f1cdbc96136d925cf5e9720d1d2ab566"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdNetworkIdAttribute.cs.meta": {
+    "guid": "15071d21dfae942abb822e48a1bc2c3c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdPlacementAttribute.cs": {
+    "sha256": "3626a38f08922fefa52f14d407f75e0a508ea32808a42fba072ac6ccd32d2ab2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Attributes/AdPlacementAttribute.cs.meta": {
+    "guid": "48f75833ed3c7447e9c63906e0b0350c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components.meta": {
+    "guid": "2975743ab0831430083bd2cb8fdb2981"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdPlacementComponent.cs": {
+    "sha256": "69de1df73d864a9674917d8d3cf89cc0f470aaa944963b9e62bd948e3294f4a0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdPlacementComponent.cs.meta": {
+    "guid": "48cb436ebf4444e99b96ea886b3b9be2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitAdLifecycleListenerComponent.cs": {
+    "sha256": "356f535578f4d7a7654af1fc5af8745bdf3a3a7f311465f09f88c8dd70725c9a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitAdLifecycleListenerComponent.cs.meta": {
+    "guid": "0a6872c926ce047e7bc08998a96536bb"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitHideAdComponent.cs": {
+    "sha256": "ab291aef171a81737ad7b5c12e2b8570689a725bc4a69420228d0ffd104add03"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitHideAdComponent.cs.meta": {
+    "guid": "c0dfa4f70ff104ea199d36a113dfc6c3"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitInitialiseComponent.cs": {
+    "sha256": "7cb67d3fb00b9de6de257a29c6be38c67c9008530b96d22ef9f73dc3f151a12d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitInitialiseComponent.cs.meta": {
+    "guid": "b22741a408e9d472d896b99647634f01"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitLoadAdComponent.cs": {
+    "sha256": "1a1dc8690e83c4ec3fcb0400dff15fa40607e9632111758f87ed37fc24ac7db0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitLoadAdComponent.cs.meta": {
+    "guid": "cb2e306c6a46d42fa96084a140c145bb"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitShowAdComponent.cs": {
+    "sha256": "249e3f78ec5fc3700674c683506e7ba1d1230446402be5c364871f252ee73060"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitShowAdComponent.cs.meta": {
+    "guid": "9c182af51aaf1435da42fbe5a8929385"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/IAdsComponentBridge.cs": {
+    "sha256": "780253a9c243aa124a6dc78f761b21c0f8446db9511dce0db2fddea64298741f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/IAdsComponentBridge.cs.meta": {
+    "guid": "32d8a9616b3814e47bbbd9dd2ec1595d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants.meta": {
+    "guid": "ff5999602c92d4222aa640cde6e3c69a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdError.cs": {
+    "sha256": "eb8913a5fc167831cfc503fda2d658cbe701217a8ed57913d3a16a1530d713b3"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdError.cs.meta": {
+    "guid": "ec52603fec30e4365baa075f31052f72"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdErrorCode.cs": {
+    "sha256": "1c78eab3eb0eff5ed7a6cb5c92c85aba0af759a018f0e42a78a27fbe39b6c44a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdErrorCode.cs.meta": {
+    "guid": "6848d62b9c00a42f6968298112087e49"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdNetworkInitialiseStatus.cs": {
+    "sha256": "4fe01b214115be94c1018c67d790c3de6db488959c297f3691087630306e47a7"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdNetworkInitialiseStatus.cs.meta": {
+    "guid": "dd5309da7fc924484bbb6de76ad2cd81"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdNetworkServiceId.cs": {
+    "sha256": "031110cca6c870d5cc78edb334682eb98c1df3741892b7ce38497e67ceacbafc"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdNetworkServiceId.cs.meta": {
+    "guid": "f5579159070b54efdbe4a09b2f5c2029"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdPlacementState.cs": {
+    "sha256": "af4168c19d32e965008c7a86ea27089efb1ab19b70e8cfc8ddb168968f98dd05"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdPlacementState.cs.meta": {
+    "guid": "a2560a416b66048e185433a1aa35dd32"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdPositionPreset.cs": {
+    "sha256": "da5bdc45976bbb36f96846ff4a024af763b7c10e326334f8ce04786d593b7f0d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdPositionPreset.cs.meta": {
+    "guid": "21ca2c0e0465441fa8d91841778b85bd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdType.cs": {
+    "sha256": "dab1ec287935e22e7ccd5587a09a20fd4d5bab7e2e641e2165372e7842d1a20a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AdType.cs.meta": {
+    "guid": "878dd188bf9bd4c50aab5ce37cb48f8c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AssetConstants.cs": {
+    "sha256": "bf7b2a6e1c22280cda54ca8afbadfeed4cf66f55422175fddaecce5402a58794"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Constants/AssetConstants.cs.meta": {
+    "guid": "ee18e8ea48e5d4827b439478748cdeba"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents.meta": {
+    "guid": "8c6ac5bbe292c4c62be90bee3c3f9740"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdContent.cs": {
+    "sha256": "1ca81eaaf2958a593e15cd1fb2e8d79fd9d3f580d0ee0c539634f5debe910ad5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdContent.cs.meta": {
+    "guid": "6bb662d18b1a3486392e405dd2bad3f5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdContentOptions.cs": {
+    "sha256": "a829941a6f8d03dceac18ddeabd273ddf2ac134a0bf0bea6b0addd53629dd86a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdContentOptions.cs.meta": {
+    "guid": "03fb24e4351444320b424d199f087acf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdPosition.cs": {
+    "sha256": "728d4a32440d1872a872ea0a711608003baa539be779d4d58a024bd3543bccf0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdPosition.cs.meta": {
+    "guid": "71dcd6a0b34dc47769617c5cdd524ce0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdSize.cs": {
+    "sha256": "58edc91b35849bcb5c50de3eb2e64812308ea4f611c2f3c9b4f65a1b6b5a5761"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdSize.cs.meta": {
+    "guid": "079ea41fd9b49495284670f0c3f81276"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/BannerAdContent.cs": {
+    "sha256": "0d44170cf4701a0f368c1c394dcf521c43e972389de3c5321693c618db67285d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/BannerAdContent.cs.meta": {
+    "guid": "a17702d71cdf7455a981561b6adb3e19"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/BannerAdOptions.cs": {
+    "sha256": "b1e14f4603e33fd168a0eb0990d244b061af546b8aa759f47a48050e1e790d63"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/BannerAdOptions.cs.meta": {
+    "guid": "b85187b970e944cafa5a98614959ec73"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/InterstitialAdContent.cs": {
+    "sha256": "acdc80685d201e7dcc3e69ac4f3af70675935abac3c2865624fcae82c4929a22"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/InterstitialAdContent.cs.meta": {
+    "guid": "34dd8c6dbbd0d44a49b490c82bdbd4c8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/RewardedInterstitialAdContent.cs": {
+    "sha256": "d18c0f4955d9706c6959de261278f7e829e797e95674a8e50c6af3ae77acac72"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/RewardedInterstitialAdContent.cs.meta": {
+    "guid": "050e3f7b77a794371884c5e7f554971f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/RewardedVideoAdContent.cs": {
+    "sha256": "b1c218e3fc0e864eaf923a159eac085a87c6821de1d5db63fa27540c143a208a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/RewardedVideoAdContent.cs.meta": {
+    "guid": "1387fa415d8c5421ab46e8f05a6aebf2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/VideoAdContent.cs": {
+    "sha256": "1d544419bf33bcaeb58990a18e8993f44dd5db67e307356865a9c46eedcf7426"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/VideoAdContent.cs.meta": {
+    "guid": "4afd6cf0ea28446d79c71ec5d2569aa9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager.meta": {
+    "guid": "c4e554a3337e34be9aafb1b9c4904725"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdReward.cs": {
+    "sha256": "bb5e286a6efcd408f5e5583bbfcb56971f3f767d8cf7ccfaca9d872c41113e8f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdReward.cs.meta": {
+    "guid": "b0cfef13894a74e8fac0092b029cfefd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdTransaction.cs": {
+    "sha256": "90ca21cc5d3d1527c143dbf23a3af6b3b04c20cb1a50591dfa4f7a01409f1c82"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdTransaction.cs.meta": {
+    "guid": "1aae3d6b3c2524028a9af78148a873c8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManager.cs": {
+    "sha256": "230b7761f7f52918b47673430ec1f966548df5746fc12a905a2374f462127895"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManager.cs.meta": {
+    "guid": "e6c70a3136fd449ba8ecc84a245be09c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManagerImpl.cs": {
+    "sha256": "1819f507392da4cbe67507c9ad2a8ffeb77a5f0ade3bad7c439dcd8b615797e6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManagerImpl.cs.meta": {
+    "guid": "80e2c22001537485b979a2bebb75a244"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/IAdLifecycleEventListener.cs": {
+    "sha256": "7269a00e1ce16fb313ee11625eb0aab5494cc86788d586c8f6106c5903e0dc01"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/IAdLifecycleEventListener.cs.meta": {
+    "guid": "e1b9278136e0b4d4798705bc0d6fe480"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseAdNetworksOperation.cs": {
+    "sha256": "cf780884b13f90799f023b14393b957f7a019f02b3485c4212b6123f5ad59a9c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseAdNetworksOperation.cs.meta": {
+    "guid": "904659aa8f5c740958d5b0c7dcb170f5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseAfterConsentOperation.cs": {
+    "sha256": "035bde2dcfd651b8adb6f25369e7b77dbc4fb13d98fb1093394a50079e36ac11"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseAfterConsentOperation.cs.meta": {
+    "guid": "d69c0af3ed56946c98017f350a3642da"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseResult.cs": {
+    "sha256": "8dc24c3ccc3118e6e4c5cf5dccbc8437791a806d7272dc4daf49b64d631a924c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseResult.cs.meta": {
+    "guid": "c2a54abf074584ef69fe46bf2aadd0c4"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdOperation.cs": {
+    "sha256": "68fd829acc7dd46af08570b11f1b83d3d5d7f5e523a0793b566818e98428ba5a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdOperation.cs.meta": {
+    "guid": "18eb39bcd607f4a8799d9bc75b61449e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdRequest.cs": {
+    "sha256": "35c6a2471e1fcaf48c5c308d0843fadcc60d0278ac1b0c9a7e63030f73ebbc2f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdRequest.cs.meta": {
+    "guid": "18928613d51694a8596af480cf8288a5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdResult.cs": {
+    "sha256": "66577c79cdde8c5e09c9206c30637b9ed51b7e2c96e77fab7ad5422ac6b1b49f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdResult.cs.meta": {
+    "guid": "1dea5b16a1e1b46ff9aaf77de3a6eb34"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/ShowAdResult.cs": {
+    "sha256": "9c2112e1c6168967e6bcb1223886e650d91c7772ec270f73105d004e2c3aa40c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/ShowAdResult.cs.meta": {
+    "guid": "41eceffec8f5d445bb7c84e8bf75896d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/ShowAdStateInfo.cs": {
+    "sha256": "0b552ec11bbc4048b1a27dfe5383081a225993d202783bb4c8087dda344443d9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/ShowAdStateInfo.cs.meta": {
+    "guid": "a9eb1eab3ecbb463f8346c85010011ce"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc.meta": {
+    "guid": "b2772a29d073a425db37d71ae46ed20a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/AdNetworkRuntimeImplMeta.cs": {
+    "sha256": "13eb9cb7a81dc727e19879084e2fea2c8910b4de5aca4d557c6fbe3f4b8cf702"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/AdNetworkRuntimeImplMeta.cs.meta": {
+    "guid": "de1077bd8fc134d88943f610b6cce646"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/AdServices.cs": {
+    "sha256": "3bb45cceb78e7e9cbebb24001143b806ed301915c90c635f6fe14064d14de374"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/AdServices.cs.meta": {
+    "guid": "5411914f11a8e479486fec6de6e19f00"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/AdViewProxy.cs": {
+    "sha256": "1fd5c493c72de6ef6ee66ceae5d3f0386b3af83caca155a8ad6f24f71da72afb"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/AdViewProxy.cs.meta": {
+    "guid": "3e8bb3ebcc3be47db81c65560cdf5933"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/DefaultAlwaysAuthorizedConsentFormProvider.cs": {
+    "sha256": "9c076213072810f7e46d763d4d789eb7600fe6c8e1f27cbc95afad004ba46833"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/DefaultAlwaysAuthorizedConsentFormProvider.cs.meta": {
+    "guid": "3db430c52a96845559f1b5085d944ca8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/Extensions.cs": {
+    "sha256": "052f85af24f0e757367dec4d9f0070e02388c1e1b88b400d34eb975e37b9122d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/Extensions.cs.meta": {
+    "guid": "7016bca023fc8466eaf807110fd66c8b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/Helpers.cs": {
+    "sha256": "878e96e50241b6b579946775f8d820fe5ee4c8a92fbd7e3dc103d368ef9bb9ca"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/Helpers.cs.meta": {
+    "guid": "12d7c8eb8ddfe464ea55ae1e37abed23"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/IConsentFormProvider.cs": {
+    "sha256": "bf193d73617e718e24bd84d89ac58489136c19d42b53d66ad1961e1142fe1ed5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/IConsentFormProvider.cs.meta": {
+    "guid": "77e4bd664f03a4689ad78dbd8e913dce"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/UserSettings.cs": {
+    "sha256": "6e164fbbfba35d6864de5098031dca3d468d4741b11f82d272bbc4a7c328b49f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Misc/UserSettings.cs.meta": {
+    "guid": "e99025f775451471d806a82573226d75"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup.meta": {
+    "guid": "ec3066c34a02c429b8c974a380e94635"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdContentOptionsAsset.cs": {
+    "sha256": "58b713e44525e2453ee010061964cb41d9f2c949680d2b7507f38f8fb88464ba"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdContentOptionsAsset.cs.meta": {
+    "guid": "78125ab4f881b4ccfa15d9885d9366bc"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdContentSettings.cs": {
+    "sha256": "aaf4ecdbbcbef54861f0bfc268c4f348f0ba699f2fec8ece1580dfde6062da78"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdContentSettings.cs.meta": {
+    "guid": "02aaec658ddb246848ee8334d49b870f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdMeta.cs": {
+    "sha256": "9139cb23d629ec79be2c607064d899cc0209c2044eb087cd40c8d383bae3af0e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdMeta.cs.meta": {
+    "guid": "d1748c38a1d47491e9308754608660bc"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdNetworkPreferenceMeta.cs": {
+    "sha256": "f0d67da4124b26365244087a4fbdde3ff9d1c82aa8d082e1b93f244c2e9df6b9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdNetworkPreferenceMeta.cs.meta": {
+    "guid": "b210ea15158024c3f8e3aab58a81d0dc"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdNetworkSettings.cs": {
+    "sha256": "51f9f96eaffb10c5702848f8471e82afc7f07ace06553983c65ba057ee1ac040"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdNetworkSettings.cs.meta": {
+    "guid": "290b5e655f35a46f1a3d79e12822181f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdPlacementMeta.cs": {
+    "sha256": "46b80af2c460e9c3821368f0d2d8febf42e733a2ef6ea297eed8dffb7fe7ea54"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdPlacementMeta.cs.meta": {
+    "guid": "ea0c4b7ef321a411bad98f0ef98d6315"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs": {
+    "sha256": "0143710510ff3d3df427ca43ac2f85b5a97c72a49414d070cb967e3f25cf4242"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs.meta": {
+    "guid": "37e64e32fb2cd4151be3655efff4145f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/BannerAdOptionsAsset.cs": {
+    "sha256": "07d04650a3fff444f40ce00dbd939dcfc3e007c05b401434809a695a95d1df16"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/BannerAdOptionsAsset.cs.meta": {
+    "guid": "5970d4e4f7edc43ab8e638af0092f440"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/DeviceCollection.cs": {
+    "sha256": "c1d3e6e3d8f1a1953c2a14df6003ffe8540a3adaf9ded96500ee5f7ceb211942"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/DeviceCollection.cs.meta": {
+    "guid": "a507828f540e04a759eff5cd4df3beb1"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/VoxelBusters.AdsKit.asmdef": {
+    "sha256": "ae5de46b9608b0ac7b7df637af44af3f0057351a3fc0d6ccd4726b1699787931"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/Runtime/VoxelBusters.AdsKit.asmdef.meta": {
+    "guid": "be57067b0927844068bda053c95b48d0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport.meta": {
+    "guid": "5595ebf3026dc4777acee1de771b5386"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker.meta": {
+    "guid": "20a630543a7db4dcfae4207e8e44a2ae"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Demos.meta": {
+    "guid": "556957d046f9a45eb85bca34e91d8a1b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Demos/Scenes.meta": {
+    "guid": "0e5c6f143d8754a6580366621b6dc149"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Demos/Scenes/AdsKitDemoPlayMaker.unity": {
+    "sha256": "91d4f13f72eae29f807a62d45e62b3c9c6ca68e6ec1e9403911844fc3166d021"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Demos/Scenes/AdsKitDemoPlayMaker.unity.meta": {
+    "guid": "4e218a7755e6049668efffc3e0846928"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts.meta": {
+    "guid": "26f45bf69cc47498aaaccc889548e635"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions.meta": {
+    "guid": "07c48564fefab44349c61346b67c9378"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager.meta": {
+    "guid": "b5a9535848e7346e89e9d9ce9ff5e53e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug.meta": {
+    "guid": "8b6dbba26f3e847e08b2fd4abe325e64"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug/AdsManagerLaunchAdMobAdDebugger.cs": {
+    "sha256": "dba21d7be6374c83f3d785968cfb9ca4ff3bd1c22fdc126d3bd7a4fae1e69ecf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug/AdsManagerLaunchAdMobAdDebugger.cs.meta": {
+    "guid": "92dc7a6ea41f4480cb50dc560737c5fd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug/AdsManagerLaunchAppLovinAdDebugger.cs": {
+    "sha256": "8dfd139c026c4d18d12ebaa588178abd35a1fadab6d5b1885babbaff649964bd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug/AdsManagerLaunchAppLovinAdDebugger.cs.meta": {
+    "guid": "6ce49c61790b54bf6a2444b56e2539f4"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug/AdsManagerLaunchLevelPlayAdDebugger.cs": {
+    "sha256": "5198603575310bc79fc089a4a31b381ba1577b78efb936c0fb63982dbfea80b9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Debug/AdsManagerLaunchLevelPlayAdDebugger.cs.meta": {
+    "guid": "e189912e969014468b175be6b26dfea8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs.meta": {
+    "guid": "751751c4d3da440be9c1924ec3d50c4d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/README.md": {
+    "sha256": "323ee09460bfa5d70168aa491f31331ced313476f63cf284993bac596ac76c8c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/README.md.meta": {
+    "guid": "b8cbf0a972b3b4c8b9e5d2e66c4a6476"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases.meta": {
+    "guid": "d038044ccd6014929abd488cd7a67670"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/README.md": {
+    "sha256": "27153becb6d859c56ca6970ddbd444a805382d18e2447b2a8f36bf0b8163bdf7"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/README.md.meta": {
+    "guid": "8848ecaa3a9e14278926573f0c7df832"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-01-adsmanager-initialise-readiness-gate.md": {
+    "sha256": "b2cdc7b4e05db52f32e2b754735b330893049ca4ac47fa0168062a9729c79673"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-01-adsmanager-initialise-readiness-gate.md.meta": {
+    "guid": "76efd803669dc4f438eea4593ade8152"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-02-adsmanager-interstitial-load-show-by-placement.md": {
+    "sha256": "e9c4a3058137582d82e512aafa7ef92ef34f279511cb4fc16261e23b7138294a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-02-adsmanager-interstitial-load-show-by-placement.md.meta": {
+    "guid": "b4231f8f3d4784721a3466b6a87de65c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-03-adsmanager-rewarded-grant-path.md": {
+    "sha256": "b6309b091034a1f77228e6725e1f75764e249cc37980d9909232d6ee048d3b96"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-03-adsmanager-rewarded-grant-path.md.meta": {
+    "guid": "780ba39e7c05c403ab5ec6a1ab8cd931"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-04-adsmanager-banner-hide-destroy.md": {
+    "sha256": "8c39f91a684b8860bfec7c2396f231a68e8203adbac781be0a0eca2be1120a1b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-04-adsmanager-banner-hide-destroy.md.meta": {
+    "guid": "7c2aa85a97c3847bf980c023846a0ae1"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-05-adsmanager-global-listener-eventid-flow.md": {
+    "sha256": "dd389ad32a004fba10e31ba2a41c636a7726a052f030a033711bbf60913472c6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Docs/use-cases/use-case-05-adsmanager-global-listener-eventid-flow.md.meta": {
+    "guid": "dedd42da3d94e4bac8b1331baceb0d95"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/HideAd.meta": {
+    "guid": "c6822f7b08ac24a54ac2e625902ae45e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/HideAd/AdsManagerHideAd.cs": {
+    "sha256": "3f51fb07dc29fb2ea07b7160072a55aaa93ad190d9fc3e5e8522fbd14dd4de5a"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/HideAd/AdsManagerHideAd.cs.meta": {
+    "guid": "6bedcae2207c24fae8b13a897afb4bec"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise.meta": {
+    "guid": "ecd91b981a0d0447481c9575de09f1ed"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise/AdsManagerGetInitialiseError.cs": {
+    "sha256": "c5d42fa803de401928614d66b347d780d7404d75917ce7519268a1b8e0c83bef"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise/AdsManagerGetInitialiseError.cs.meta": {
+    "guid": "b2634cb2c8299437d869461c3a92d252"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise/AdsManagerGetInitialiseSuccessResult.cs": {
+    "sha256": "40b5ff42303d981c3bd0a4bf1a2840114fd4a0fe5f1399b5d542ed346e9d41fe"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise/AdsManagerGetInitialiseSuccessResult.cs.meta": {
+    "guid": "ec418de85997540eda080c3e3e5ebcf9"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise/AdsManagerInitialise.cs": {
+    "sha256": "f8213c76566c2a98b0b5fa74c0b0ab34c2d85b9f32637a4afe520771199a5488"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Initialise/AdsManagerInitialise.cs.meta": {
+    "guid": "e330dbfd404c34c9ebd5efe6a7212234"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener.meta": {
+    "guid": "86203934585914da6a80f2a4c8768d5e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerAdEventListener.cs": {
+    "sha256": "d7bafba995fb22efab995abf38b33482cebb4cfdb61766cb13f2e8a86c964868"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerAdEventListener.cs.meta": {
+    "guid": "92a64729304349e68215270276ef337e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerEventDataWrappers.cs": {
+    "sha256": "a2757974f936f32e49ef09ad25042ddabdf195cb906d7b2894cfccc62d7b1138"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerEventDataWrappers.cs.meta": {
+    "guid": "f737b23f2a6da4b1b83494f7799cb268"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnAdImpressionRecordedEventData.cs": {
+    "sha256": "1110c212f1bf908cf3f3fcde03d46a64a8dab41cc9a11bb9baeebd564fc46a11"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnAdImpressionRecordedEventData.cs.meta": {
+    "guid": "d65cb11a6ca5147fc9679bbbc2eeea89"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnAdPaidEventData.cs": {
+    "sha256": "2415f7538b1577f7dece18661a5661fa393dbd442a8c5c237b43dc8b67b8d54f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnAdPaidEventData.cs.meta": {
+    "guid": "f10d1a898fe5546b5b844bb8dd1b895b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnAdRewardEventData.cs": {
+    "sha256": "4223c4da83807fbe7f155e90e23cdc4b538d3dc293110b3449575d26a8d051e7"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnAdRewardEventData.cs.meta": {
+    "guid": "c2fea1a591f8441f6b7c0837c8c41af5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnLoadAdCompleteEventData.cs": {
+    "sha256": "316d6a515711a2f52331d5888bb53287ad16392594b79cf636f96953247cd5a8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnLoadAdCompleteEventData.cs.meta": {
+    "guid": "47e2956f24f7740809a95f0cc6f086fa"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnLoadAdFailEventData.cs": {
+    "sha256": "e398b1c5c6cd785c52b8e69fa27ff3fd0dce8a0f9ddfb3b0a7a857ac61584c52"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnLoadAdFailEventData.cs.meta": {
+    "guid": "7db1c2c45bc2c467c897df5518fa468c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdClickEventData.cs": {
+    "sha256": "dbbc637966c81f2e97bff7756e8f1e276ec0c9a936de8c443faddea9b9a4a2bd"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdClickEventData.cs.meta": {
+    "guid": "8ef1b06d739b04704a07e06218deb641"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdCompleteEventData.cs": {
+    "sha256": "806c353093d80edd092b2d62780445295dc876fb9d4e2e5b64c2374977f8ce4f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdCompleteEventData.cs.meta": {
+    "guid": "61ea554339945425aaa4b40a9a69a054"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdFailEventData.cs": {
+    "sha256": "90ff9391267aa7c8879ab6c4f14d13f06a74ee112845ba107039680c8bb4bd1e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdFailEventData.cs.meta": {
+    "guid": "fad47faca75f1403792dff0bbe12469c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdStartEventData.cs": {
+    "sha256": "bf8287ad31be8fa1c66156248fd473954e0b3999c9c264b5342f7267db7b2a99"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Listener/AdsManagerOnShowAdStartEventData.cs.meta": {
+    "guid": "036b3ee1caa6b48d6b08c9e5bc27d02b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd.meta": {
+    "guid": "8ed54b594d88b4caa9dd12b3240f2bee"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerGetLoadAdError.cs": {
+    "sha256": "9f1c96c90afd7f14b0e01cc636d96796a795146f8ec8290856b1834a2510c357"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerGetLoadAdError.cs.meta": {
+    "guid": "d4ab2a28b013f4e009de57d232fc50fb"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerGetLoadAdStateInfo.cs": {
+    "sha256": "525602e3952169ea8479cca1f1a0b250ac67ed454ff01e43c998bbfc40511972"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerGetLoadAdStateInfo.cs.meta": {
+    "guid": "68a0c08472614163b47429f60f554fee"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerGetLoadAdSuccessResult.cs": {
+    "sha256": "9007d53c2212800853a0dce8a37dcc40100eef01bdaa8e5c96d45342ddc993f3"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerGetLoadAdSuccessResult.cs.meta": {
+    "guid": "6806efd029a504a84b2f29b812365b5e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerLoadAd.cs": {
+    "sha256": "1d1e5566a1651c1e6b0ebf7d9993900bbfa02816e745b6cf474073d09f70e6a5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/LoadAd/AdsManagerLoadAd.cs.meta": {
+    "guid": "4a6fe73bc0cc94eed8b519568d0875ef"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Placement.meta": {
+    "guid": "e6cf22425df3a411f8f655b2059fb394"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Placement/AdsManagerGetAdPlacementState.cs": {
+    "sha256": "9fb2fe5a50b6a56fcf27306b4c7b747610595ee05336785952f97f0a70096469"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Placement/AdsManagerGetAdPlacementState.cs.meta": {
+    "guid": "d1dbd49466d684db0bc4df986f17afc5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters.meta": {
+    "guid": "dc9b9009f20544bee954017ee13f54e4"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerDisable.cs": {
+    "sha256": "91f1b2a827a4f3a899e75ab66e6ddf3f4640a11975f8b90be916929302c7c12d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerDisable.cs.meta": {
+    "guid": "bbb54c1247386487395b495c218d93a8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerEnable.cs": {
+    "sha256": "6818a3df48ba35c30fedab7469b09b1a3e041794c2c509722cadd1b2ff0dcd0f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerEnable.cs.meta": {
+    "guid": "3753de815feb64e0d92681ceb56b01d2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetOrientation.cs": {
+    "sha256": "f932388218b2ac54c3437e0c04f23a630e6786d3beffd96f76fc28c034171b3e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetOrientation.cs.meta": {
+    "guid": "d8e32ae8cd2f24ac69fb126d93608c34"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetPlacementMeta.cs": {
+    "sha256": "a9d4a01ba18f7a94df58653a88935ab42e587f4d77e1a4ce687e1763583ce55d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetPlacementMeta.cs.meta": {
+    "guid": "3ab820fe7a53d4f8eae34a630af2e28c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetPrivacyConfiguration.cs": {
+    "sha256": "3e76bf2330f7ea285e08bc22f46ad45d9a758ef10ec2c21738829c59c04965ed"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetPrivacyConfiguration.cs.meta": {
+    "guid": "2beb84864690c47208aeb11e00fe8ec4"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetUser.cs": {
+    "sha256": "92e37b5dfef2ca7855377c7c84b764c3d3ea04147d74380ffb3a46c45472b2b5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Setters/AdsManagerSetUser.cs.meta": {
+    "guid": "a42a3652287384b5d867bb4467eacdf7"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd.meta": {
+    "guid": "a0925e6b55e5b458f943fae8e6fc0eb2"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerGetAdReward.cs": {
+    "sha256": "4376a434044f3a10f4ca8f7afb1d201f767ade1196a31b363e6bfe98adaa790e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerGetAdReward.cs.meta": {
+    "guid": "97537ac0c08374b9eb045bae9e7ac598"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerGetShowAdError.cs": {
+    "sha256": "0b4d0df8f5c6f89bf55be0a954661ba230dfbde87bd54fbcfd136e7dda73b840"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerGetShowAdError.cs.meta": {
+    "guid": "0a9054504468c4f49ac5ad15512611f6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerGetShowAdSuccessResult.cs": {
+    "sha256": "507993ccc05095c4929aa35ffa1dcb246b60acdb9fdc8993d893dc3b38852001"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerGetShowAdSuccessResult.cs.meta": {
+    "guid": "5a2527c64b3ed4299ae9b0f954d2925c"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerShowAd.cs": {
+    "sha256": "8fd5fccdd6ad50ef055604b36d63097f4e3522eedd7ee78e3517a3f2d1cc96bf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/ShowAd/AdsManagerShowAd.cs.meta": {
+    "guid": "647c3e887ee9347a4accc0bf3fa64ac8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status.meta": {
+    "guid": "e83c96de00d324fe79a87cadf4fd6c0d"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsConsentFormProviderAvailable.cs": {
+    "sha256": "c51a761310ce4105040c1814154302db1e381bd3e1e65e31d7eca3c87c0152d5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsConsentFormProviderAvailable.cs.meta": {
+    "guid": "e839a7e9714464977a97ebaff4818cd0"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsInitialised.cs": {
+    "sha256": "f65a34b0db5d7d28b865ba200d03a0cf9cd8df0f923e763edb8afdf106771136"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsInitialised.cs.meta": {
+    "guid": "9280126b985794cbfb41baffbff28d24"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsInitialisedOrWillChange.cs": {
+    "sha256": "d2e86952eabd0b9858d2171cbcbf97f674c626500d608fd549f7cc7ca8d0c9aa"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsInitialisedOrWillChange.cs.meta": {
+    "guid": "2d7269a3c071c4159b7ff17a5d42bf0b"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsTestMode.cs": {
+    "sha256": "f4b233cda8ea77c716b8054c8c378894edc88b9538dfc8fbdff2da3f3af16685"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Actions/AdsManager/Status/AdsManagerIsTestMode.cs.meta": {
+    "guid": "ba1486e479bc74db6a2676c09b58195e"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Utilities.meta": {
+    "guid": "778c677c98b4f4d339133a9cf6c71dbf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Utilities/AdsManagerListenerActionBase.cs": {
+    "sha256": "88065b2fa63c9a5c964fa8d25c0e664c40e93141f2e91e4716b2496b0252bc35"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/PlayMaker/Scripts/Utilities/AdsManagerListenerActionBase.cs.meta": {
+    "guid": "375cec6cfb1414d2d894b2f1cc2792f5"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/README.md": {
+    "sha256": "70d1c46a19648a110c80e3821b602b4172125f21ebe241d4eec34b813e2b18d6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/ThirdPartySupport/README.md.meta": {
+    "guid": "7a2225202135b4201aed713f15ae4a7f"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/fork-files.json.meta": {
+    "guid": "ba035e9305ef4bf8bc0be7f1b65ee4a8"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/fork-manifest.json": {
+    "sha256": "5cc9461529c33aa346e401b3ec97b6605f8c2038da0c24d40fbb73b5fb671418"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/fork-manifest.json.meta": {
+    "guid": "140cfa4bef38dc84eb4c3403653ed5cf"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/link.xml": {
+    "sha256": "6302a874188b6ceae34ffd466a57e619566b0e4257579768263c53965e5d1fd6"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/link.xml.meta": {
+    "guid": "913f3091589ec44bf9d7334028b21968"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/package.json": {
+    "sha256": "a2b15b4e2f9bbdd914a08baaa87d7b0a2c7f2924c072f697ad544c1ea3270fc3"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/package.json.meta": {
+    "guid": "8ac6fb82f098b414bb3abd84254ad204"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/upstream-files.json": {
+    "sha256": "1e493edf9087f997c67b139d4549e7f3bb25ad965a44e2f7c7efed38f644af98"
+  },
+  "Assets/Plugins/VoxelBusters/AdsKit/upstream-files.json.meta": {
+    "guid": "793f311896dcffa4db5517d73f7f32ca"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor.meta": {
+    "guid": "2815bd3aec8ef4cdda0dd09e8ad737d2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary.meta": {
+    "guid": "b00880799a9f24f7b8a4c2e44c84138e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Controllers.meta": {
+    "guid": "36aa8feca9d884ed09e68d46a2a8a7b0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Controllers/DomainReloadManager.cs": {
+    "sha256": "7cc1bb5d1d9b508173c5e2c62dc1c16c0f9d598f96c08606242c3b5173d3d71b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Controllers/DomainReloadManager.cs.meta": {
+    "guid": "ec2658a60321e44fe81b86a95e54bd8f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Controllers/SettingsObjectEditorManager.cs": {
+    "sha256": "ad9a2a867da2384b36676c550369927d98d64887e1f5342cac744a5fbea132cd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Controllers/SettingsObjectEditorManager.cs.meta": {
+    "guid": "668d41341e45a44ed8ea4d6145939d4b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors.meta": {
+    "guid": "1207f43c46f3944158e30563ec0a499c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/CustomEditorStyles.cs": {
+    "sha256": "bc52001729bafc5dbc83936e09f69292b4df4873030fcea4c7b28eda63d27e44"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/CustomEditorStyles.cs.meta": {
+    "guid": "1e146cad3338c4e56a70c8554ed2901c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/CustomInspector.cs": {
+    "sha256": "d1ed9d6f76e3fec30d6152bcb09fc6cad4e37d3d926b2dd8246299b0c4171d3c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/CustomInspector.cs.meta": {
+    "guid": "71ff8e366aef840198f173c1b05160fc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorLayoutBuilder.cs": {
+    "sha256": "8eb63b95354e1fc0a9986d6f467fbe6988305ee907025a5bed42306a09b8ac8e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorLayoutBuilder.cs.meta": {
+    "guid": "4019dad4610704cb38751061068b7fa8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorLayoutUtility.cs": {
+    "sha256": "9d6d46aea59db8da20aa4ad5fe2cc269a665afd0450300d1338c8b166f73b1ec"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorLayoutUtility.cs.meta": {
+    "guid": "c40767cd6fb464f3b83f7e68d5e47449"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorSplitView.cs": {
+    "sha256": "5936496291befe289bf8b5873b2e8704493d49093c6fed3a4cd0ceed79ff464a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorSplitView.cs.meta": {
+    "guid": "a20197bdbee5a44b196d137503bca990"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorWindowZ.cs": {
+    "sha256": "c5e629335a98e006389cf54646c0bc8bc6f6c7941c492fc4ac1717135760756c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EditorWindowZ.cs.meta": {
+    "guid": "a0757cac8d21f499e80db0e955801000"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EnumMaskFieldDrawer.cs": {
+    "sha256": "362c71e78c968f57495b7422b0c34b42c5459113cc16cfcd8d6fc0f50627a091"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/EnumMaskFieldDrawer.cs.meta": {
+    "guid": "11e33d767c33a4a10bc1e378ed17ef72"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/FileBrowserAttributeDrawer.cs": {
+    "sha256": "fd9a01b36d9a41ad38c6f1107401d4b9978283581b7eac72a4412a81af4cd008"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/FileBrowserAttributeDrawer.cs.meta": {
+    "guid": "f924f934566204936b517248f5f8f4bd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/FolderBrowserAttributeDrawer.cs": {
+    "sha256": "13ce4d84acd2a54ebecdd2e7c5ab32207295124e81161ab35e4d80a52e9ee299"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/FolderBrowserAttributeDrawer.cs.meta": {
+    "guid": "cafbc9653f53348559d4e088e2014b44"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/InterfaceFieldAttributeDrawer.cs": {
+    "sha256": "e85222857e132cf483c844cbd587292b0304232f8f1fb855550f1cd7fa21469b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/InterfaceFieldAttributeDrawer.cs.meta": {
+    "guid": "9c5bbe7cdfcd444908de802817480fbf"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/ReadOnlyAttributeDrawer.cs": {
+    "sha256": "96c21f6afecee9733e4eac0ed4c077c19d1938d6dde4f92408ddbf550e05c93b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/ReadOnlyAttributeDrawer.cs.meta": {
+    "guid": "fb5b59ba618cd4d3a97f3f6a1f7ec0c6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/RuntimePlatformConstantDrawer.cs": {
+    "sha256": "c7bca195a798a5278f183ce6a8fcc9bd20985177ac044a4948df16831254cca0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/RuntimePlatformConstantDrawer.cs.meta": {
+    "guid": "f8345dac92c6c4d8e813c3a6cc3bd585"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/SettingsObjectInspector.cs": {
+    "sha256": "2ed11fcc1fec22d4ccf0411a3406c072e38068ff89f19727c577bee58d1281d3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/SettingsObjectInspector.cs.meta": {
+    "guid": "b40748a9ae9854787b64a0c8ccc993a9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/SettingsProviderZ.cs": {
+    "sha256": "1d98785904a88db4fa2655888ccbb936018967ff9639d1b2c95e40474a5b50e1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/SettingsProviderZ.cs.meta": {
+    "guid": "82c92451806c941888c94130f02c1a18"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/StringPopupAttributeDrawer.cs": {
+    "sha256": "9621707b78b4d47ba11ea04ebd406187a9572f23c69b397de14688266476541d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/StringPopupAttributeDrawer.cs.meta": {
+    "guid": "a787cc0f93bc1438c845ec658e1ce1d5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/UnityEditorUtility.cs": {
+    "sha256": "8c9ee0d6748a45db2fcbab503489e457b3ffc035315ebab4d804e07541870828"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Inspectors/UnityEditorUtility.cs.meta": {
+    "guid": "8a74bb08ae57c4ca79d5d452cffa4c63"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Misc.meta": {
+    "guid": "f1aed5f1786094c25bd1a7e0d9ebaffb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Misc/AddUnityPackageOperation.cs": {
+    "sha256": "15543b0c3acd243a15309bb40a6cb22487980d9d189dadc680391033e9f0e53d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Misc/AddUnityPackageOperation.cs.meta": {
+    "guid": "7a35410a8a14c41b3ae3d22ba17a44fe"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Misc/ScriptingDefinesManager.cs": {
+    "sha256": "e69764bbc9fc9a7ef4c9a42fbde0969fb686d42348909267b21f20de564cc0d6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Misc/ScriptingDefinesManager.cs.meta": {
+    "guid": "ef477a8c89c614881ab6594601f54f4b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities.meta": {
+    "guid": "3046d47b6921d4f5e8210ffad4508e17"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AddUpmPackageRequest.cs": {
+    "sha256": "0b97a35fd35ed256c9c0ad8463118905cc594bbb50242102749b105659beb95a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AddUpmPackageRequest.cs.meta": {
+    "guid": "a87b7bce048e1424984e245b62107603"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssemblyDefinitionData.cs": {
+    "sha256": "6ca7f06bc025487d9c6a6436caeab571a0e253a069e50c84439aee2fde99b51d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssemblyDefinitionData.cs.meta": {
+    "guid": "6f335c720b36b4411b4d54550b2e94d8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssemblyDefinitionProxy.cs": {
+    "sha256": "1735daf221ca327ac66ff1fd5028ea8307eeb45f8663327828fb11be4e34f2f9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssemblyDefinitionProxy.cs.meta": {
+    "guid": "b5c04f18545af4d43bfe1034aa18a54e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssemblyDefinitionServices.cs": {
+    "sha256": "4d11eb24860d7511c0b08f46c972c2749e025340e1690de7b5e54b61fe5b5bed"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssemblyDefinitionServices.cs.meta": {
+    "guid": "3f85adcf2acaf49838d6c77837b24ca1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssetDatabaseUtility.cs": {
+    "sha256": "c1f05dc3bb31f47e1f5dcabe84cc6fd5773337e4421fa883517d4d3dcf2379c1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/AssetDatabaseUtility.cs.meta": {
+    "guid": "ab0d5c5a093844a80ae39b5d66ab9164"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/DeleteAssetRequest.cs": {
+    "sha256": "2f95436695deb055d78161e07cfe52f0de685d268bae70a89050a97ac86b0b5b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/DeleteAssetRequest.cs.meta": {
+    "guid": "2204697bc932f4f28b4dad14e5c29724"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/EditorApplicationUtility.cs": {
+    "sha256": "7970bf5153ecc0feee1e44aeeb167371118e668e0641f846e31d9ea16820f7a7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/EditorApplicationUtility.cs.meta": {
+    "guid": "4f0eb0657c7f942c6a847903ed852752"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/ImportPackageRequest.cs": {
+    "sha256": "2d7d89b98bdfa526c1d3b70a77366b1515e7e74771abc05e18378cd24afa0b11"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/ImportPackageRequest.cs.meta": {
+    "guid": "a33d068e4b51149e08021407780741d2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/RemoveUpmPackageRequest.cs": {
+    "sha256": "7ed9524e1ebf54c59b5258885d5d0014ec44a98e5c264368bba3ec31a96da2e8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/RemoveUpmPackageRequest.cs.meta": {
+    "guid": "b5ea45e566aa3452aa8db2aa084333c4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/TypeCache.cs": {
+    "sha256": "717ceb18dc9e933b397bd2e9761c18f1289b44de42600b113c07e4450603a827"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/TypeCache.cs.meta": {
+    "guid": "8d14cdf5aeeb847f0ac54ffd5c03ae1d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/UnityPackageServices.cs": {
+    "sha256": "222d80aa8de43bf2b894810bb42e6f85d832763a1fc3a9ddda1dfb7447b5410d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/Utilities/UnityPackageServices.cs.meta": {
+    "guid": "4667b4f0e71ec4791afd9f9d887a0c96"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/VoxelBusters.CoreLibrary.Editor.asmdef": {
+    "sha256": "7241df70b3f4d788e9a5ba9602017f759559d4748609c2ce9f08dd3c4a47ae18"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/CoreLibrary/VoxelBusters.CoreLibrary.Editor.asmdef.meta": {
+    "guid": "2e305d2a5092a465db2a72838d17a500"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental.meta": {
+    "guid": "3e4381b029b7441f28679a1978aee2bf"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors.meta": {
+    "guid": "d402a199f95044159bdc2107cdcd3334"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors/InstallPath.cs": {
+    "sha256": "b29b704216fc418a077d45209d84c4bbca253fc41105628a61a6451d887fea09"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors/InstallPath.cs.meta": {
+    "guid": "ccdff37e3ee3d41f794ef3d1b107b01d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors/ProxyMenuManager.cs": {
+    "sha256": "7f1a930c8335e2f0d98e3c854d544a0753da4e15101a0650e3ea2561704411c8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors/ProxyMenuManager.cs.meta": {
+    "guid": "8d5313a9f9e1b4bcdb89c991f700da78"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors/ProxySettingsProvider.cs": {
+    "sha256": "05d611288b8b4ffba5328482941a9de6697a605b17f4f03ac9f4e242ed2dcd40"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/Inspectors/ProxySettingsProvider.cs.meta": {
+    "guid": "c3cf9ccd372c74ed1a07c9da30675268"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/PackageServices.meta": {
+    "guid": "eb5fe327595d0453e96752fdceb6dced"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/PackageServices/AssetPackageDependencyResolver.cs": {
+    "sha256": "ccd9497e33274b409f3c04bf4aa844efe445e9bf772e71f0c95eb51eca5c8cf2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/PackageServices/AssetPackageDependencyResolver.cs.meta": {
+    "guid": "5aafeb5c45eb14356b966fa280363556"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/VoxelBusters.CoreLibrary.Editor.Experimental.asmdef": {
+    "sha256": "f6b325cb56585f8e6d5450832fb426c159f39316886bf1e3738224436142b79b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/Experimental/VoxelBusters.CoreLibrary.Editor.Experimental.asmdef.meta": {
+    "guid": "894a53a1f4f2e4ecd8784477b7c79b98"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins.meta": {
+    "guid": "522fe906ebbf249b7839e750de41a135"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline.meta": {
+    "guid": "243da3205fe4a48788f0e8b05b4c2c2a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android.meta": {
+    "guid": "7d0f996992d7a46309a6a9d544415fe9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/AndroidNativePluginsManager.cs": {
+    "sha256": "1c67f1e7349ed319b08dcda25732d7e22de952ea5c51fb4b9a38b3eff4e9cf35"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/AndroidNativePluginsManager.cs.meta": {
+    "guid": "25c43b475a8384fe88b39fb2a239f6ac"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/AndroidNativePluginsProcessor.cs": {
+    "sha256": "ddab728b0562cdac906da5e154c42512e050cc9c673c4218363a563b762d3c08"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/AndroidNativePluginsProcessor.cs.meta": {
+    "guid": "f1793926f202745898b816170c7fd142"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Base.meta": {
+    "guid": "8ded32878099642168dddc3f67e3c65c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Base/Attribute.cs": {
+    "sha256": "fc1b483c18dcdff6a64563e72c6111bcbec9f3da40f3ff69c8faa8b3bece8c51"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Base/Attribute.cs.meta": {
+    "guid": "17400e3226cc646cdb12ab1c73a123f1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Base/Element.cs": {
+    "sha256": "85482f53f26d393543a0cb048410a64b92b33d69acf7cd078c21376ab9817613"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Base/Element.cs.meta": {
+    "guid": "2078df9b0a3fc451697d7360ff3f57ed"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest.meta": {
+    "guid": "0ee003c1d097842c1983476206d2e716"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application.meta": {
+    "guid": "99c9f2098af0f486f8e0356dc1a8e12b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Activity.meta": {
+    "guid": "4622b6efb31304bff974d474f3e5b985"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Activity/Activity.cs": {
+    "sha256": "aedf6382836fdec02f884b032940081d26c282eb4d90d1b0e5f57d41ef940011"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Activity/Activity.cs.meta": {
+    "guid": "4adb85b5365824c30bebce1f978bd6e8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Activity/Layout.cs": {
+    "sha256": "24f347676f3075c9004e8253d1f79d85e629bb133b13f36d46ea964fd91f8710"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Activity/Layout.cs.meta": {
+    "guid": "e6cbd4f6aa11042f88eaacbaec383b24"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/ActivityAlias.cs": {
+    "sha256": "21e088cf5ca52119e97804179affaf2e445fe131c1d610e6f3f0d0f5b37898aa"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/ActivityAlias.cs.meta": {
+    "guid": "5e9bdef9d449e4a5587b9a29db7174b2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/AppComponent.cs": {
+    "sha256": "06a47efa21201cb3c30967392cf3ec41414fe67123ded4c9afd3172943bd1bf6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/AppComponent.cs.meta": {
+    "guid": "cc0bee06d83824f4c8c52bc0e7f898dc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Application.cs": {
+    "sha256": "12d842778229f810b13b7df49be31760ea90e7ff22ccaf4eab93b64b6d652362"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Application.cs.meta": {
+    "guid": "2236ad04de1314d18b9cffdc19d6bf15"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common.meta": {
+    "guid": "d86431439e58e4516b6f22c3bd435770"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters.meta": {
+    "guid": "c6bd51876a05b485bbf0cf6fdf3cb497"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/Action.cs": {
+    "sha256": "109d3a1b30afb10593348a514fcd952dcc3be3ba1aa240be4e1d45cfcad1458b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/Action.cs.meta": {
+    "guid": "b980d757d95044a1aa597f284c415618"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/Category.cs": {
+    "sha256": "128ba90abce3dc24cb186b4be6e5815e44c0139592f00760f3c6c07f4172a61a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/Category.cs.meta": {
+    "guid": "baa14fb8a8b82420e813d1731048c4a3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/Data.cs": {
+    "sha256": "e85559fc82ca727c85a51d07d23709f09511aa4c1d81fa3764b2cbd60614ffb8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/Data.cs.meta": {
+    "guid": "cb063e23bc367448f8102dd5dab301ee"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/IntentFilter.cs": {
+    "sha256": "d34797a8a7abd7d27d96fd10352b7a96e11072e7af210e92f7a165e55f48e782"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/IntentFilters/IntentFilter.cs.meta": {
+    "guid": "d9272bed66e404926959c512c79b713e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/MetaData.cs": {
+    "sha256": "4446565c55ea3ed1f1ae8e346bc6cece948524a66ffd54a38f91e9eca8817d7a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Common/MetaData.cs.meta": {
+    "guid": "af6a72eb2058445a4a233250af8b0a84"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Library.cs": {
+    "sha256": "48a0a843c6ff4979485730c1efd723b9e4938c5316c2c74aec010751bd85190d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Library.cs.meta": {
+    "guid": "b7deaaef3d971425a8a32b8650f21568"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider.meta": {
+    "guid": "4741445c118a840e2b5e972866f5d3df"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider/GrantURIPermission.cs": {
+    "sha256": "3d9fe77a21856f23529b9cf3dec6424d542fd73a729451626e5932723332b01c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider/GrantURIPermission.cs.meta": {
+    "guid": "7b07cd910e6be4553a135272f91d9f07"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider/PathPermission.cs": {
+    "sha256": "bab9dbbf1a7d9e1c93bef63d08bd6a31d3a0002d8102eea44ab3c3132c2c1cad"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider/PathPermission.cs.meta": {
+    "guid": "b6bcf71e231bf480fadab94f9ab54eb0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider/Provider.cs": {
+    "sha256": "ad986a8875d8c90ed91f5b1f1a6f020fd33fa25f0db82ce4e72da22a5a7d93b3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Provider/Provider.cs.meta": {
+    "guid": "e78bc9d4fdf754e07a32907facc984aa"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Receiver.cs": {
+    "sha256": "d85b53f09ae633c9e5802632167054e87c09f7ce406c56326977cca2ce36d07a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Receiver.cs.meta": {
+    "guid": "504b08d54874f469a9d64a4e11a612ab"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Service.cs": {
+    "sha256": "9d4bab1a5d3c51c86751b138b634c7b8deba7c6f26081445d342a8cb0e4c6fe3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Application/Service.cs.meta": {
+    "guid": "7417a612ca54045af8a5cc32e2e90883"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/CompatibleScreens.cs": {
+    "sha256": "b720db157f6585618bb895e31c936ac4f65096854819ab5c8c89cec16b7809b3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/CompatibleScreens.cs.meta": {
+    "guid": "aff57dee9ad4e4bd1abe823cedafe291"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Configuration.cs": {
+    "sha256": "dab803e95c2b3507b562f7baffbfc352036856216daaac2197becd701bc687de"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Configuration.cs.meta": {
+    "guid": "e5af08ca249f147e0b318aff8ba412c5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Feature.cs": {
+    "sha256": "041f7da799a3d4cc573677cdce8db53275e89f92b18843a5db561370a0581147"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Feature.cs.meta": {
+    "guid": "2bdb9e995965349f48ccd6dd8bcf4409"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Instrumentation.cs": {
+    "sha256": "49193c57bc173a1e1b994f65bc03633c30b14beba3ac570c4058d36435d8d140"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Instrumentation.cs.meta": {
+    "guid": "f2933ec077ea14403aa9fefa241e6f2d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Manifest.cs": {
+    "sha256": "9d755e06d73dcaef36d7e026dec0d9a90544a953205944cf02859b26b355890f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Manifest.cs.meta": {
+    "guid": "8c08fc6d6e87349f99270844bbb2b4a2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Permission.cs": {
+    "sha256": "0d5e14c17d4d7c78d355eb6958e581bc86f08aafb85a0d59726a64e2ae0d895d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Permission.cs.meta": {
+    "guid": "ba24f4210505a493182a49b82df92984"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/PermissionGroup.cs": {
+    "sha256": "f86c9ec34d45ce1d3ad1b68dd5dfd3deca69064d10d84cf14325dc2197ae1509"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/PermissionGroup.cs.meta": {
+    "guid": "48014ab84c2404f3e8fae4ea391bbc4d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/PermissionTree.cs": {
+    "sha256": "708a5687ebf9f1c3b30a4d092ccbfec5032283c5348a655fe1b306751fe8ae17"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/PermissionTree.cs.meta": {
+    "guid": "140fa82570b9346b1878c520bec9117f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries.meta": {
+    "guid": "1635fc395ba504464bca2fd9a1ae1c0e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries/Intent.cs": {
+    "sha256": "e7aba356dc513dd5e049cac0f7b87bf2aa03d0869743b14216a62aef13fa5dfb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries/Intent.cs.meta": {
+    "guid": "eecfdba1970a94aac831832949224a96"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries/Package.cs": {
+    "sha256": "db68b056835ce5962824497840681630cdb9c85235b89dac184dcef9d781a7c0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries/Package.cs.meta": {
+    "guid": "ccb7e399fc57c4fdc8f372485ccb2c60"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries/Queries.cs": {
+    "sha256": "053e586ba045c811aebdd265273b877edd03cc06a5dc0987817f636a5fc085a5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/Queries/Queries.cs.meta": {
+    "guid": "7ce5a75f8155149eb94f53f59ba0cfed"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/SDK.cs": {
+    "sha256": "ba5d6d4721e26267134c00ea7622d315b3bc0780f93601653f8d62febb8c3b11"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/SDK.cs.meta": {
+    "guid": "66cd7a768a80b4bb0b35b9d9d0b761cd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/SupportedGLTexture.cs": {
+    "sha256": "9b6fdc8bb803e747fe616a0722e52820a216781c0011735d633ac92bca175715"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/SupportedGLTexture.cs.meta": {
+    "guid": "a95f31e815d6946d58d3729c2051ddc5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/SupportedScreens.cs": {
+    "sha256": "818618c1c82fd7ceac78d8e4971d1be5af4c1777bda8ef554520069dd931d1f9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Android/Manifest/SupportedScreens.cs.meta": {
+    "guid": "22f762cc3a0ee484a93f94d396546604"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/INativeBindingsWriter.cs": {
+    "sha256": "e11d10fde52559cb0c8327781252d6056d0a502192102942432ac090aa1f8a1b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/INativeBindingsWriter.cs.meta": {
+    "guid": "74ea67f343f5841afa6d04d2e9cc190b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/LinkXmlWriter.AssemblyDefinition.cs": {
+    "sha256": "c39e0eadf258d2f634df6fc571a8b9bcbbee35522085a8fcd325111a5d363896"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/LinkXmlWriter.AssemblyDefinition.cs.meta": {
+    "guid": "e5c70580980a9457aa8221741f447079"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/LinkXmlWriter.cs": {
+    "sha256": "231e5832caee0ed242877d40c92c34dada81853b26ba88e90cbbbfdb11820252"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/LinkXmlWriter.cs.meta": {
+    "guid": "c15509cba6a7c484a81ba9e9502ed2fb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativeBindingsGenerator.cs": {
+    "sha256": "3d3977e7a02be661d9bbe0312db5d734b5f15ce4f5f0ccee4433d80f474c61d3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativeBindingsGenerator.cs.meta": {
+    "guid": "f46f80088620f499c821d1d293724797"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsExporterObject.cs": {
+    "sha256": "1fa0327820ed4f6041eca06e3a0f112234344de3ea3fd518e5302ee2f982edc6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsExporterObject.cs.meta": {
+    "guid": "f4eeec00769cc43f2a21921915f8fa89"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsExporterObjectEditor.cs": {
+    "sha256": "349b7ae63f60ce93a960115a3dce1d0f19bf219f9ceec33351a4779268e6954d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsExporterObjectEditor.cs.meta": {
+    "guid": "bad85a568bb154ae285eb827aa08ce10"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsExporterObjectGroup.cs": {
+    "sha256": "342084ecb6c3291f84f4fab50b3ae6f878dcd57720609752e33e358bd70fd464"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsExporterObjectGroup.cs.meta": {
+    "guid": "8494aa9edfa214a818449f2dea39a05a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsManager.cs": {
+    "sha256": "03d0e413ca39cc46f50be2cbeaa107f949f2f340bd3a5835ae9b81648b79ca81"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsManager.cs.meta": {
+    "guid": "3b1f94ff40b114a6d9b20a8d49bb3cf4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsProcessor.cs": {
+    "sha256": "67326aa65c795c8c8c911b89cb1524e71fa26b7395a3e2671afee5fd480e7525"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/NativePluginsProcessor.cs.meta": {
+    "guid": "17f208e59b9fa42469d21728809e5556"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/TargetBuilder.cs": {
+    "sha256": "11d2ad6cd7acc33344638571a7fbf37417a6d555433aa861270071da7bcfdc10"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/TargetBuilder.cs.meta": {
+    "guid": "789382482b4a044b1a1415d340cd8a83"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/UnsupportedPlatformNativePluginsManager.cs": {
+    "sha256": "246f6bf8f1dc445d437f0c5917d250b17b779423a2dbd1f30e641be741c567fd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/UnsupportedPlatformNativePluginsManager.cs.meta": {
+    "guid": "d319604252a9a46c2ba87927ae8aa64b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/UnsupportedPlatformNativePluginsProcessor.cs": {
+    "sha256": "0a2407fbdfff21088a59102688e25bda6589f86b1ed883f4ea963411b1481c43"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/UnsupportedPlatformNativePluginsProcessor.cs.meta": {
+    "guid": "3a538b642cf6b46f08de15578c2be800"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode.meta": {
+    "guid": "b9bf66a06f5534f7282e87258614cd70"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/BuildConfigurationKey.cs": {
+    "sha256": "7932d37e2aec95797d3893258d3227c6c7fbff2ffb1ced7cb993953d89f31d1e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/BuildConfigurationKey.cs.meta": {
+    "guid": "acb0fb6205f0e487a8196435917cf8b6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/CoreLibraryPBXNativePluginsProcessor.cs": {
+    "sha256": "842e61224140819ddeaf73975115ea768bac67ceed982b3ecbfa637671101369"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/CoreLibraryPBXNativePluginsProcessor.cs.meta": {
+    "guid": "86cb5b90158443458e949d48560a313d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/InfoPlistKey.cs": {
+    "sha256": "189fc695b6b99223ad577f2541864c6191d19654dc2a891d3aeb2a85fb19c0cb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/InfoPlistKey.cs.meta": {
+    "guid": "4f2e3899f884c419a9bac4f482c312e2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/MacroDefinitionsManager.cs": {
+    "sha256": "f14c3cf432acf739754a5f8ee3f3f060a590a8c69b9ad79835040bfdf5d0d395"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/MacroDefinitionsManager.cs.meta": {
+    "guid": "72d1def92e47d4fc08fff42c01b0b8f7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXAssociatedDomainsEntitlement.cs": {
+    "sha256": "680813c7a1092ac040bc479c79a5c9618131a68a70e3d62f50b640984c8bf92c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXAssociatedDomainsEntitlement.cs.meta": {
+    "guid": "ef89706a136bb48fab2345a3dc3acf34"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXCapability.cs": {
+    "sha256": "209043be26196a330c181597f4bdec5aacf4f082c1b856685647ea3b4a81059e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXCapability.cs.meta": {
+    "guid": "3a0c3b4ae180f4694bf5fec6c8e3c2d2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXCapabilityType.cs": {
+    "sha256": "f4eae24411270d8587f98b6bcdca021d0ee10cda7ed67c5c8141edd5617b2583"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXCapabilityType.cs.meta": {
+    "guid": "c9db54d699ec9461187c77cf6639c105"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFIle.cs": {
+    "sha256": "547eaf5d6b5e85e993adae7fb441d66f3d7e6f617fa8598d2c4de40f781845e1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFIle.cs.meta": {
+    "guid": "987a0da92031341349193308b63a379d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFileDrawer.cs": {
+    "sha256": "8fa620ecb4c448834f4ff5637dd264ccde53b09ba0b6552e2a996f8768d3655d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFileDrawer.cs.meta": {
+    "guid": "182fe8e658a3e4deaba3ffd7dc799ad8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFramework.cs": {
+    "sha256": "5aa31bda84ae4bd288cdb63b8b69146f851364d0fd5239928b6c5b3445390893"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFramework.cs.meta": {
+    "guid": "5fb405b9534404452b2e471c3b9acccb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFrameworkDrawer.cs": {
+    "sha256": "2ea2cfdd4a1de5526428cf86335cba648e85d5a392dc3bb0cb2ef927c4319dbd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFrameworkDrawer.cs.meta": {
+    "guid": "cdab6c6b4610e43ec88fb480aed37db6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFrameworkNameAttribute.cs": {
+    "sha256": "b2cb63c03924952e192553bd7481cc8d591d586dcbefe2ba6d121c4497023497"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFrameworkNameAttribute.cs.meta": {
+    "guid": "23bdd93a72b5d49aa9d5ab80767468db"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFrameworkNameAttributeDrawer.cs": {
+    "sha256": "62b8fd7718d5dab4349d5cad7f1fc2d5d1b6d81f46917a81b3f8c132813e0e52"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXFrameworkNameAttributeDrawer.cs.meta": {
+    "guid": "3d275d2e014054d1d9a26557b5cbd7b6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXNativePluginsExporterObject.cs": {
+    "sha256": "ef43a3401c2d37741140acbd2fce0b27423423c777bc638299f97dddb728bc0a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXNativePluginsExporterObject.cs.meta": {
+    "guid": "d4ef977ceb472480b934e1aee1b94354"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXNativePluginsManager.cs": {
+    "sha256": "351f28002b156e14f1a55a6c9709426b85adb6cd90388ea2ccba7d0633bebf0f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXNativePluginsManager.cs.meta": {
+    "guid": "a56154e6bd4cf4a30b3d500cab5bf553"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXNativePluginsProcessor.cs": {
+    "sha256": "491d2af8db7e4e493dc50d07cb59b9617553946a931787de536bbcb87c2364b7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXNativePluginsProcessor.cs.meta": {
+    "guid": "cdde9fcb9dc7547eeb61c6fafbee3906"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXProjectExtensions.cs": {
+    "sha256": "fcfedcee0bb9941f146aac99fdf7830c96575aaef9ee579a360e87b137dd4bbe"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXProjectExtensions.cs.meta": {
+    "guid": "8b30711eaf30a4280a3aa9769c8dc2bf"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXTargetMembership.cs": {
+    "sha256": "e889d03d66260df5bf4a65b70b142bdfbfce375e8f640a5479e20f623cd4ab94"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PBXTargetMembership.cs.meta": {
+    "guid": "7dcbdc94d28c5497cb93ba60167f4c8a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PlistUtility.cs": {
+    "sha256": "694d69738def8a008caf03b63657b3c26d47e3d4a27bb9a848c9025b51e30dc8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/PlistUtility.cs.meta": {
+    "guid": "2db1aba3287b94a7cad66d73f74f5c29"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/ProjectCapabilityManagerExtensions.cs": {
+    "sha256": "85885a52d757ad3b8c9cfc580f3b44f817b0f7ec861bdd819eb1d91424f0fb8e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/BuildPipeline/Xcode/ProjectCapabilityManagerExtensions.cs.meta": {
+    "guid": "fb1eb60d5919f46368453bcd159b6680"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/DemoKit.meta": {
+    "guid": "e8e8e5516925c4111b4eb085e5f79844"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/DemoKit/EditorDemoManager.cs": {
+    "sha256": "ec979032c0a236b2d01280807644dfc84cf63a573a8ac2c7b12343c3b32c78ea"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/DemoKit/EditorDemoManager.cs.meta": {
+    "guid": "595bcac18d85a4e45b8ea5ddf0c887ba"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/NativePluginsPackageLayout.cs": {
+    "sha256": "79ea17dcfd97f35e3a9f299e9ae5892462b9d23d540108f85f230470908ca6fa"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/NativePluginsPackageLayout.cs.meta": {
+    "guid": "cd2cbbb02770345a08fd2cb055bf6717"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/ObjectiveCBindingsGenerator.cs": {
+    "sha256": "f13ea4187dc3cd08dd460c747803eacf73d6aaaf749a787c160cd1ff8e2ebe75"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/ObjectiveCBindingsGenerator.cs.meta": {
+    "guid": "49cf1f2da22e64129b00da78026ab7a2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/PluginFeatureObject.cs": {
+    "sha256": "0995daf1b77d67a4c1c7153db52f70963e3780689618b0f47631428c39b548df"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/PluginFeatureObject.cs.meta": {
+    "guid": "f8c6efc950e3e4442b19e7bc63fe685a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/SimulatorServices.Database.cs": {
+    "sha256": "f9d4ba33686ad21b8a498bcfc9f9de9e60753ad85961b3fbdcc07e673dd8b429"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/SimulatorServices.Database.cs.meta": {
+    "guid": "4f2bd32a288dd4c8b8fb30e1d32f0eed"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/SimulatorServices.cs": {
+    "sha256": "0b97fa6ea6aa207964f75aab12013d32e82c0a5be6e283bebb0cba8b241bed3b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/SimulatorServices.cs.meta": {
+    "guid": "35ce05fae80b848a68c14b6ccc305276"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/UnityUI.meta": {
+    "guid": "eb314720b73d244a59985796625485ea"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/UnityUI/UnityUIEditorUtility.cs": {
+    "sha256": "8cbfcbcefc4d23226034163cead204599830d98ec448ad86bda6eb5288857d12"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/UnityUI/UnityUIEditorUtility.cs.meta": {
+    "guid": "a0e4454dec3164cec87995fda698d0be"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/VoxelBusters.CoreLibrary.Editor.NativePlugins.asmdef": {
+    "sha256": "c8f80e366013f4f830febddbc9ec9e6226d86a4256ca640c742126893b1fb406"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Editor/NativePlugins/VoxelBusters.CoreLibrary.Editor.NativePlugins.asmdef.meta": {
+    "guid": "b26b55e8c8c3048eebf8103d71fd130c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/EditorResources.meta": {
+    "guid": "d113a24f748704384af00b11520c8d62"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/EditorResources/Textures.meta": {
+    "guid": "86bb6eec12d0f4d908b44114e42e7848"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/EditorResources/Textures/toggle-off.png": {
+    "sha256": "f330a35667fb147080c5dbce5aa12d150ffcf760abc7bf10a8e2d28cfe1bf659"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/EditorResources/Textures/toggle-off.png.meta": {
+    "guid": "83c76dd713f944d49b6658d19511efca"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/EditorResources/Textures/toggle-on.png": {
+    "sha256": "b200f5b52994ca4f9cd4df0245794e8282e1f39f326661ee10b2554b48dbd5d2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/EditorResources/Textures/toggle-on.png.meta": {
+    "guid": "ba3d6a006944a449789813ea5f087c3b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras.meta": {
+    "guid": "a3654df5d282e405ab04e2a50e0e2e23"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers.meta": {
+    "guid": "a32f58ee149ab423abc73d74d4ae7e5e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers/DefaultJsonServiceProvider.cs": {
+    "sha256": "c3d728987f621a93f81f371b7c8ed44a99c984dcb73c477c24fe33a86f40c6a4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers/DefaultJsonServiceProvider.cs.meta": {
+    "guid": "1f5c1b36bdb714b7dafa07c41c9932c2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers/DefaultLocalisationServiceProvider.cs": {
+    "sha256": "bd6b3cfbb4a58346f45dbc378b7284d4ed00c2122f52c69954c395bc495d2be3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers/DefaultLocalisationServiceProvider.cs.meta": {
+    "guid": "844b91e0406484dfeab3f65932a1aac4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers/DefaultSaveServiceProvider.cs": {
+    "sha256": "ba90c15a37d6c646e68b3c93f57bf953c5378ec01d585f842e88a70ebec63b0a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Extras/Helpers/DefaultSaveServiceProvider.cs.meta": {
+    "guid": "b4f01a076e9304e249847cfa914a928e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts.meta": {
+    "guid": "5e19966c47dd847799984055c12681e1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts/Lato-Regular.ttf": {
+    "sha256": "ea8979c22cf1d830e3ff939aadd49cc4d78c851e3cb59d2aa95ea10ee752d5d1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts/Lato-Regular.ttf.meta": {
+    "guid": "e418537621d284969acce413dd1c8c27"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts/NOTICE.txt": {
+    "sha256": "06497ab3d95159e1e5b71df3bec9d85334d2690ce575af71fdb17cb670f06945"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts/NOTICE.txt.meta": {
+    "guid": "b38ef61e7abe47342a6da54d6f501411"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts/OFL.txt": {
+    "sha256": "74ba064d03f1f1c4a952da936c3eb71866c34404916734de3cae73b34357e59e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Fonts/OFL.txt.meta": {
+    "guid": "d4edaf074a1f53e4799b6ef9e2f1adf8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/LICENSE": {
+    "sha256": "359e9bf5392d76133d8699db72feca43e791e61acfa8e5926dc6c3646e4df93c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/LICENSE.meta": {
+    "guid": "2a1b1be9debf31a47863f82e15463796"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/NOTICE.md": {
+    "sha256": "428960a538caf961d61df98c57de267c931fa505f7f6fd06df71b1e88b39e308"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/NOTICE.md.meta": {
+    "guid": "b274ec3d21ffe4940999907c03dcc579"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins.meta": {
+    "guid": "a4b93811607564754a3451225934186f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS.meta": {
+    "guid": "87d965fce72ea4c0586f9790ec4ebea2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Base.asset": {
+    "sha256": "96f232327a524e56fa14ac281c05b9fe63d75c6811730deea4b0dead7c96c14c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Base.asset.meta": {
+    "guid": "c2f2c3a01863542eaaf464deb7b3d549"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions.meta": {
+    "guid": "22598573b05bf436dbc00c1771848e15"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPCollectionExtensions.swift": {
+    "sha256": "dfe781298e942c558755a7d0424306bdfb410b468478214045be4088094cad2e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPCollectionExtensions.swift.meta": {
+    "guid": "7d962acc594e548e99ca859cee9ebce6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPDecimalExtensions.swift": {
+    "sha256": "ebe31d8195be1ca7f8c0bf4188a82b09e7c43cd4c367a38544da02fe87050273"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPDecimalExtensions.swift.meta": {
+    "guid": "fba1fac79f81a47b796054a629eb04ff"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPSequenceExtensions.swift": {
+    "sha256": "9ef911c54751750822f40b536e3b76d6efab681183e00783ca5a954a2faa9279"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPSequenceExtensions.swift.meta": {
+    "guid": "c799de00114a94b81adfe022b1331c4d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPStringExtensions.swift": {
+    "sha256": "d4f0295b72f7cbc4e923c5d570e0afef62b5cfcd93b49f401b6ea8d4409730e0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPStringExtensions.swift.meta": {
+    "guid": "0094511c520194bdf95e52b93157d3f6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPTaskExtensions.swift": {
+    "sha256": "af8916fd1c1c021b16967583be91ab2cdd8ed82a1ef3ea24dadbf321c78a989a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Extensions/NPTaskExtensions.swift.meta": {
+    "guid": "013fe7485217749b8a046958cb23b45d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPBindingHelper.h": {
+    "sha256": "8817810c007214d8941423d0641245dffd6ae1d4514c6bc583564468aefbe82d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPBindingHelper.h.meta": {
+    "guid": "92d95ca87268841a3b4846d01cd619bc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPBindingHelper.mm": {
+    "sha256": "2dd78cca6df33a8c0604270889987c81f25539d870a456ea7afaface12f49b70"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPBindingHelper.mm.meta": {
+    "guid": "a7e81a6e20d054aeb8d3da56a68291ec"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPConfig.h": {
+    "sha256": "cbc52be3d3942bc5fb4f82557e7836ef60e1d230b328d2fb82eed6092963e626"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPConfig.h.meta": {
+    "guid": "111af326d79b34f52a5199aa000f56e5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPDefines.h": {
+    "sha256": "532219b35096e3fb88c79ee48981a3a587ad390c04ae8f8b79668bb3b85dcd44"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPDefines.h.meta": {
+    "guid": "b55094604645d46369df45927a004790"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPKit.h": {
+    "sha256": "150bf752efe0911ec345a5d944a78d217a6f0d55b6f9ecf88bc18c3d0bf0b6c2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPKit.h.meta": {
+    "guid": "8409ff84ada1e44f1b6788a198a41df9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPListenerWrapperBase.h": {
+    "sha256": "ee33a0e6fefb333032cc16f67aafbdf1fecc170882a8c79e26cfce2d82a0e72b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPListenerWrapperBase.h.meta": {
+    "guid": "c7966ae9023d34fcb9980b8ea50cc136"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPListenerWrapperBase.mm": {
+    "sha256": "8dc8fc3311b4746c4dddaae53d92e9d0d0573dae241e6524d419b2ec168bd362"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPListenerWrapperBase.mm.meta": {
+    "guid": "84af00a4bcd9e4023a5c0a7befd8f55a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPManagedPointerCache.h": {
+    "sha256": "ad79ca70d485b633023858c7d454caa95a53be477c49287570542e444a9358e2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPManagedPointerCache.h.meta": {
+    "guid": "c6bd0f922b07841d0aa8c938322f23a1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPManagedPointerCache.mm": {
+    "sha256": "c11802943f0f0f32e8f8a0b90255093c9cc0997e6514df3151ae49e1281ba24e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPManagedPointerCache.mm.meta": {
+    "guid": "4bb0042cbd61f4e139d3c15785897351"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityAppController.h": {
+    "sha256": "e62d0565a46f07f8684f47344a558a60ddf15fec08cce86481b9f61472e080ab"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityAppController.h.meta": {
+    "guid": "dbaa49345a0bb4952aa88a1ff50f3929"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityAppController.mm": {
+    "sha256": "c9228e7d18ab005037ad8cbb77f9da2ccfc7801d1a94b756bdc4698028872803"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityAppController.mm.meta": {
+    "guid": "8b43456b3fd58411da7aef01d9b2c028"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDataTypes.h": {
+    "sha256": "7138b983e25d9b12407cb28ace107e681c844f81037cbfbaa9b28a596c738984"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDataTypes.h.meta": {
+    "guid": "c31d4b2bdd80c401ebe8fc9523ea61a1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDataTypes.mm": {
+    "sha256": "f0bc21fcb6d51d7281f2f3325be7a369b9362a93f7c7b866e71607b99bb90c07"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDataTypes.mm.meta": {
+    "guid": "4acef6bf79cc04dc7a3bba82caeb1850"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDateComponents.h": {
+    "sha256": "7df182822b9ffdc773c7969cb8646a4017a92b095c4175d7e857c7db9204a45e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDateComponents.h.meta": {
+    "guid": "219d6b45352964a8ea2056d454a085cd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDateComponents.mm": {
+    "sha256": "804a7113ee4ac68331ba552969bd5301dc053ec4f26af107cac0bea57c5a72d6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUnityDateComponents.mm.meta": {
+    "guid": "f5c5940323677482483e2cb8491a103c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUtilityBinding.h": {
+    "sha256": "3f993816fb20d8e9283b20cdb206dd61555b6034ad6b2b7d0a4d2f0368820d25"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUtilityBinding.h.meta": {
+    "guid": "3db404738ff284021b9dbdad3253c02c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUtilityBinding.mm": {
+    "sha256": "e68d48fd3d6961fe312f1cb06cd32704131976e9a6c9afe311f85ed5c07fff50"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NPUtilityBinding.mm.meta": {
+    "guid": "a93f083e6713d4ee598fe76e08d113ef"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NSError+Utility.h": {
+    "sha256": "9fac6bcddc2543c86a5712fc98037ab738b0f4d2ac23bc1d87d879b67f477cdb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NSError+Utility.h.meta": {
+    "guid": "233102e263301407dade7bf90c4afd9f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NSError+Utility.mm": {
+    "sha256": "978d3462778717eacc9a08d8e50a74a3f14bd9dcf78964da5874428572fe50c4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NSError+Utility.mm.meta": {
+    "guid": "0ce7faeacf6f44568914f19f8e007dcc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NativePluginsBaseGroup.asset": {
+    "sha256": "9faf135385bfac34396744169bf651d3566f9fb25c3920054f8d1769e923301c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/NativePluginsBaseGroup.asset.meta": {
+    "guid": "4702987cd52d14b4c8c5530706e3c833"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Scripts.meta": {
+    "guid": "8a4de6269d64b4392990541bc8d86931"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Scripts/copy_dependent_framework.sh": {
+    "sha256": "6a005b07b83134334cede038cd81aee5426885c08e6706de505ada3dd270b669"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Scripts/copy_dependent_framework.sh.meta": {
+    "guid": "bd6cde7cd8e2446e5bd2005e7ed6741a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Scripts/copy_framework_as_dependency.sh": {
+    "sha256": "c7f81808b74521037f6a71f7fc87acfbcb5b24a50e91382acc0db9cb677615b4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/Scripts/copy_framework_as_dependency.sh.meta": {
+    "guid": "8ecdc22319905452999da1d024823ca4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIView+LayoutConstraints.h": {
+    "sha256": "b987636b7919ca7613ac51271c1c932f747206a4ac6c98190868e955c62b4db4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIView+LayoutConstraints.h.meta": {
+    "guid": "397567c4cc95840b3a5eb33acd7a49be"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIView+LayoutConstraints.mm": {
+    "sha256": "1bada53779bc49492f1667d270ddb0787e41625a8d55cb35e210d2891aa42243"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIView+LayoutConstraints.mm.meta": {
+    "guid": "0760a008559634d1b98d2c80c2351f2b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIViewController+Presentation.h": {
+    "sha256": "92ace8f0abab9736c37c62ed7e44eaab9a60d8f5abf3189f868d96fbd7088e6e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIViewController+Presentation.h.meta": {
+    "guid": "4d321181095c844b48ca4573ce35aad1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIViewController+Presentation.mm": {
+    "sha256": "0e06a36271c37836e7669aa8454fc00a24e9295ca5603d6c93567786088ab239"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Plugins/iOS/UIViewController+Presentation.mm.meta": {
+    "guid": "e90d4d6f4fc974ebd86ce76cb9eeb047"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs.meta": {
+    "guid": "88728744e6e5543ea80e4b69bd594444"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples.meta": {
+    "guid": "10b7809ee425c4fb68a29d7b7d54c662"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/ActionPanel.prefab": {
+    "sha256": "91196ec4571ad0416809ad97bcadf70b65515fb69c8bb90695277ced6bc3127e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/ActionPanel.prefab.meta": {
+    "guid": "2e0ca81b3691d4221b2204056b220040"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/BackButton.prefab": {
+    "sha256": "88dbab33f77788b663c684dbc4f2d4150d8757efd381d0b81f0275ab94bb8a60"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/BackButton.prefab.meta": {
+    "guid": "976e185699ff140fdb61f269f556fe93"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Button.prefab": {
+    "sha256": "436630e728d3e8712698380c4b1667af95309234f92c3d44f0232f17532e189c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Button.prefab.meta": {
+    "guid": "0ae52c31935f040969ff0c680344702b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/ConsolePanel.prefab": {
+    "sha256": "bf0031d663e3a4ecfc3091f2eb4f63f8c5c3468e23fe94fe1d57a48923f78397"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/ConsolePanel.prefab.meta": {
+    "guid": "36fd405962f494477b184f84fbd9a337"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/DemoPanel.prefab": {
+    "sha256": "cb4ff1df7350cd4daeca017d4b1592c2058453edbfd7752ffa9d1724fd60f172"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/DemoPanel.prefab.meta": {
+    "guid": "9cb60866b172b415da39c73dad3999e8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/DemoResources.prefab": {
+    "sha256": "4050e28655129dda00d79d698410d3e92d63e1267a9e8d422018771ec54e778f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/DemoResources.prefab.meta": {
+    "guid": "353a001434f7343b4bd6ea715e28562f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Dropdown.prefab": {
+    "sha256": "787f14327082f635028241847879c0df8a63e22af711a6cbe2d3b73498138659"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Dropdown.prefab.meta": {
+    "guid": "f6d2bd773e6664015bcea0a44da91f8d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Grid.prefab": {
+    "sha256": "c3bf04a017d06ad12b16461940982bcac8b6e19c68831f33e64286f6a6a59603"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Grid.prefab.meta": {
+    "guid": "49cd706acfe6d466296dddcacc8c1b80"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Header.prefab": {
+    "sha256": "e8c63c56ef69e9f81bfe9c6e57254c31f4473481139ec09877434a3bed236169"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Header.prefab.meta": {
+    "guid": "642edd1adfa1d478ebaa2d75fa490d52"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/InputField.prefab": {
+    "sha256": "c017ca61a50537e8386d1cc930194418c0471b68f1fb81e83d907816696cd3e1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/InputField.prefab.meta": {
+    "guid": "0faea64126a0946a2a229dc5c67a892b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Label.prefab": {
+    "sha256": "6aad5084e734df0aacd845e91e05ecfbe1c5c61bca93f5706bfe71d5fbbcbec4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Label.prefab.meta": {
+    "guid": "0a5f545e2922b4f979c3a40c7ea220ce"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Row (Horizontal).prefab": {
+    "sha256": "3d030e950b3810ebb76f1b865ebbb16cb43ed8fe9a4d34b69524f343c77069ff"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Row (Horizontal).prefab.meta": {
+    "guid": "c3f90658978844a229ed44d672b70a93"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Row (Vertical).prefab": {
+    "sha256": "a552c9542cbf0618e0d174744e230cfe10d9b89e9f6a40b28c98d02262e3aa8d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Row (Vertical).prefab.meta": {
+    "guid": "d5165844604ba40daa6c9dd956301688"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Row.prefab": {
+    "sha256": "2fa59e28ed5e1b611d7882711c5470ece0dc8310e377bc4689c5111be42e356c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Row.prefab.meta": {
+    "guid": "53106115b89de4cc6a667adc369f97b8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Section.prefab": {
+    "sha256": "1f6affe5c3ce97665ee723e2f59924c4a4305718ce2ce41cdb778454d98357de"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Section.prefab.meta": {
+    "guid": "d7ff5e20ef7484e159eb8894a8465de0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/SelectableButton.prefab": {
+    "sha256": "8801fc52ced661630db52117c501bb681db673dc6a74a2962b2a29378f04d738"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/SelectableButton.prefab.meta": {
+    "guid": "b705253d9d4224c17a4157333f3226b6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Separator.prefab": {
+    "sha256": "c2d1951150e8ece1e05ebaac1c7ec73fc1ea56260795dc76d5ba1a230afa1588"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Separator.prefab.meta": {
+    "guid": "91395c0ba594a4922bfc10af74d475c9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/SubHeader.prefab": {
+    "sha256": "64ffd856801e3aa77298e4f4e7d1335a537f7229dbe92a37f02e5c9857f45322"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/SubHeader.prefab.meta": {
+    "guid": "d436a6bd3c43c4064bb5b0487f71ecda"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/SubTitle.prefab": {
+    "sha256": "622e0b04f701873f6c309aa4c1fafa94e9e3cb357809da91524e83888a2b6160"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/SubTitle.prefab.meta": {
+    "guid": "8c0a1d0702e8d4c60b5f7cfd69c54073"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Toggle.prefab": {
+    "sha256": "074dd0d3a3eed78de1014b1b0bedf715429719770a4a27ba477d2a4442ad03bc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/Examples/Toggle.prefab.meta": {
+    "guid": "a71d99f82f5cb4d7e8703e58527ed9bd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/UnityUIAlertDialog.prefab": {
+    "sha256": "46386bc64e3896edfea644d8694d229251277955bc1f3b8b6cc5da85d98e911d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/UnityUIAlertDialog.prefab.meta": {
+    "guid": "0bea496bdcd2d41ebb1104db0fd905dc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/UnityUIRenderer.prefab": {
+    "sha256": "299190a26e279c56e54f1f2316a636fe7fbd42848507a1184670b38d4a826fa4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Prefabs/UnityUIRenderer.prefab.meta": {
+    "guid": "b8b2730da8ec14db686316d122a0939e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/README.md": {
+    "sha256": "ba8dd89846350ec934942c4b1bc94e70f38a4dd54ab4e29ec89372b53965b6f5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/README.md.meta": {
+    "guid": "6821e77581cba42709aed902773c2d92"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime.meta": {
+    "guid": "2c5f40ac65e5b44a8bb645fccb961a15"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary.meta": {
+    "guid": "ea5576c413096416d93b2ec8c0c7fa2b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AssemblyInfo.cs": {
+    "sha256": "9170f3f28dc5c4659cae228ced2d9777116755af5f2f04c08313133ec0257b2f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AssemblyInfo.cs.meta": {
+    "guid": "7f5661c7f11324611b509f9f0aada138"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations.meta": {
+    "guid": "4f239ec3dc7484d988ea6c2d5e639796"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperation.cs": {
+    "sha256": "5f04523119b68e29ddf66b1d0b78d40a8a9f8d50e3ae2a0cf7aaef3a660878d4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperation.cs.meta": {
+    "guid": "2c54782cb90eb43a2a52fb6c1f232928"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationHandle.cs": {
+    "sha256": "7b652e24fe54d45ce8acd120de4cfe75ee56d05cd58d46e2a3aa755e4e66a144"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationHandle.cs.meta": {
+    "guid": "e04d669bab9834f0480f59e447829367"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationManager.cs": {
+    "sha256": "042114551eec68f11907b0bc28b60565d78025984f577edeee475d4339e17cee"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationManager.cs.meta": {
+    "guid": "56f544199d23646cfb42341c091f51f6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationResultContainer.cs": {
+    "sha256": "279c821b28c8611ee22c3cb318da658e34ebd9aef7b2d7472bc5471ccf08d58f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationResultContainer.cs.meta": {
+    "guid": "2b5efd7c0165f481794514c551a99183"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationStatus.cs": {
+    "sha256": "d1d92100ee84d02b101628b8d199da4bc199c1c2908c10a62eb83144823d93c4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationStatus.cs.meta": {
+    "guid": "787d2e2a95b20456dace21f5c4a6a125"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/ChainedOperation.cs": {
+    "sha256": "eb5b7b9bf3bfd3cb5f330e09543e63013481a4e9963673e26eca830375f74f49"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/ChainedOperation.cs.meta": {
+    "guid": "d368eed805b7a4000a07da8f5dc6f061"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/GroupOperation.cs": {
+    "sha256": "51979dab4b936948bea64e33c6b43c34385965359e08edc705907080bc4129f9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/GroupOperation.cs.meta": {
+    "guid": "4281fd4f764e94111b3fc11840f471d1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/IAsyncOperation.cs": {
+    "sha256": "1385aae690c0827ccc63facfed4783a21e9831a59df5f8d5e955306b72fb3dbc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/IAsyncOperation.cs.meta": {
+    "guid": "c8f74c276e800437b8310588926a5b51"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/IAsyncOperationHandle.cs": {
+    "sha256": "1a8ffcf5680707df2a3c74250c091a04d0675e81d9d1e52caac01167aba03bd5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/IAsyncOperationHandle.cs.meta": {
+    "guid": "f7869d21d008749068884a317745d5bd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/IAsyncOperationResultContainer.cs": {
+    "sha256": "15e4d3ae950aa364da8c04fbda9b7df589207a3608582ea40d1992e7b9c80fee"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/IAsyncOperationResultContainer.cs.meta": {
+    "guid": "11dc72c5107f445179f18a5a78b83d05"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes.meta": {
+    "guid": "1030d3800bbfd491ea826259732186c8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/ClearOnReloadAttribute.cs": {
+    "sha256": "321d9f4f175f3ca5d7da22ba78432b269111a967cdbf22eac1f539164116eed4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/ClearOnReloadAttribute.cs.meta": {
+    "guid": "c99f4ee533eb349b09cc34a8fcc1528e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/DefaultAttribute.cs": {
+    "sha256": "0a1b8cdb3790a1ba6f4f5f945fb45874d368ee3354f1c8fd029b5481e61ec21d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/DefaultAttribute.cs.meta": {
+    "guid": "666901cb9fe5441f198888ba97da19b1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/EnumMaskFieldAttribute.cs": {
+    "sha256": "198449ea35c19137f8391b8ab706dffcf567c109490a0bcf4902d1adc8b3f2c6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/EnumMaskFieldAttribute.cs.meta": {
+    "guid": "3a6eb93874bc5406ea64339972b667ad"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/ExecuteOnReloadAttribute.cs": {
+    "sha256": "aff8c08e1a494846ae4c6b2bcf095c60485c104959b3e5054f45d16522177f94"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/ExecuteOnReloadAttribute.cs.meta": {
+    "guid": "558d91a3fc718409abcafe24bed90c1b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/FileBrowserAttribute.cs": {
+    "sha256": "15a82de133eb00085b02c05eb695b153437690bedafd3aaaab9227bc959c33a9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/FileBrowserAttribute.cs.meta": {
+    "guid": "eb3faba3081ee40a7a091fb6423f3492"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/FolderBrowserAttribute.cs": {
+    "sha256": "fc3c07001091bd22a3054d9ed5e2f6dea38a007d9d52a2eacfa68c86d6b38d1f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/FolderBrowserAttribute.cs.meta": {
+    "guid": "fd0b85bdf9d0042159e0caacf2196490"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/IncludeInDocsAttribute.cs": {
+    "sha256": "fb293ff629570737ebe07510f85daf998a375eaf3db14d6afc718e3c20a151cd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/IncludeInDocsAttribute.cs.meta": {
+    "guid": "4f2c7e1aa6af34f20884dc715ac25bd9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/InterfaceFieldAttribute.cs": {
+    "sha256": "69fa39da2fe80cc6392caedc8730920507d560dc33115ce37427e163808ca277"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/InterfaceFieldAttribute.cs.meta": {
+    "guid": "31f63c1f822124d4bb5ea7f9c49cbfd0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/ReadOnlyAttribute.cs": {
+    "sha256": "9f21479ab064f8a86c91a62e2aa6a96aa6f4f56b05dc370dcf97e53b76e8911f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/ReadOnlyAttribute.cs.meta": {
+    "guid": "6c19cb0d4b4f745b18fbe9734b0fd057"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/StringPopupAttribute.cs": {
+    "sha256": "3607e01b0045240d15d4239190605b2324ef49abe5b7c93bdb16793d622eea20"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Attributes/StringPopupAttribute.cs.meta": {
+    "guid": "d8e2dda3cd19542bf98c1644cce52d81"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components.meta": {
+    "guid": "2e638ac5554f2457688cc94da0c82081"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/ActionTriggerComponent.cs": {
+    "sha256": "86d14461feebbe667e3d942fff1be3e49325a7a0a4bac7e66ef5f17046d2f8dd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/ActionTriggerComponent.cs.meta": {
+    "guid": "cafe526d8f7d4487a8c51c21c2d036be"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/CallbackDispatcher.cs": {
+    "sha256": "b5e6602a9680422c02dee104daab7d8509159eaada9a97069c293efcb88259bc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/CallbackDispatcher.cs.meta": {
+    "guid": "9db01c621d5964115aa41c1003a45c6c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/EditorOnlyObject.cs": {
+    "sha256": "512b296f6726f760b230b47ce8643d4f57f894a3f7931bfd41194069eebafe72"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/EditorOnlyObject.cs.meta": {
+    "guid": "5f9e51af6eb794bc1bf77fd3d741c8cd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/EditorScheduler.cs": {
+    "sha256": "14225ed362d951b809e711e469ee24338dd476ec708b1ade4af281122cdbbd5e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/EditorScheduler.cs.meta": {
+    "guid": "01c2a792f31c94b71bdb94f2a2eb2c8c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/IOperationResultContainer.cs": {
+    "sha256": "88c61ec554fd3181ce15f5faea526804920cc31cc1f613817fd54c80f18616df"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/IOperationResultContainer.cs.meta": {
+    "guid": "4b40772b73da541d68f2a099bb788cd9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/IScheduler.cs": {
+    "sha256": "5fadc31cfc01b4e7b0eaaa19a54edd9af23586389989468946901229d22e4e66"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/IScheduler.cs.meta": {
+    "guid": "05eb539b685444e3185b32e65e8a3d2d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/ISchedulerUpdateHandler.cs": {
+    "sha256": "4613d86589a05146a4649b9ff24adebe5dbf8597cba4f7c7bb161f5f4979f3e3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/ISchedulerUpdateHandler.cs.meta": {
+    "guid": "bae940cc7f1a54e49b4b9122a76974be"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/MonoBehaviourZ.cs": {
+    "sha256": "c1511c971c083c876ba890ea38dbc86ca31136a2444f8029302b344baeaef9c1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/MonoBehaviourZ.cs.meta": {
+    "guid": "808f0313735c64ec5989f9ad2564abf1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/PersistentObject.cs": {
+    "sha256": "caf6859b3975cd877d2d84795468caa45cfe5311315ff6b92abc24c6efb219d8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/PersistentObject.cs.meta": {
+    "guid": "c89bacc55c95b410bbe311261e447720"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/RuntimeScheduler.cs": {
+    "sha256": "af525d09d94fdb5c2ec4886b00487aee3730bb8de367898600c91400073027ba"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/RuntimeScheduler.cs.meta": {
+    "guid": "c8805e4e754ad4c4cbe890a68d47b559"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/Scheduler.cs": {
+    "sha256": "702f8cac212a4ba3fea9b8e5933082751a1c29b3808b961b22d7a9760bd73cd2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/Scheduler.cs.meta": {
+    "guid": "6a8fbb53372594131b4ac644c3492130"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/SurrogateCoroutine.cs": {
+    "sha256": "451d9c5309f464e8d722ea12f5eec152ce63efc0b6e80b2897cf4d4a22ea895c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/SurrogateCoroutine.cs.meta": {
+    "guid": "1538ec2986b674b359f11e25b2defd03"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants.meta": {
+    "guid": "443366c8b588841c4884161095ccb277"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/ConsentStatus.cs": {
+    "sha256": "75344bb4747805cad2e27ee3606b8282a110b6704f851170341996b4f4bbf5ee"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/ConsentStatus.cs.meta": {
+    "guid": "79a1e0121158d489eb9d02bbd798418d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/ContentRating.cs": {
+    "sha256": "3ae9b57dc020cfc27e534b864fc95b726d6f3f3e0b57a5f004eab410ef92754e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/ContentRating.cs.meta": {
+    "guid": "fc7d3d7d0b03e464abf742058c6ac9b4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/CoreLibraryDomain.cs": {
+    "sha256": "483a20fb47648145f591d632e45668efc38d39f765a63906b8973e0f36425479"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/CoreLibraryDomain.cs.meta": {
+    "guid": "38ad3155306284d48b2aa55aed6bdec5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/MimeType.cs": {
+    "sha256": "d51531e0ad3e5c337e2003f0663d9fcbdffe7f28a372619c58bdbce408ca05a4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/MimeType.cs.meta": {
+    "guid": "d68885bd49dd540488b1c06ecfb83cf6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/TextEncodingFormat.cs": {
+    "sha256": "89d3f0d379e55fa2d4e964b209e24710a21fe9508dcb64e24b7fe5bf982d5a79"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/TextEncodingFormat.cs.meta": {
+    "guid": "c0728fce467ac4c4aa2450ac0ebb6bd9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/TextureEncodingFormat.cs": {
+    "sha256": "f19e741dc182d6de1d6e478e669b069ee3accb7fcd7f61729fff316c65741086"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Constants/TextureEncodingFormat.cs.meta": {
+    "guid": "f3a28b85765d945bdb9550927d1fdde9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels.meta": {
+    "guid": "60ac130d5072a4f95908150f5ad4d242"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ApplicationPrivacyConfiguration.cs": {
+    "sha256": "75ee834d52ab17f7ad785b358895f7eefada6bf81cce4211114c3db884e7f89f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ApplicationPrivacyConfiguration.cs.meta": {
+    "guid": "71301b2b0cd8345c9a4613989e8bdba8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ApplicationUser.cs": {
+    "sha256": "5e260d30019acfff69754473977e3dc7c2aa9f36c17834b5de0a6b2d33080d29"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ApplicationUser.cs.meta": {
+    "guid": "67da540a5aeda4477a763979cda8e7a7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/Asset.cs": {
+    "sha256": "454193d9e6a7dd015f4e4a5419683fda3c9e5ccafa8fe31c527f5c178dc43301"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/Asset.cs.meta": {
+    "guid": "b981393de27a540ad9ddbc3361a51776"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/Error.cs": {
+    "sha256": "c2078500d468bdf48ac77c47d31074f33b7287588ff836accd5c00cba23fecd7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/Error.cs.meta": {
+    "guid": "88d065ed06b734f9485e7024314b6843"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/KeyValueDataStore.cs": {
+    "sha256": "4498866bee6a762dc48e303f19326641abe15c9fb82b86072901d14e6b5ca560"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/KeyValueDataStore.cs.meta": {
+    "guid": "dbc1c5c10cdf245869b8f63107d3b39f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ReadableId.cs": {
+    "sha256": "ab85d768ad9ad0a00de9750d3b04ec9c798c6f8ebcbb5709002f43f1ef549b51"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ReadableId.cs.meta": {
+    "guid": "75dea0c9d6fd74981bc4bc02a408bde7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/RuntimePlatformConstant.cs": {
+    "sha256": "a6deccfb9d27ce5b9bd67a028167f7b24c9ced3091d0e032723f0a389d1fd9c0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/RuntimePlatformConstant.cs.meta": {
+    "guid": "a656b13371a454661b01a2100b68c285"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/RuntimePlatformConstantSet.cs": {
+    "sha256": "434c46b58998a3b698e94a596addf9bafa73e71169f053ae3eea8166e21437cc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/RuntimePlatformConstantSet.cs.meta": {
+    "guid": "eef8c656560ba4996ba11c3f8a327d5a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/SerializableKeyValuePair.cs": {
+    "sha256": "81685b50da63d85575df748b8cbd2ebb6f546e821a902603354c49ebaec9e16b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/SerializableKeyValuePair.cs.meta": {
+    "guid": "019f38b07624b4d45a787002d72c43cc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/StringKeyValuePair.cs": {
+    "sha256": "48563d0d6afb227f6b30807ec50cd600f260742069657d45a458e039c0d2acca"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/StringKeyValuePair.cs.meta": {
+    "guid": "df95b47cf01434be8b102b93aa72ea33"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/TextureData.cs": {
+    "sha256": "74123fc787d65607a95b4e8aeefe104c98141c86dd7e19c7b3b73bca5c570827"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/TextureData.cs.meta": {
+    "guid": "9d502c99a53b34565aa536c6d09642cb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/URLString.cs": {
+    "sha256": "28cd7d6cee61bd8deb8d78b653e0b0c8f563d7b0370028090900ab9366100093"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/URLString.cs.meta": {
+    "guid": "3db1a4e89276140efb55332ad4b03434"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/UnityPackageDefinition.cs": {
+    "sha256": "12e539e1a3fb9e2eea27bc5abdd8a3317aef5606283037b1952209641a3027de"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/UnityPackageDefinition.cs.meta": {
+    "guid": "82b361b76bebe4d0a903cecf540fb732"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/VBException.cs": {
+    "sha256": "be5f2c0e2fc6c03389ea575c92cb2cb78a4daebe0d48e21f2a545bee7afce967"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/VBException.cs.meta": {
+    "guid": "996d9b17d37854d94ae153f0efe8a652"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ValidationResult.cs": {
+    "sha256": "314678b382ccbab426c2e30dc94c54f31dc475f3a99f8a8be93ed48d0969a3d8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ValidationResult.cs.meta": {
+    "guid": "464bc3697d6e443e79eba11ae189f5af"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns.meta": {
+    "guid": "8a3bcee99b5cf4b2288bfe0ffd59b4ec"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns/PrivateSingletonBehaviour.cs": {
+    "sha256": "8bb70edd37a7e8a7548cc1e119e0c781fd5e216bdc109978b2223c9631e14a34"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns/PrivateSingletonBehaviour.cs.meta": {
+    "guid": "4b9151ffe47f14def86de74a01351995"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns/SingletonBehaviour.cs": {
+    "sha256": "ab5d58a411ed811bf9ac7bc84e0b11ab77bd87df760d470b7bf5991b11c5f348"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns/SingletonBehaviour.cs.meta": {
+    "guid": "86bc6b7ce122a492fa170d576be4fef2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns/SingletonObject.cs": {
+    "sha256": "f5d1afbbda077b64c977eed53413093b034629e2c29a5b727c8eb560c1b9a58c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DesignPatterns/SingletonObject.cs.meta": {
+    "guid": "6fd5341cccf6d4932ab66c7d464d434a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Events.meta": {
+    "guid": "c351d0072c38447938ecc73f29085f7c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Events/EventHandlerCollection.cs": {
+    "sha256": "11694b7b5e6ca557f64329e9b680d6b4720bf0edea0494a66cc63e4f42aa9ade"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Events/EventHandlerCollection.cs.meta": {
+    "guid": "d9f68cb6c25ca4a26842648e93568575"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Events/IEventHandler.cs": {
+    "sha256": "e0338999f6e788a622429ec5931fd579f790f201bc57c608a277c040264e4d89"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Events/IEventHandler.cs.meta": {
+    "guid": "6326ebca5027d4ee7b2e168a41b01535"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces.meta": {
+    "guid": "6d09b55026caf4dc586cc604917a643b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/ExternalServiceProvider.cs": {
+    "sha256": "f3da43d8f92827123c6feb9e9488fcf89ba26f81e461c5991ccc03a08428fc44"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/ExternalServiceProvider.cs.meta": {
+    "guid": "add81dcba5652491caa73048e9bee1b1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/IJsonServiceProvider.cs": {
+    "sha256": "35486c15596efeacc1cf19fa66e50f43901815caac451a26f7b9ac68e83835bb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/IJsonServiceProvider.cs.meta": {
+    "guid": "c3225614eed7647a3a416754ef6ea830"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/ILocalisationServiceProvider.cs": {
+    "sha256": "b43831ade2e78a4063317924bfc9851b1d28cc3a4b544853531d638db32e00e2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/ILocalisationServiceProvider.cs.meta": {
+    "guid": "5f3d4b29cb44b49d7ade649008c9e4de"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/ISaveServiceProvider.cs": {
+    "sha256": "53980c339d0c9eb78633f48e57c71b3e5875b77e49dfdcbaafb11d604d465ed8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/ISaveServiceProvider.cs.meta": {
+    "guid": "292e03e286b8d4a2c80cece8fa14ff54"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/IValidator.cs": {
+    "sha256": "885dc5c9f107751d4650cdd028e4ac603daff088eb751aca09a4c852d24b3962"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Interfaces/IValidator.cs.meta": {
+    "guid": "b04d72e3421d643078c6df509e6ce27b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Managers.meta": {
+    "guid": "84927570c65be4c65807cabdb839d13e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Managers/CommandProcessor.cs": {
+    "sha256": "9118006d5639de4149004eef828f33d2e476bfb1dedc6523d9218676497312c9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Managers/CommandProcessor.cs.meta": {
+    "guid": "705d21dd94a3a4304998c44f34fab18a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Managers/ICommand.cs": {
+    "sha256": "1ab404f80b5a527b5f930aad5f06e2a6c491863e74881977b3f1fa3229ee440b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Managers/ICommand.cs.meta": {
+    "guid": "ee1b33b1e7223438bad27e46264abad6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc.meta": {
+    "guid": "8e208fb9bf46b403cbbe6846c27b1438"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/Assert.cs": {
+    "sha256": "6f57fec0601bbfe6e3498a8c4b48141a71fc906a33d8f38cd6ffedff8069f617"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/Assert.cs.meta": {
+    "guid": "e783dcfe5edcf4e0db2dd73c5f7c5f9e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/DebugLogger.cs": {
+    "sha256": "41f097a14a436f61ddaf350f248ad50fa50f1b083ee28c8dc7425657b4ee1bfe"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/DebugLogger.cs.meta": {
+    "guid": "b418785d5aa4a4bc7bc51eb1078e6799"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/ListPool{T}.cs": {
+    "sha256": "92223f68ba6626d865aee2a0923cf18076c89a1f2c15b1a41ad66b89e8426bf8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/ListPool{T}.cs.meta": {
+    "guid": "d202487821edb44b8b3c334e1f4d02a8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/ManualPlayerLoopSystem.cs": {
+    "sha256": "4897ab837d8470037fe11efbbb8911cdba92ca671cb61545d8dda0f6edfe2e82"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/ManualPlayerLoopSystem.cs.meta": {
+    "guid": "770c86320d8b4e5d839d37835463881a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/ObjectPool{T}.cs": {
+    "sha256": "606632e2a8afcb554b54ef64b193597a72307d7ece371ff3b7e0e81be7feded2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Misc/ObjectPool{T}.cs.meta": {
+    "guid": "4a1033bddacd44cb48c1fc9292cc984a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Networking.meta": {
+    "guid": "4dc3bbb6c530d4fc687fc6dc1f1c7ba3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Networking/RestClient.cs": {
+    "sha256": "9bea9622a0569dc051923c85dc1f2a88d960b936ac4b6fd82807af8cef0d1b5e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Networking/RestClient.cs.meta": {
+    "guid": "a15ecf7c2e0a54e5b9b99ab8d4db67f9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup.meta": {
+    "guid": "9991300776ae94a94a300daff99f90c7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup/CoreLibrarySettings.cs": {
+    "sha256": "48563eebf2800127eea6c85703453de317ebeb36796cf45c3ae8c1f0a0a85b7b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup/CoreLibrarySettings.cs.meta": {
+    "guid": "0f69cc138576446bdb236b719f3a744c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup/SettingsObject.cs": {
+    "sha256": "3706255ac1f03b7e29876482bc18341b69f43ef8e5aa292b5b7bda73639b76b7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup/SettingsObject.cs.meta": {
+    "guid": "ab434722b943d44019b2e12eb1e64e18"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup/SettingsPropertyGroup.cs": {
+    "sha256": "80054a203c6d33b27598d37c0feeca5ad78b61b09ead7c1855d085d31af9754d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Setup/SettingsPropertyGroup.cs.meta": {
+    "guid": "88b33b3a6141c4b25a5b29bdc48f93a6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities.meta": {
+    "guid": "6981b02092dc848a489e2800c0cd4e90"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ApplicationLifecycleObserver.cs": {
+    "sha256": "404a14f130d798c3b13108a5ca4cf9f9ca66fbd622042e4bfa2f6e61d1d03d3f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ApplicationLifecycleObserver.cs.meta": {
+    "guid": "267b9d3c66a104583ab37cbc4e6e3a8c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ApplicationServices.cs": {
+    "sha256": "64ff4639181125014eea38d8c4a7cda16d9bd9b4cef9419c0c8600b4d87d107a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ApplicationServices.cs.meta": {
+    "guid": "6d504bedbd29942489d9921a68180697"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/CollectionUtility.cs": {
+    "sha256": "0dc35f9cfe2d761b2f262d44111d0cfd68abba04925db754a5aae5837a484501"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/CollectionUtility.cs.meta": {
+    "guid": "087f3ca9621e347e29c8666e1db6f153"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ComponentUtility.cs": {
+    "sha256": "c31517ba92f288a147b63dd11643afe9bff95fc3f60f48c5d9f78d2d8c4bdc99"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ComponentUtility.cs.meta": {
+    "guid": "ca1ad03ecec0340abaec203005bb94f4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/EnumUtility.cs": {
+    "sha256": "15f525b0fa4822e9f1f92cf27453cffe51e4d817aee287d8a57a9832c89b9c7c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/EnumUtility.cs.meta": {
+    "guid": "e1abfa1e0b07f48619b6beabe63b3c83"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/GameObjectUtility.cs": {
+    "sha256": "dc515d217127cc4ca19f9fdab5d22844907bf9f1dbfe370a5d5f075a646cdbe1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/GameObjectUtility.cs.meta": {
+    "guid": "d162b9a2bfab04c2781ef252b67ef848"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/IApplicationLifecycleListener.cs": {
+    "sha256": "3f350fcef6636c16e0e9d3d007096d60a362aec7fd6f73fe183b6f40a23573dd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/IApplicationLifecycleListener.cs.meta": {
+    "guid": "0025684c1ed374fe59ae77c0f232db24"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/IOServices.cs": {
+    "sha256": "d1d6993746e9fb3ba8815bda228063b047acf9b4f6865134656544fd301f55a8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/IOServices.cs.meta": {
+    "guid": "f03251a97128b4f1c95bc72d0e6c0ca2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ObjectHelper.cs": {
+    "sha256": "5fc641eed0798b5eba560c98b8d25e39881c8f8271779b288708dc30eace72f0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ObjectHelper.cs.meta": {
+    "guid": "01a41eaf37cf94688b89e33c036289dc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/PropertyHelper.cs": {
+    "sha256": "5c2fc1bd4d2d1eb795df7bdb3d2df4f6458a23c6bc10ff13c9b7c4c9ab4dc94c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/PropertyHelper.cs.meta": {
+    "guid": "153ea3dabf0e645058dbce17fc67436e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ReflectionUtility.cs": {
+    "sha256": "ca2ac099da516e78dbb88cc3670dde01f0a6a770338378050caa16c6fc053806"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ReflectionUtility.cs.meta": {
+    "guid": "3b8e3dad17bea4adba258ad4293b2ed6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ResourcesUtility.cs": {
+    "sha256": "1708a4679036941db111297c8f51d8256aed75bd64629b4bd1f613e31e5b5475"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ResourcesUtility.cs.meta": {
+    "guid": "1a946811916dd488ba03ca679c9eaeff"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/RuntimePlatformConstantUtility.cs": {
+    "sha256": "1ee19ed9c76e619a45fd98f8d6723441c0da2b2fffc428e4c9dbd191e6cde90c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/RuntimePlatformConstantUtility.cs.meta": {
+    "guid": "62434b2c5f2a4444582f820fe7c72d12"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/RuntimePlatformUtility.cs": {
+    "sha256": "d742d05f45eb6caed90ac4093f9bef47da540c04c11664d578d92b06a2674c5e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/RuntimePlatformUtility.cs.meta": {
+    "guid": "4e40aaa960ac24750b85b0b753d4aa61"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ScreenUtility.cs": {
+    "sha256": "a23f3183884d720eca70b93ddc68e257e9d8c85db7ff3a77fbf4f559f5d6a698"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/ScreenUtility.cs.meta": {
+    "guid": "3bab61dc3fccd4c749247992476003d1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/SystemUtility.cs": {
+    "sha256": "9aa8ed4043eaffb769e3fd1c8806683f640280a584a6b2c0c278bd6faa979f77"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/SystemUtility.cs.meta": {
+    "guid": "e186d5a1769064da6b38b8014df4f562"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/TextureUtility.cs": {
+    "sha256": "58a309dc09cd9a98aed2d780c046986e1bf1f857490705713bf2b06cbc835b4f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/TextureUtility.cs.meta": {
+    "guid": "e04b39855b3f04773a15f0de7df8ec9d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/TransformUtility.cs": {
+    "sha256": "7160f8acd81b7314fc8b03bac3f733e607fbacd3a86c0f55674bcd991d1e408b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/TransformUtility.cs.meta": {
+    "guid": "229d7d1e6da8f438c928f26c2380c443"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/UnityEngineUtility.cs": {
+    "sha256": "cfc561bbe764564f8913cc6eb6062bda0bf17c6b97fa863ba72c02a10da4e6f5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/UnityEngineUtility.cs.meta": {
+    "guid": "10c0b5322ab5d4fa4911a13be90cf142"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/UnityPackagePathResolver.cs": {
+    "sha256": "686abbe14f8a0fecb0d3b1dc168701062fd56c941a42a9a1e75e67b9455ad301"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/UnityPackagePathResolver.cs.meta": {
+    "guid": "94536336db51e46a1a20ed360ccd155f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/UnityWebRequestUtility.cs": {
+    "sha256": "b97bbf4b5f1e71bbedcb01b4fbb09a4ce08f887ea21b6dad34937ff576dc996e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Utilities/UnityWebRequestUtility.cs.meta": {
+    "guid": "8e7bee21168a4b1787eb32dfb872a83f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/VoxelBusters.CoreLibrary.asmdef": {
+    "sha256": "f6630c8a77d78fc1e8a928bea435ff02fb8d673809701eb7477db8edda7de2d2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/VoxelBusters.CoreLibrary.asmdef.meta": {
+    "guid": "46ee17e5fcc7f436f9df354a1efda6a4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins.meta": {
+    "guid": "88f0438e9840c4f628aff17d6eb40019"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android.meta": {
+    "guid": "c0c933458bcaa4dfb865d7680c1741c7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common.meta": {
+    "guid": "43a4fb87f52614e0e86314e33e590c42"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/JNIUtility.cs": {
+    "sha256": "ca7229a7cf180dc9472f09853e9e2ef21029c5d60876117ccfcb5c03b6278beb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/JNIUtility.cs.meta": {
+    "guid": "16d56bee7bda84a7c87d48ad8d648586"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeActivity.cs": {
+    "sha256": "b6a03c7dd444d475931e0df819e209c0c23b46972b8e111c7374dd4bc4e83c88"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeActivity.cs.meta": {
+    "guid": "bf0150c256d0841d39afa0fe600952ab"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeAndroidJavaObjectWrapper.cs": {
+    "sha256": "237226b64c5658c92d94843f4b8cdf22b4eb8c310ad10d680f957ed963ba12d3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeAndroidJavaObjectWrapper.cs.meta": {
+    "guid": "aee0d2c592981459e851b12ada679d40"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeArrayBuffer.cs": {
+    "sha256": "31ed16c4cdd14def7ab418646766c3ee061a4912cfbeb2a8d6e121bdbd503ae9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeArrayBuffer.cs.meta": {
+    "guid": "a52488425b5bc4c80b4bb039aadb50c0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeByteBuffer.cs": {
+    "sha256": "bd7199a70d6d24b0fa73f11884b4fbf1db4a7bfa26df046feec2fa956449165d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeByteBuffer.cs.meta": {
+    "guid": "af135a033c56e42e0a1b65e9c17e7f25"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeContext.cs": {
+    "sha256": "5491fd5429be4ed9dd9be492d98431705ac80c8a2b36b8e72c103d6f07720626"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeContext.cs.meta": {
+    "guid": "fba83798072dc401eb1572b0d0202645"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeDate.cs": {
+    "sha256": "a33d84861b6b1e1365c3c7237393ac568b975cec8fc738890c948a3f216ef484"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeDate.cs.meta": {
+    "guid": "7ef75fbaca24c45aeb9babf47794f6c3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeErrorInfo.cs": {
+    "sha256": "80a98a172b02308b3d42f95aefb15a1bf5888f4ca204967cb99e84abbd5321a2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeErrorInfo.cs.meta": {
+    "guid": "1e539da62bb21417e9d35885ea7a66e8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeErrorInfoExtensions.cs": {
+    "sha256": "5df8bcf15b5e28bfe6bcb0e2a3d2c00f9f811654886ffac823aa78a7358a6206"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeErrorInfoExtensions.cs.meta": {
+    "guid": "91d2713f2f415490881b49d41d2374bd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeException.cs": {
+    "sha256": "3c7b792a9118567a6d8cdc56541482b31548408041c9cc8b31b2edc7aac5df10"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeException.cs.meta": {
+    "guid": "49493f240600d4811af386b86122d57b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeFloat.cs": {
+    "sha256": "3825ec13c14e7217db871c4c82263f063281453ec315b114c12a46d25fc5a833"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeFloat.cs.meta": {
+    "guid": "e2f8dead3fff848ab9c31b0fbe8e9505"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeInteger.cs": {
+    "sha256": "17c4a86e0668e9d6c022aff1baf3ae8a9e3e55e16531e3358ff7c63a274509e3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeInteger.cs.meta": {
+    "guid": "e3f53da493eaf45c79617b8967119d3b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeJSONObject.cs": {
+    "sha256": "3b7daaceb672b1ca27273fa5cc50ec9d5ef3b8e9f808409d593c68cc63ec023f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeJSONObject.cs.meta": {
+    "guid": "fc00b0292cce342b290bdd6496e360ca"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeList.cs": {
+    "sha256": "e2e2e579d7f757873c6cbe1becc0ee6bc2475b62ba21e286fdf3e5dedec50d07"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeList.cs.meta": {
+    "guid": "98ed585e287844fabbbf2de65a052029"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeObject.cs": {
+    "sha256": "b5bc63141ce7600ad0fb00da2a925e7ca4d9668b1561d73020f860549bb94b3a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeObject.cs.meta": {
+    "guid": "afd3edefd056c4b6d8d745b6a97dee1e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeParcel.cs": {
+    "sha256": "9fe7b0cf93cca0bd5d8e5fd4b8a8db63889062fa6402191a6c92628d518708b1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeParcel.cs.meta": {
+    "guid": "0785fa9caa0d44034a62ff5fb58ad1a3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativePoint.cs": {
+    "sha256": "f94735ed3396e700a9e8723d1e3e00ca35750a96550a13d8c89b9b75d9caa149"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativePoint.cs.meta": {
+    "guid": "db32d3ddeecf34f5ea9b94f4b917a45c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativePointF.cs": {
+    "sha256": "dc5b6ace8026711bffc9760a697df65596e2d27f83dd49cf18e71c7a141d7a68"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativePointF.cs.meta": {
+    "guid": "13fbbbdbad7ee4ed1985df4da7241a58"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeProxy.cs": {
+    "sha256": "6cea6b6d188e1247734549e16ec837c3ad911355bc264fe3269ad92169bac1a4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeProxy.cs.meta": {
+    "guid": "d05d6febe7ca94928964d47f5efe9c13"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeRect.cs": {
+    "sha256": "94d2d77321816fbc458395a60b09d59a50141c669c34a2f109f78d9111df62f7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeRect.cs.meta": {
+    "guid": "a6ff68bdc3ecd4704a99099727d6678a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeRectF.cs": {
+    "sha256": "41cca020088a052cc8aec7360dca24da00d8881fe58fc14583a78a62b5f9fdfd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeRectF.cs.meta": {
+    "guid": "f34ff82721d3e4f89be31b14ff23c1d9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeUnityPluginUtility.cs": {
+    "sha256": "f0c101b3e6ef2a0421169ddafafd6369a6f8487bee7cb4dfd4587e3a1dab0e2f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeUnityPluginUtility.cs.meta": {
+    "guid": "20cb40962cc9d49309f241198d4206a9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeViewGroup.cs": {
+    "sha256": "96a983b29c5d673902a075b3f09000a60d83b802916ec6ffa496f0037fba850f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeViewGroup.cs.meta": {
+    "guid": "25053421ab095450496f748113f49af3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/Utility.cs": {
+    "sha256": "ec467f1df38b8ab0b0a1c78e0356090d991cf0e956e93bfd8d4c794458c5bedc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/Common/Utility.cs.meta": {
+    "guid": "a199715aa7deb4eadb5522575b05e8ff"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/VoxelBusters.CoreLibrary.NativePlugins.AndroidModule.asmdef": {
+    "sha256": "97f57a144101f5372bebf808ef5334101d0d6f90eccb01b3debf8424fa355a79"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Android/VoxelBusters.CoreLibrary.NativePlugins.AndroidModule.asmdef.meta": {
+    "guid": "347661ae03c1d4bb2a47971c48c56a6c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/AssemblyInfo.cs": {
+    "sha256": "ea2f31733e136f328751bdd383af815f2d46f22cc3c13b445c32f803b3baba0b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/AssemblyInfo.cs.meta": {
+    "guid": "0cb462a3026a542da8abdc2eaa87b069"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core.meta": {
+    "guid": "0c7936da04c2c44be8c241463590eeec"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base.meta": {
+    "guid": "2362ac1fb376448ec8ba7dd5f704b848"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureActivator.cs": {
+    "sha256": "d6e0abccdb014b6966630c659fdef6291e782bf95611a7375567e73fb90bea6b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureActivator.cs.meta": {
+    "guid": "b3904366438314c5fb0a7422a5622022"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureBehaviour.cs": {
+    "sha256": "df18c0401af8b91c4cfe4053a419e6abb13ccd718a1f8a80afe6b78d7c59c937"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureBehaviour.cs.meta": {
+    "guid": "767f56cafb4a049cf86968c934f05dde"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureInterfaceBase.cs": {
+    "sha256": "1aeb5b79abb26c610c30c00c19cd857d4b597e6a4738333b3865f98701cc5867"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureInterfaceBase.cs.meta": {
+    "guid": "4668d85eaef144adaa92aee7bc630781"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureRuntimeConfiguration.cs": {
+    "sha256": "33b8624db4a40d9f4441fc3f885c91905e13e9ba17580883bc56f6d65dc7e783"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureRuntimeConfiguration.cs.meta": {
+    "guid": "0f7b35262a6654f8793a5bc9ddee1a22"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureRuntimePackage.cs": {
+    "sha256": "2cbeaf7916248040eeb88964cf386bdc98a7fa92908d0634c31c2746804fc85b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureRuntimePackage.cs.meta": {
+    "guid": "5da41611b7e7b47fdbf18a8ec6cb3c0c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureUsagePermissionDefinition.cs": {
+    "sha256": "d9443b9fa4f1bd712bfcb1113ebfa8a81e5c469253a5afd144e2ebc170099fb3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureUsagePermissionDefinition.cs.meta": {
+    "guid": "5fc6140c0d697442c811e30d35b4be13"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureUsagePermissionHandler.cs": {
+    "sha256": "e1538a370723d56e327a512f558eac1b383afb6a98f9e0dd183bed15b29a06dd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeFeatureUsagePermissionHandler.cs.meta": {
+    "guid": "b98aa52511283458daebda671fe88c4e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeObjectBase.cs": {
+    "sha256": "bb27948bdb1ce6ccfb741c44fec6b5eb42dfe3bcf51c3a561ac4edb3d4d171da"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeObjectBase.cs.meta": {
+    "guid": "3c26198a4c0c74137b309cbbfc92d5c5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeObjectRef.cs": {
+    "sha256": "a199dc963db6b64c6c34391d4fd024188470a810b7bc309b0fdee18fb4973850"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Base/NativeObjectRef.cs.meta": {
+    "guid": "0e7f9350b37144545b727770b965bdb4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Constants.meta": {
+    "guid": "49b3df04feaa34d0489f9ae385445504"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Constants/Calendar.cs": {
+    "sha256": "c934b345d922e185dcd2ba07493c201bf92710e6986ca74ed4a243f451ac94ec"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Constants/Calendar.cs.meta": {
+    "guid": "4aca1aa19e3a84647bf445e172fe5b77"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Constants/NativePlatform.cs": {
+    "sha256": "36f75e051356b015fac02973a7259053fcc545196b995b80361f33697c0aa9f6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Constants/NativePlatform.cs.meta": {
+    "guid": "1ff7dcb4297b74826a7416f29c3334e4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Controllers.meta": {
+    "guid": "f0a18063511f747ac803092d817acb1e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Controllers/TouchScreenKeyboardController.cs": {
+    "sha256": "e104c8a264cf4bd4c31ab8842965b81f3759fd418fc4b64ddb72803d7da5b1ee"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Controllers/TouchScreenKeyboardController.cs.meta": {
+    "guid": "867485d1ec0ad48129d30cf6cb2e276b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels.meta": {
+    "guid": "3480eb129209e4b8db3f89becd938afc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/CircularRegion.cs": {
+    "sha256": "879d775c60c3d97f0e04800884fb91c9ea9089cf5583ca8d1a78daa10720dfe8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/CircularRegion.cs.meta": {
+    "guid": "d2a6ea98fae6a4ba8bde124af2b661f4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/DateComponents.cs": {
+    "sha256": "70d8727d1fb5c19e1030a7e8a51c88af8b6381dd49bb6a0eb83e5732d08a882c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/DateComponents.cs.meta": {
+    "guid": "7c9275e3d5c9040bd81845e9659841bc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/LocationCoordinate.cs": {
+    "sha256": "d22192a69fcb85f8e006aa07e71fbb87deaa89c0dd1a57abc3c4b6f8a221419a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/LocationCoordinate.cs.meta": {
+    "guid": "776bfa20243a0448b8e0b6f8679945f5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/NativePlatformConstantSet.cs": {
+    "sha256": "22a5292cedb47668ff5492cf038376a68e67b94218c823f1a625810588b29903"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/NativePlatformConstantSet.cs.meta": {
+    "guid": "41ed7eccdda15444aa9e0a6e413bbfca"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/PlatformConstant.cs": {
+    "sha256": "ac71216ddc05d56b68f61e82a36efc4cfa3ac674c2d59d724d20d67af5bfe7bb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/DataModels/PlatformConstant.cs.meta": {
+    "guid": "41d8b8d5e6d154b8483e8852a1576cd8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces.meta": {
+    "guid": "6446a8969499a4ddbbe44b75c2b1efbb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeFeatureInterface.cs": {
+    "sha256": "482927bc8adfc4483147cb57d82dd3b27e604544fe4ef12dccdbb2d34a60ca38"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeFeatureInterface.cs.meta": {
+    "guid": "c94273cdd69cf45f79888beedf3d4ef7"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeFeatureInterfaceProvider.cs": {
+    "sha256": "86bef77dc5d997702b76ba040baa6022bfec920e7cf0ae646e5abcb68875d3b5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeFeatureInterfaceProvider.cs.meta": {
+    "guid": "35b1f5a2d9a8645a0ae651a699f3a594"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeFeatureUsagePermissionHandler.cs": {
+    "sha256": "cbfe37b099653d9df250a95bab691f72b3305a4e346d60ae295b78844f91af40"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeFeatureUsagePermissionHandler.cs.meta": {
+    "guid": "27e6f057169d34e1e93b6ade55a7eb7d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeObject.cs": {
+    "sha256": "89038df0e4c169f2b592072cf3ec1184e3f0b6a357442b457c48a2c1674c48fc"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Interfaces/INativeObject.cs.meta": {
+    "guid": "88e8c8b8bb8644860be7a19fff49ee9e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Misc.meta": {
+    "guid": "1fe5ec3cda7e342b6b71849ff61e3099"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Misc/Diagnostics.cs": {
+    "sha256": "3309415072eb42f5caa58f2a41f906bd400dcc19f3e53a7f91a08c1232b34f7a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Misc/Diagnostics.cs.meta": {
+    "guid": "d39da2d9f38df4eea8716af130b9bb33"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Misc/ManagedObjectReferencePool.cs": {
+    "sha256": "d25e0b8c1c2208f8b84409385a401348535a1015b440cd72499991aa3bac7872"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Misc/ManagedObjectReferencePool.cs.meta": {
+    "guid": "07e137e50cc514c1589bc07411d60d9f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged.meta": {
+    "guid": "af612c1e8ec284a528a1c4baa7a8bbb0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeArray.cs": {
+    "sha256": "8be8a7949a989b96dac81e78a92eaa3c36eb4e135a37e7e5d1e2e4e686547b65"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeArray.cs.meta": {
+    "guid": "1dee3e63646dc48399a88782207714e8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeError.cs": {
+    "sha256": "c01cb2c918208aa13f0597f27f408b07b2c9abac3d1dfcf1b2f5b4a1f3372d56"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeError.cs.meta": {
+    "guid": "c238f39ac276047e2b72c8a2cff60d38"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeErrorExtensions.cs": {
+    "sha256": "4c0250e371b6c7bd866851c7b5509dae65ef3cd5e66c2c9229ed856eb0ad31ab"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeErrorExtensions.cs.meta": {
+    "guid": "613ef4643e3ea4946ae9c26c065198e0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeInstanceMap.cs": {
+    "sha256": "f44c2b95701c690a6d15e94f6a6a5b410d27eccd03f2e5b132fed8aff0f193d1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeInstanceMap.cs.meta": {
+    "guid": "cf1da258f945f4d67afd6d8cb6483c37"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeSize.cs": {
+    "sha256": "5aae44dda703607b09d033bd011e396a608808b71323d92f02caa93324790552"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/NativeSize.cs.meta": {
+    "guid": "44b8264bf69004a9bb6827fb203f9a27"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityAttachment.cs": {
+    "sha256": "bb3b456be67e400ffa44eafb0364b285746fa3f73a390858973a2b7c6abf2218"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityAttachment.cs.meta": {
+    "guid": "e80263f11eaf5435cbe9e5a12216fbc3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityCircularRegion.cs": {
+    "sha256": "3754046e70b14f24c95e1370997d29aa624d33ffb4708daabbad93e7cfb7b909"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityCircularRegion.cs.meta": {
+    "guid": "608db460057f2437495e09818bd1f88d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityColor.cs": {
+    "sha256": "7a1963ae0e5b6280675998c5fedf30f2d94334a0402c6777714f5f1aab4555a8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityColor.cs.meta": {
+    "guid": "f16ac326669ac4f82a08e4aaf35122ce"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityDateComponent.cs": {
+    "sha256": "3066f78ec92efdf4e6e7f0ef4240bc931e42b2d5c664b5d028c00a0b72bb195d"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityDateComponent.cs.meta": {
+    "guid": "8c2328e7413e9460b95a51b3f3d8b645"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityRect.cs": {
+    "sha256": "d6c7c5c9ca28e148bed3d7f246b22d972e2c153671cdb1e88cee32dd36f6180c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Unmanaged/UnityRect.cs.meta": {
+    "guid": "497b88e3e95064649b6f4f73c7b48907"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities.meta": {
+    "guid": "fda0bc5760ce84e3b9fd93c18bbc3eeb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/IntPtrUtility.cs": {
+    "sha256": "e2d937d30073f002f8ec575274d276fc39aa8e2058b9b33fd4460ebae85ab900"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/IntPtrUtility.cs.meta": {
+    "guid": "187b0939526b04e8abbd980d291bb1c5"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/MarshalUtility.cs": {
+    "sha256": "d56b27bc2a2e77da806f489f07352f1666b46d765457edb49260da4d38ef3fb2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/MarshalUtility.cs.meta": {
+    "guid": "ef4d5675c6e30431484773e937db4147"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/PlatformConstantUtility.cs": {
+    "sha256": "18c960b7812548dc76cf72fc92d2df8c28635c56c580a9d44a0bcf5bc83740ce"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/PlatformConstantUtility.cs.meta": {
+    "guid": "f529ce1b5ec1e4834a33da7f8e53fdab"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/PlatformMappingServices.cs": {
+    "sha256": "59c7a86bcdd8bfd6b37ea4674b0a42b0d93a06aa49027a0475f86823fcc046ad"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/Core/Utilities/PlatformMappingServices.cs.meta": {
+    "guid": "6c8eede7cc82e45cd9e8b7ff46a26463"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit.meta": {
+    "guid": "2807845595d714aafab40c3bc2bb2cfd"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/ConsoleRect.cs": {
+    "sha256": "3db9d6141d45fc0fbc47d831c016bbfb648e5283a440603f861e3eb612ed2101"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/ConsoleRect.cs.meta": {
+    "guid": "030d6e213de734b1ab4bfb8f6a416dc9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoActionBehaviour.cs": {
+    "sha256": "fd36f065f3233f6ad51e679b713cf683f15ad7e0f47db9fda5a8450049c674cf"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoActionBehaviour.cs.meta": {
+    "guid": "2753d359fc4064fa5ad1bdc2c1d95d9a"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoActionPanelBase{TAction,TActionType}.cs": {
+    "sha256": "f06ec5fce36b6986206bd75595fe982546e8bcfc11762e235cf457777b354e0c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoActionPanelBase{TAction,TActionType}.cs.meta": {
+    "guid": "ad5a6450a250245f288f781b63435f20"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoBackButton.cs": {
+    "sha256": "de68a9568c54ca9b4ea239e7538c336f6a293eebe1e77c6f5cf39e68092a862f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoBackButton.cs.meta": {
+    "guid": "acfc8ba4fff24474a9995469ae741b3c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoHelper.cs": {
+    "sha256": "a6c52eb6e6779c47154f2246df26ee2a27bd4ad27e88b32a2c3bfb35c0fb61a4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoHelper.cs.meta": {
+    "guid": "9bcd51e04ba7c4e5084d53362fa4870e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoMainMenu.cs": {
+    "sha256": "205445a2065020cafac3f0c4082294dc68cbf7f597b7c49179aea77e45a15f32"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoMainMenu.cs.meta": {
+    "guid": "04fafc3922ee64e4dbc6f894562ed4c1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoPanel.cs": {
+    "sha256": "8fe9bb10c497ffe56fc8659613cd70e8f9965245a853db4d5a570baca474f557"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoPanel.cs.meta": {
+    "guid": "c004687fb70be486d8477b3d072e95d9"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoResources.cs": {
+    "sha256": "c329fc91e08ea9a57601b82d3be9cee6dba082fae54486c2b9eba94c266a0f99"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/DemoKit/DemoResources.cs.meta": {
+    "guid": "940266f63b2ee41128e43647609f80f8"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI.meta": {
+    "guid": "f8bb952ced3d74754add0ed3d96fa2c3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/DefaultUnityUIAlertDialog.cs": {
+    "sha256": "309851abb11cf65c4924ba31588c382cf59680e08152d4f40518c58dd5727be0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/DefaultUnityUIAlertDialog.cs.meta": {
+    "guid": "4392aa7fb54714d2786e9582d0601cae"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/IUnityUIAlertDialog.cs": {
+    "sha256": "395a283eafd1dff90027a5943632d2bd9bb7989d156a2923ef0e23bf3c5de880"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/IUnityUIAlertDialog.cs.meta": {
+    "guid": "e7d3f4bc4984b432abfe3e19bb4d29cf"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/UnityUIAlertDialog.cs": {
+    "sha256": "f8f084b8543cd2ef3921a8e66a2406ced9e2fc5c63d821a8cc078389f553e111"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/UnityUIAlertDialog.cs.meta": {
+    "guid": "dba653a1a036542a39a52dcc6c61432b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/UnityUIRenderer.cs": {
+    "sha256": "87113e206114834b58cb11601052dc4eae5718049b50c6bf2cd44c90148b4b43"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/UnityUI/UnityUIRenderer.cs.meta": {
+    "guid": "aac1689022e104e26a05af7729a092ea"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/VoxelBusters.CoreLibrary.NativePlugins.asmdef": {
+    "sha256": "555f57ff4fe39a2b9f3e4327a0aa69bd39c7866e1b070378fdb9309337317c5f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/VoxelBusters.CoreLibrary.NativePlugins.asmdef.meta": {
+    "guid": "77cdc4b9a869f4caa8b2e41e3b794af0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS.meta": {
+    "guid": "bb0da558cbcfd486098aaec24d536683"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS/IosNativeObjectRef.cs": {
+    "sha256": "4ff724f0bdbb8cb1fbb294d1584f56da7f669137abbec6b3011d591d3df173a1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS/IosNativeObjectRef.cs.meta": {
+    "guid": "10c5508b78190433188511309ec126ed"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS/IosNativePluginsUtility.cs": {
+    "sha256": "137f4c48503abea3eaea5ce0e3042a9596cc83e71562acb2adfccaaf57292a90"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS/IosNativePluginsUtility.cs.meta": {
+    "guid": "c726b193df515473e956cc3e63fd849c"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS/VoxelBusters.CoreLibrary.NativePlugins.iOSModule.asmdef": {
+    "sha256": "497666bcc981f0c49b1cf06331c3311863a7cc73c10988a26efeba606146f8ac"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/NativePlugins/iOS/VoxelBusters.CoreLibrary.NativePlugins.iOSModule.asmdef.meta": {
+    "guid": "fdca9be000c89459aa402dca5fb9bb1e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser.meta": {
+    "guid": "7ab1e23b4f3164032bd6baa08a35df56"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json.meta": {
+    "guid": "463b8dd2f88c54ea582391e18cc778b0"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonConstants.cs": {
+    "sha256": "0009f866773f4a979d9fd1617a4ed47e3ed38ba170ac8f930cb5447b44efb785"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonConstants.cs.meta": {
+    "guid": "cc938cd64e7494dac92021ea3732d61f"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonExtensions.cs": {
+    "sha256": "87651e75b86bc739d425c51f451c36ff332f3a3992a0804e6188070f2fafb0c3"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonExtensions.cs.meta": {
+    "guid": "2b6894672f2114b5bb26fc4a9b8ec650"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonReader.cs": {
+    "sha256": "e69aa6c3d68dfdb334df7bb15cbded7895e126387affc31aeb08c3a0a961115b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonReader.cs.meta": {
+    "guid": "17a76d9f8fc32424fa231acbf9c4af2e"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonString.cs": {
+    "sha256": "4345fcbf295b9708b0515b252334080f6c88db49bd9447b60eb71648a752a567"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonString.cs.meta": {
+    "guid": "f66fc7dd37aa94b868b25d56d473218b"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonToken.cs": {
+    "sha256": "afced8d861435606fb4dece0502e7cb7a70ba8f0741967fc60a134405938febb"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonToken.cs.meta": {
+    "guid": "b9f7167de23ce40eabc9bd9958ee64de"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonUtility.cs": {
+    "sha256": "4b6862e5fe4fd55e5b8939f36cce13c4b5f347f1b61ec1221843d0929fdff7c4"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonUtility.cs.meta": {
+    "guid": "9a997f3ae4e2348a69a9f11c1a42d086"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonWriter.cs": {
+    "sha256": "0ee3bf2cc498086a014075a88fc6d8140d1fae8f7e9287f4fa2dbaf7f7f132f6"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/Json/JsonWriter.cs.meta": {
+    "guid": "851342639ee8445b2ac6dea39d461151"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/VoxelBusters.CoreLibrary.Parser.asmdef": {
+    "sha256": "2f503a0ebcbb3da488cce392243e871f2b5b75cf59c8f7e51065bd7174575dea"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/Parser/VoxelBusters.CoreLibrary.Parser.asmdef.meta": {
+    "guid": "f712e8ae9bab041c2a043390d1a751a1"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/package.json": {
+    "sha256": "b432c504c30d6a225e93f73a83b1864b7b5d33ff41fc10ab525a593a03ae7ce2"
+  },
+  "Assets/Plugins/VoxelBusters/CoreLibrary/package.json.meta": {
+    "guid": "a1901153f799b45f5be21bfb758adfd8"
+  }
+}

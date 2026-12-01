@@ -17,6 +17,35 @@ namespace VoxelBusters.AdsKit.Adapters
         
         protected   bool                                    m_isTestMode;
 
+        // A timed-out request keeps its lease until its native terminal callback drains.
+        private sealed class LoadLease { public long Id; public bool Abandoned; }
+        private readonly Dictionary<string, LoadLease> loadLeases = new Dictionary<string, LoadLease>();
+        private long nextLoadAttempt;
+        private readonly object loadLock = new object();
+
+        internal bool TryBeginLoad(string placement, out long attempt)
+        {
+            lock (loadLock)
+            {
+                attempt = 0;
+                if (loadLeases.ContainsKey(placement)) return false;
+                attempt = ++nextLoadAttempt;
+                loadLeases.Add(placement, new LoadLease { Id = attempt });
+                return true;
+            }
+        }
+
+        internal void AbandonLoad(string placement, long attempt)
+        {
+            lock (loadLock)
+                if (loadLeases.TryGetValue(placement, out var lease) && lease.Id == attempt) lease.Abandoned = true;
+        }
+
+        public virtual void DiscardAd(string placement)
+        {
+            if (GetAdPlacementMeta(placement)?.AdType == AdType.Banner) HideBanner(placement, true);
+        }
+
         #endregion
 
         #region Properties
@@ -277,8 +306,23 @@ namespace VoxelBusters.AdsKit.Adapters
 
         protected void SendLoadAdStateChangeEvent(AdNetworkLoadAdStateInfo stateInfo)
         {
+            LoadLease lease;
+            lock (loadLock)
+            {
+                if (!loadLeases.TryGetValue(stateInfo.Placement, out lease)) return;
+                stateInfo.AttemptId = lease.Id;
+            }
             Callback    eventFunc   = () =>
             {
+                bool abandoned;
+                lock (loadLock)
+                {
+                    if (!loadLeases.TryGetValue(stateInfo.Placement, out var current) || current != lease) return;
+                    abandoned = lease.Abandoned;
+                    if (stateInfo.PlacementState == AdPlacementState.ReadyToShow || stateInfo.PlacementState == AdPlacementState.LoadFailed)
+                        loadLeases.Remove(stateInfo.Placement);
+                }
+                if (abandoned) { DiscardAd(stateInfo.Placement); return; }
                 DebugLogger.Log($"{AdsKitSettings.Domain}:{Name}", $"Sending LoadAd state change data. Placement: {stateInfo.Placement}. State: {stateInfo.PlacementState}.");
 
                 OnLoadAdStateChange?.Invoke(this, stateInfo);

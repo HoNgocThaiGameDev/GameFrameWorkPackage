@@ -1,0 +1,33 @@
+{
+  "AdsKit": [
+    "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Xcode/PBXNativePluginsProcessor.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAsset.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAsset.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAsset.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdapter.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkLoadAdStateInfo.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdPlacementComponent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitHideAdComponent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitInitialiseComponent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitLoadAdComponent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitShowAdComponent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/AdContent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Contents/BannerAdContent.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManager.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManagerImpl.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseAdNetworksOperation.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/InitialiseAfterConsentOperation.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdOperation.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdRequest.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdMeta.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdNetworkSettings.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs"
+  ],
+  "CoreLibrary": [
+    "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationManager.cs",
+    "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/EditorScheduler.cs",
+    "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/Components/Scheduler.cs",
+    "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/DataModels/ApplicationPrivacyConfiguration.cs"
+  ]
+}

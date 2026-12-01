@@ -1,3 +1,4 @@
+#if MODULE_ADMOB
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
 using GoogleMobileAds.Api;
@@ -152,3 +153,5 @@ namespace VoxelBusters.AdsKit.Adapters
         #endregion
     }
 }
+
+#endif

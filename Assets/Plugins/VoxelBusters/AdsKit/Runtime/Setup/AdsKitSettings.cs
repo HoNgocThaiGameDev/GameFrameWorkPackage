@@ -30,6 +30,11 @@ namespace VoxelBusters.AdsKit
         [Tooltip("When auto load is enabled for an ad placement, this value (in seconds) determines the wait time before attempting another load request after a failure.")]
         private int                         m_autoLoadRetryDelay = 15;
 
+        [SerializeField, Min(0.1f)]
+        private float m_loadTimeoutSeconds = 30;
+
+        public float LoadTimeoutSeconds => m_loadTimeoutSeconds;
+
         [SerializeField]
         [Tooltip("This will be used for setting permission usage descriptions on native platforms (for ex: NSUserTrackingUsageDescription on iOS).")]
         private string                      m_userTrackingUsageDescription = "This identifier will be used by advertising networks to deliver personalized ads based on your interests.";
@@ -70,8 +75,8 @@ namespace VoxelBusters.AdsKit
                 {
                     s_package   = new UnityPackageDefinition(
                         name: "com.voxelbusters.adskit",
-                        displayName: "Ads Kit",
-                        version: "2.3.0",
+                        displayName: "NebulaSoft Ads (AdsKit fork)",
+                        version: "2.3.0-nebulasoft.1",
                         defaultInstallPath: $"Assets/Plugins/VoxelBusters/AdsKit");
                 }
                 return s_package;
@@ -245,7 +250,7 @@ namespace VoxelBusters.AdsKit
         {
             foreach (var eachAdNetwork in NetworkSettingsArray)
             {
-                if (eachAdNetwork.NetworkId.Equals(adNetworkId))
+                if (eachAdNetwork.IsEnabled && eachAdNetwork.NetworkId.Equals(adNetworkId))
                     return true;
             }
 

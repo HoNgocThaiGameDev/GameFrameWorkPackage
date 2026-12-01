@@ -1,0 +1,73 @@
+{
+  "forkVersion": "2.3.0-nebulasoft.1",
+  "upstreamVersion": "2.3.0",
+  "upstreamRepository": "https://github.com/voxelbusters/ads-kit",
+  "upstreamCommit": "f5c8e81ed8f94b6cf6af915009ad4eb79210c1cd",
+  "coreLibrary": {
+    "repository": "https://github.com/voxelbusters/core-library",
+    "commit": "c13b2d9c1c7b31e836b553a8e10ddabae8df232d",
+    "version": "1.0.7",
+    "licenseEvidence": "package.json declares MIT; author Voxel Busters",
+    "layout": "Preserved installed subset: no unrelated PluginProductFramework import; iOS importer metadata retained"
+  },
+  "unityVersion": "6000.6.8f1",
+  "license": "MIT",
+  "distribution": "Internal Assets-based fork; namespace/assembly names and original GUIDs retained",
+  "sdkDependencies": [
+    {
+      "id": "AdMob",
+      "version": "11.0.0",
+      "source": "https://github.com/googleads/googleads-mobile-unity/releases/download/v11.0.0/GoogleMobileAds-v11.0.0.unitypackage",
+      "sha256": "62117576105b599b8b0d8f6b97e5139499b3ce122e4029ddbf67ca351808c0e2",
+      "license": "Apache-2.0 for Unity wrapper; native SDK terms separate",
+      "installedAudit": "Runtime/Editor source and DLLs match official archive; two pre-existing Editor placeholder prefab differences retained"
+    },
+    {
+      "id": "AppLovin",
+      "version": "8.6.2",
+      "source": "https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin/releases/download/release_8_6_2/AppLovin-MAX-Unity-Plugin-8.6.2-Android-13.6.2-iOS-13.6.2.unitypackage",
+      "sha256": "aca6d2c9ac97b51e8248111c9d0f5c879146754e3af04b82c92a01fdd2653bbc",
+      "license": "AppLovin SDK terms; not MIT",
+      "import": "Only Assets/MaxSdk; duplicate EDM4U and legacy resolver excluded"
+    },
+    {
+      "id": "LevelPlay",
+      "version": "9.3.0",
+      "source": "https://download.packages.unity.com/com.unity.services.levelplay/-/com.unity.services.levelplay-9.3.0.tgz",
+      "sha256": "48513f52865157df6cc218d4d9edb92bfbe6eadb5b184ff4946ed2804370abfc",
+      "license": "Unity/ironSource service terms; see package LICENSE.md and Third Party Notices.md",
+      "package": "com.unity.services.levelplay@9.3.0",
+      "nativeDependencyXml": {
+        "source": "https://s3.amazonaws.com/ssa.public/Dependencies-xmls/IronSource/9.3.0/IronSourceSDKDependencies.xml",
+        "path": "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml",
+        "sha256": "d8b07ac7eb53779251c128531d935d192a12cd182f822a0ff36a217872c45910",
+        "androidSdk": "9.3.0",
+        "iosPod": "9.3.0.0"
+      }
+    },
+    {
+      "id": "EDM4U",
+      "version": "1.2.187",
+      "source": "AdsKit 2.3.0 release baseline; Assets/ExternalDependencyManager",
+      "license": "Apache-2.0",
+      "import": "Single pre-existing installation retained"
+    }
+  ],
+  "baselineAudit": {
+    "adsKit": "All 234 upstream files matched the installed baseline before changes (line endings normalized)",
+    "coreLibrary": "Existing source matched pinned submodule; existing platform importer metadata and installed subset retained",
+    "checkpoint": "Library/AdsKitFork/Before-nebulasoft.1.zip"
+  },
+  "nativeVerification": "Pending Android/iOS device execution and iOS archive; Editor simulation is not ad-delivery evidence",
+  "verification": {
+    "editorTests": {
+      "total": 129,
+      "passed": 129,
+      "failed": 0
+    },
+    "playerBuilds": "Not run at user request",
+    "deviceDelivery": "Not verified",
+    "iosExportArchive": "Not verified",
+    "freshProjectImport": "Not verified"
+  }
+}

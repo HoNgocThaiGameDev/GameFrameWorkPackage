@@ -1,4 +1,5 @@
-﻿using System;
+// NebulaSoft fork modifications; original AdsKit copyright and MIT license retained.
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -75,6 +76,47 @@ namespace VoxelBusters.AdsKit
 
         public LoadAdMode PreferredLoadAdMode { get; set; }
 
+        public double LoadTimeoutSeconds => Math.Max(0.1, m_settings.LoadTimeoutSeconds);
+        private readonly Dictionary<string, Coroutine> retryRoutines = new Dictionary<string, Coroutine>();
+        private HashSet<string> frameworkEnabledPlacements;
+        private HashSet<string> frameworkAutoLoadPlacements;
+        private bool clearingLoads;
+        private bool shuttingDown;
+
+        public void ConfigureFrameworkPlacements(IEnumerable<string> enabled, IEnumerable<string> autoLoad)
+        {
+            frameworkEnabledPlacements = new HashSet<string>(enabled);
+            frameworkAutoLoadPlacements = new HashSet<string>(autoLoad);
+        }
+
+        private bool PlacementAllowed(string placement) => frameworkEnabledPlacements == null || frameworkEnabledPlacements.Contains(placement);
+        private bool ShouldAutoLoad(AdPlacementMeta placement) => PlacementAllowed(placement.Name) &&
+            (frameworkAutoLoadPlacements == null ? placement.AutoLoad : frameworkAutoLoadPlacements.Contains(placement.Name));
+
+        public void InvalidateLoadedAds()
+        {
+            clearingLoads = true;
+            foreach (var routine in retryRoutines.Values) if (routine != null) StopCoroutine(routine);
+            retryRoutines.Clear();
+            foreach (var operation in m_inprogressLoadOperations.ToArray()) if (!operation.IsDone) operation.Abort();
+            m_inprogressLoadOperations.Clear();
+            m_completedLoadOperations.Clear();
+            m_failedLoadPlacements.Clear();
+            foreach (var network in m_activeNetworks ?? Array.Empty<AdNetworkAdapter>())
+                foreach (var meta in network.AdMetaArray)
+                {
+                    var content = GetActiveAdContent(meta.Placement);
+                    if (content == null || content.Provider != network || !content.IsShowingOrWillShow) network.DiscardAd(meta.Placement);
+                }
+            clearingLoads = false;
+        }
+
+        public void ApplyFrameworkPrivacy(ApplicationPrivacyConfiguration configuration)
+        {
+            InvalidateLoadedAds();
+            SetPrivacyConfiguration(configuration);
+        }
+
         public AdNetworkAdapter AdMob => GetAdNetworkWithId(networkId: AdNetworkServiceId.kGoogleMobileAds);
         
         public AdNetworkAdapter AppLovin => GetAdNetworkWithId(networkId: AdNetworkServiceId.kAppLovin);
@@ -132,7 +174,7 @@ namespace VoxelBusters.AdsKit
             m_showAdListeners           = new EventHandlerCollection<IShowAdEventListener>();
 
             // Mark the instance as persistent object
-            DontDestroyOnLoad(gameObject);
+            if (Application.isPlaying) DontDestroyOnLoad(gameObject);
         }
 
         protected override void Start()
@@ -167,6 +209,15 @@ namespace VoxelBusters.AdsKit
         {
             base.OnDisable();
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+        }
+
+        protected override void OnDestroy()
+        {
+            shuttingDown = true;
+            InvalidateLoadedAds();
+            if (m_initAdNetworksOperation != null && !m_initAdNetworksOperation.IsDone) m_initAdNetworksOperation.Abort();
+            if (m_initConsentOperation != null && !m_initConsentOperation.IsDone) m_initConsentOperation.Abort();
+            base.OnDestroy();
         }
 
         #endregion
@@ -235,7 +286,8 @@ namespace VoxelBusters.AdsKit
 
             //This gets triggered by InitialiseAdNetworksOperation (from internal oncomplete event as well as if consent fails in InitialiseAfterConsentOperation)
             m_initConsentOperation.OnComplete += OnInitialiseComplete;            
-            SurrogateCoroutine.WaitForEndOfFrameAndInvoke(() => m_initConsentOperation.Start());
+            var pendingConsent = m_initConsentOperation;
+            SurrogateCoroutine.WaitForEndOfFrameAndInvoke(() => { if (this && !shuttingDown) pendingConsent.Start(); });
             return m_initConsentOperation;
         }
 
@@ -381,7 +433,9 @@ namespace VoxelBusters.AdsKit
         public LoadAdRequest LoadAd(string placement,
                                     AdContentOptions options = null)
         {
-            if (m_isDisabled) return null;
+            if (!PreprocessAdRequest(out _) || !PlacementAllowed(placement)) return null;
+            if (retryRoutines.TryGetValue(placement, out var retry))
+            { StopCoroutine(retry); retryRoutines.Remove(placement); }
 
             // Clean up if any existing loaded ad
             CleanupUsedAds(placement);
@@ -413,71 +467,51 @@ namespace VoxelBusters.AdsKit
                           placement: placementMeta.Name);
         }
 
+        public AdContent PrepareAdContent(string placement)
+        {
+            if (!PreprocessAdRequest(out _) || !PlacementAllowed(placement)) return null;
+            var meta = GetAdPlacementMetaWithPlacement(placement);
+            if (meta == null) return null;
+            var existing = GetActiveAdContent(placement);
+            if (existing != null) return existing;
+            if (meta.AdType != AdType.Banner && m_activeAdContents.Exists(item => item.AdType != AdType.Banner && item.IsShowingOrWillShow)) return null;
+            var loaded = FindLoadAdOperationForPlacement(m_completedLoadOperations, placement);
+            if (loaded?.Result == null || loaded.Error != null) return null;
+            var network = GetAdNetworkWithId(loaded.Result.PreferredAdProvider);
+            var content = CreateAdContent(meta.AdType, placement, network, loaded.ContentOptions);
+            m_activeAdContents.Add(content);
+            return content;
+        }
+
         public AdContent ShowAd(AdType adType, string placement)
         {
-            if (m_isDisabled) return null;
-
-            var     adContent   = GetActiveAdContent(placement);
-            if (adContent == null)
-            {
-                var     completedLoadOp = FindLoadAdOperationForPlacement(m_completedLoadOperations, placement);
-                if (completedLoadOp == null)
-                {
-                    var description = $"No loaded content available for placement id: {placement}, ad type: {adType}. You first need to load the ad to show it. If you have already enabled auto load, most likely the ad loading failed either due to network or missing privacy configuration status (consent)";
-                    SendShowAdFailEvent(placement, new Error(AdsKitSettings.Domain, AdErrorCode.kShowFail, description));
-                    return null;
-                }
-
-
-                var     provider        = (completedLoadOp != null)
-                    ? GetAdNetworkWithId(completedLoadOp.Result.PreferredAdProvider)
-                    : null;
-
-                var     newContent      = CreateAdContent(adType,
-                                                          placement, 
-                                                          provider,
-                                                          completedLoadOp.ContentOptions);
-                m_activeAdContents.Add(newContent);
-                if (newContent.IsReady)
-                {
-                    newContent.ShowAd();
-                }
-
-                adContent   = newContent;
-            }
-            else if(!adContent.IsShowingOrWillShow)
-            {
-                adContent.ShowAd();
-            }
-
-            return adContent;
+            var content = PrepareAdContent(placement);
+            if (content != null && !content.IsShowingOrWillShow) content.ShowAd();
+            return content;
         }
 
         public void HideAd(string placement, bool destroy = false)
         {
-            var adContent = GetActiveAdContent(placement);
-            if (adContent == null)
-            {
-                DebugLogger.LogWarning(AdsKitSettings.Domain, $"The operation could not be completed because there is no ad content currently displayed at placement {placement}.");
-                return;
-            }
-            if ((adContent is BannerAdContent) == false)
-            {
-                DebugLogger.LogWarning(AdsKitSettings.Domain, $"The operation could not be completed because ad content does not support specified request.");
-                return;
-            }
-            (adContent as BannerAdContent).HideAd(destroy);
+            if (GetAdPlacementMetaWithPlacement(placement)?.AdType != AdType.Banner) return;
+            var content = GetActiveAdContent(placement) as BannerAdContent;
+            if (content != null && content.IsShowing) content.HideAd(destroy);
+            if (!destroy) return;
+            if (retryRoutines.TryGetValue(placement, out var retry)) { StopCoroutine(retry); retryRoutines.Remove(placement); }
+            clearingLoads = true;
+            foreach (var operation in m_inprogressLoadOperations.ToArray())
+                if (operation.Placement == placement && !operation.IsDone) operation.Abort();
+            m_inprogressLoadOperations.RemoveAll(item => item.Placement == placement);
+            clearingLoads = false;
+            RemoveCompletedLoadOperation(placement);
+            foreach (var network in m_activeNetworks ?? Array.Empty<AdNetworkAdapter>())
+                if (network.HasPlacement(placement)) network.DiscardAd(placement);
+            if (content != null) { m_activeAdContents.Remove(content); content.DestroyAd(); }
         }
-        
+
         private void HideAllAds(bool destroy = false)
         {
-            foreach (var adContent in m_activeAdContents)
-            {
-                if (adContent is BannerAdContent bannerAdContent)
-                {
-                    bannerAdContent.HideAd(destroy);    
-                }
-            } 
+            foreach (var content in m_activeAdContents.ToArray())
+                if (content is BannerAdContent) HideAd(content.Placement, destroy);
         }
 
         #endregion
@@ -584,7 +618,7 @@ namespace VoxelBusters.AdsKit
             {
                 ExecuteNetworkFunction((network) => network.SetPrivacyConfiguration(config));
 
-                if (IsConsentGranted())
+                if (IsConsentGranted() && frameworkEnabledPlacements == null)
                 {
                     PerformAutoLoadAd();
                 }
@@ -640,7 +674,7 @@ namespace VoxelBusters.AdsKit
 
         private bool IsConsentGranted()
         {
-            return (m_privacyConfig != null) && (ConsentStatus.Authorized == m_privacyConfig.UsageConsent);
+            return m_privacyConfig != null && m_privacyConfig.CanRequestAds;
         }
 
         private void RegisterAdNetworks(AdNetworkAdapter[] adNetworks)
@@ -757,7 +791,7 @@ namespace VoxelBusters.AdsKit
             for (int iter = 0; iter < m_placementMetaArray.Length; iter++)
             {
                 var     current = m_placementMetaArray[iter];
-                if (current.AutoLoad)
+                if (ShouldAutoLoad(current))
                 {
                     LoadAd(placement: current.Name,
                            options: current.ContentOptions);
@@ -767,8 +801,9 @@ namespace VoxelBusters.AdsKit
 
         private bool TryAutoLoadAd(string placement)
         {
+            if (clearingLoads || !IsActiveAndInitialised() || !IsConsentGranted()) return false;
             AdPlacementMeta placementMeta;
-            if ((placementMeta = Array.Find(m_placementMetaArray, (item) => string.Equals(item.Name, placement) && item.AutoLoad)) != null)
+            if ((placementMeta = Array.Find(m_placementMetaArray, (item) => string.Equals(item.Name, placement) && ShouldAutoLoad(item))) != null)
             {
                 LoadAd(placement: placementMeta.Name,
                        options: placementMeta.ContentOptions);
@@ -781,7 +816,8 @@ namespace VoxelBusters.AdsKit
         {
             DebugLogger.Log($"If auto load is enabled for this placement, we will retry auto loading ad after a delay of {delayInSeconds} seconds.");
 
-            yield return new WaitForSeconds(delayInSeconds);
+            yield return new WaitForSecondsRealtime(Math.Max(1, delayInSeconds));
+            retryRoutines.Remove(placement);
             TryAutoLoadAd(placement);
         }
 
@@ -900,6 +936,7 @@ namespace VoxelBusters.AdsKit
 
         private void OnInitialiseComplete(IAsyncOperation<InitialiseResult> sender)
         {
+            if (shuttingDown) return;
             // Update state properties
             m_initAdNetworksOperation   =  null;
             m_initConsentOperation      = null;
@@ -919,7 +956,7 @@ namespace VoxelBusters.AdsKit
         {
             RegisterAdNetworks(result.SubscribedAdNetworks);
             
-            if (IsConsentGranted())
+            if (IsConsentGranted() && frameworkEnabledPlacements == null)
             {
                 PerformAutoLoadAd();
             }
@@ -934,6 +971,7 @@ namespace VoxelBusters.AdsKit
 
         private void OnLoadAdComplete(IAsyncOperation<LoadAdResult> sender)
         {
+            if (clearingLoads) return;
             var placement = ((LoadAdOperation)sender).Placement;
             UpdateActiveLoadOperations();
 
@@ -949,9 +987,12 @@ namespace VoxelBusters.AdsKit
                 SendLoadAdFailEvent(placement: placement,
                                 error: sender.Error);
 
-                IEnumerator routine = TryAutoLoadAdAfterDelay(placement, m_settings.AutoLoadRetryDelay);
-                StopCoroutine(routine);
-                StartCoroutine(routine);
+                var meta = GetAdPlacementMetaWithPlacement(placement);
+                if (meta != null && ShouldAutoLoad(meta) && IsConsentGranted())
+                {
+                    if (retryRoutines.TryGetValue(placement, out var existing)) StopCoroutine(existing);
+                    retryRoutines[placement] = StartCoroutine(TryAutoLoadAdAfterDelay(placement, m_settings.AutoLoadRetryDelay));
+                }
             }
         }
 
@@ -1109,7 +1150,7 @@ namespace VoxelBusters.AdsKit
             {
                 if ((adContent is BannerAdContent))
                 {
-                    (adContent as BannerAdContent).HideAd(destroy: true);
+                    HideAd(placement, destroy: true);
                 }
             }
         }
@@ -1122,7 +1163,8 @@ namespace VoxelBusters.AdsKit
         internal void Disable()
         {
             m_isDisabled = true;
-            HideAllAds(destroy: false);
+            HideAllAds(destroy: true);
+            InvalidateLoadedAds();
         }
 
         #endregion

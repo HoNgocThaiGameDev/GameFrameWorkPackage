@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("Voxel Busters/Ads Kit/Show Ad")]
+    [AddComponentMenu("NebulaSoft/Ads/Show Ad")]
     [DisallowMultipleComponent]
     public class AdsKitShowAdComponent : ActionTriggerComponent
     {
@@ -56,6 +56,17 @@ namespace VoxelBusters.AdsKit
 
         private void ShowAdInternal()
         {
+            if (AdsComponentBridge.Current != null)
+            {
+                AdsComponentBridge.Current.Show(m_placement,
+                    () => { if (this) m_onShow?.Invoke(m_placement); },
+                    () => { if (this) m_onClick?.Invoke(m_placement); },
+                    reward => { if (this) m_onReward?.Invoke(m_placement, reward); },
+                    () => { if (this) m_onFinish?.Invoke(m_placement); },
+                    error => { if (this) SendErrorEvent(error); });
+                IsDone = true;
+                return;
+            }
             if (string.IsNullOrEmpty(m_placement))
             {
                 SendErrorEvent(new Error($"Placement is null or empty."));

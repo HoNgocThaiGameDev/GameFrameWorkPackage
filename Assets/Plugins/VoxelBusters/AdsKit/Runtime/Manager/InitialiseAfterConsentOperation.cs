@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -34,29 +34,25 @@ namespace VoxelBusters.AdsKit
 
         protected override void OnStart()
         {
+            bool answered = false;
             m_consentFormProvider.ShowConsentForm(callback: (result, error) =>
             {
-                if (error == null)
+                if (answered || IsDone) return;
+                answered = true;
+                if (error != null) { SetIsCompleted(error); return; }
+                if (result == null || !result.CanRequestAds) { SetIsCompleted(AdError.ConsentNotAvailable()); return; }
+                var operation = m_initialiseFunc(result);
+                if (operation == null) { SetIsCompleted(AdError.InitializationError("No initialization operation was created.")); return; }
+                bool completed = false;
+                void Complete(IAsyncOperation<InitialiseResult> value)
                 {
-                    DebugLogger.Log(AdsKitSettings.Domain, $"Successfully got consent status: {result.UsageConsent}");
-                    var operation = m_initialiseFunc(result);
-                    operation.OnComplete += (operation) =>
-                    {
-                        if (operation.Error == null)
-                        {
-                            SetIsCompleted(operation.Result);
-                        }
-                        else
-                        {
-                            SetIsCompleted(operation.Error);
-                        }
-                    };
+                    if (completed || IsDone) return;
+                    completed = true;
+                    if (value.Error == null) SetIsCompleted(value.Result);
+                    else SetIsCompleted(value.Error);
                 }
-                else
-                {
-                    DebugLogger.LogError(AdsKitSettings.Domain, $"Failed to get consent status with error: {error}.");
-                    SetIsCompleted(error);
-                }
+                operation.OnComplete += Complete;
+                if (operation.IsDone) Complete(operation);
             });
         }
 

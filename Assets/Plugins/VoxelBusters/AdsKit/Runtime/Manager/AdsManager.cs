@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.AdsKit.Adapters;
@@ -170,6 +170,8 @@ namespace VoxelBusters.AdsKit
         /// </summary>
         /// <param name="placement">The unique identifier for a specific Placement.</param>
         /// <returns>Async-operation reference to the show.</returns>
+        public static AdContent PrepareAdContent(string placement) => SharedInstance?.PrepareAdContent(placement);
+
         public static AdContent ShowAd(string placement)
         {
             if (!IsAvailable()) return null;
@@ -214,6 +216,15 @@ namespace VoxelBusters.AdsKit
 
             SharedInstance.SetPrivacyConfiguration(config);
         }
+
+        public static void ConfigureFrameworkPlacements(IEnumerable<string> enabled, IEnumerable<string> autoLoad) =>
+            SharedInstance?.ConfigureFrameworkPlacements(enabled, autoLoad);
+
+        public static bool IsNetworkAvailable(string networkId) =>
+            Helpers.TryFindRuntimeImpl(Helpers.FindAllRuntimeImplMeta(), networkId, out _);
+
+        public static void ApplyFrameworkPrivacy(ApplicationPrivacyConfiguration configuration) =>
+            SharedInstance?.ApplyFrameworkPrivacy(configuration);
 
         /// <summary>
         /// Sets the additional information of the application user.

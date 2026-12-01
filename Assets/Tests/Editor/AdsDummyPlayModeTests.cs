@@ -21,6 +21,7 @@ namespace NebulaSoft.Tests
             var interstitial = new AdPlacementDefinition("interstitial", AdFormat.Interstitial);
             using (var service = new AdsService(provider, new[] { banner, rewarded, interstitial }, () => Time.realtimeSinceStartupAsDouble))
             {
+                service.SetConsentAllowed(true);
                 Assert.That(service.InitializeAsync().Result, Is.True);
                 service.ShowBanner(banner.Id);
                 yield return null;

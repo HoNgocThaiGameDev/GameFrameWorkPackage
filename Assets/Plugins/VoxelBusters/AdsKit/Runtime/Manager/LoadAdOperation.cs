@@ -1,372 +1,155 @@
-﻿using System.Collections;
+// Based on AdsKit 2.3.0, Copyright (c) 2025 Voxel Busters (MIT).
+// NebulaSoft: bounded loads, attempt fencing, deterministic priority, and subscription cleanup.
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using JetBrains.Annotations;
 using UnityEngine;
 using VoxelBusters.AdsKit.Adapters;
 using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    public enum LoadAdMode
-    {
-        Sequential = 1,
-
-        Concurrent
-    }
+    public enum LoadAdMode { Sequential = 1, Concurrent }
 
     internal abstract class LoadAdOperation : AsyncOperation<LoadAdResult>
     {
-        #region Fields
+        private sealed class PendingLoad
+        {
+            public AdNetworkAdapter Network;
+            public long Attempt;
+            public double Deadline;
+            public AdNetworkAdapter.LoadAdStateChangeDelegate Handler;
+        }
 
-        private     List<AdNetworkLoadAdStateInfo>  m_cachedStates;
-
-        private     AdContentOptions                m_contentOptions;
-
-        private     bool                            m_initiatedLoad;
-
-        #endregion
-
-        #region Properties
-
+        private readonly Dictionary<string, PendingLoad> pending = new Dictionary<string, PendingLoad>();
+        private readonly Dictionary<string, AdNetworkLoadAdStateInfo> states = new Dictionary<string, AdNetworkLoadAdStateInfo>();
+        private Func<double> clock = () => Time.realtimeSinceStartupAsDouble;
+        private bool initiated;
         public AdType AdType { get; private set; }
+        public string Placement { get; }
+        public AdNetworkAdapter[] AdNetworks { get; private set; } = Array.Empty<AdNetworkAdapter>();
+        public AdContentOptions ContentOptions { get; set; }
+        internal AdsManagerImpl Manager { get; }
+        protected int AvailableAdNetworksCount => AdNetworks.Length;
+        protected int CachedStateCount => states.Count;
 
-        public string Placement { get; private set; }
-
-        public AdNetworkAdapter[] AdNetworks { get; private set; }
-
-        public AdContentOptions ContentOptions
-        {
-            get => m_contentOptions;
-            set
-            {
-                //@@Assert.IsPropertyNotNull(value, nameof(value)); - This is optional property
-
-                if (m_contentOptions == null)
-                {
-                    m_contentOptions    = value;
-                }
-            }
-        }
-
-        internal AdsManagerImpl Manager { get; private set; }
-
-        protected int AvailableAdNetworksCount => AdNetworks != null ? AdNetworks.Length : 0;
-
-        protected int CachedStateCount => m_cachedStates.Count;
-
-        #endregion
-
-        #region Constructors
-
-        public LoadAdOperation(string placement,
-                               AdsManagerImpl manager)
-        {
-            // Set properties
-            Placement       = placement;
-            Manager         = manager;
-            m_initiatedLoad = false;
-        }
-
-        #endregion
-
-        #region Abstract methods
+        protected LoadAdOperation(string placement, AdsManagerImpl manager)
+        { Placement = placement; Manager = manager; }
 
         protected abstract void PerformLoad();
-
-        protected abstract void DidReceiveLoadAdResponse(AdNetworkAdapter adNetwork, AdNetworkLoadAdStateInfo stateInfo);
-
-        #endregion
-
-        #region Base class methods
-
-        protected override void OnStart()
-        {
-            TryPerformLoad();
-        }
-
+        protected abstract void DidReceiveLoadAdResponse(AdNetworkAdapter network, AdNetworkLoadAdStateInfo state);
+        protected override void OnStart() => TryPerformLoad();
         protected override void OnUpdate()
         {
             TryPerformLoad();
+            if (IsDone) return;
+            foreach (var load in new List<PendingLoad>(pending.Values))
+            {
+                if (IsDone) break;
+                if (clock() < load.Deadline || !pending.ContainsKey(load.Network.NetworkId)) continue;
+                Detach(load, abandon: true);
+                DidReceiveLoadAdResponse(load.Network, Failure(load.Network, "Ad load timed out."));
+            }
         }
 
-        #endregion
-
-        #region Private methods
-
-        protected bool CanAcceptEvent(string placement) => string.Equals(Placement, placement);
-
-        protected AdNetworkLoadAdStateInfo FindCachedStateWithAdNetworkId(string networkId)
+        protected override void OnEnd()
         {
-            return m_cachedStates.Find((item) => string.Equals(networkId, item.NetworkId));
+            foreach (var load in new List<PendingLoad>(pending.Values)) Detach(load, abandon: true);
         }
 
-        protected AdNetworkLoadAdStateInfo GetCachedStateAt(int index)
+        private void TryPerformLoad()
         {
-            return m_cachedStates[index];
-        }
-
-        private bool TryPerformLoad()
-        {
-            // Ensure load is initiated only once during operations lifecycle.
-            if (m_initiatedLoad) return false;
-
-            // Wait until manager is ready
-            if (!Manager.IsInitialised) return false;
-
-            // Start load operation
-            m_initiatedLoad = true;
-            PrepareForLoad();
+            if (initiated || !Manager.IsInitialised) return;
+            initiated = true;
+            if (!Manager.PreprocessAdRequest(out Error error)) { SetIsCompleted(error); return; }
+            var placement = Manager.GetAdPlacementMetaWithPlacement(Placement);
+            if (placement == null) { SetIsCompleted(AdError.ConfigurationNotFound("Unknown placement: " + Placement)); return; }
+            AdType = placement.AdType;
+            var networks = new List<AdNetworkAdapter>();
+            foreach (var network in Manager.GetPreferredAdNetworks(AdType) ?? Array.Empty<AdNetworkAdapter>())
+                if (network != null && !networks.Contains(network)) networks.Add(network);
+            AdNetworks = networks.ToArray();
+            if (AdNetworks.Length == 0) { SetIsCompleted(AdError.ConfigurationNotFound("No enabled network for " + Placement)); return; }
+            if (ContentOptions == null || !ContentOptions.IsCompatibleWithAdType(AdType))
+                ContentOptions = placement.ContentOptions ?? Manager.GetDefaultAdContentOptions(AdType);
             PerformLoad();
-            return true;
         }
 
-        private void PrepareForLoad()
+        protected void StartLoadAdOn(AdNetworkAdapter network)
         {
-            // Check whether pre-requisite conditions to run ad system is available
-            if (!Manager.PreprocessAdRequest(out Error error))
+            if (IsDone) return;
+            if (!network.HasPlacement(Placement))
+            { DidReceiveLoadAdResponse(network, Failure(network, "Placement mapping is missing.")); return; }
+            if (!network.TryBeginLoad(Placement, out long attempt))
+            { DidReceiveLoadAdResponse(network, Failure(network, "Previous native load has not drained.")); return; }
+            var load = new PendingLoad { Network = network, Attempt = attempt, Deadline = clock() + Manager.LoadTimeoutSeconds };
+            load.Handler = (sender, state) =>
             {
-                SetFailedWithError(error);
-                return;
-            }
-            var     placementMeta   = Manager.GetAdPlacementMetaWithPlacement(placement: Placement);
-            if (placementMeta == null)
+                if (IsDone || state.Placement != Placement || state.AttemptId != load.Attempt || !pending.ContainsKey(sender.NetworkId)) return;
+                if (state.PlacementState != AdPlacementState.ReadyToShow && state.PlacementState != AdPlacementState.LoadFailed) return;
+                Detach(load, abandon: false);
+                DidReceiveLoadAdResponse(sender, state);
+            };
+            pending.Add(network.NetworkId, load);
+            network.OnLoadAdStateChange += load.Handler;
+            try { network.LoadAd(Placement, ContentOptions); }
+            catch (Exception exception)
             {
-                DebugLogger.LogError(AdsKitSettings.Domain, $"No details found for placement id: {Placement}. Configure it in AdsKit settings -> Ad Placements.");
-                SetFailedWithError(AdError.ConfigurationNotFound("No details found for the given placement."));
-                return;
-            }
-            var     adNetworks      = Manager.GetPreferredAdNetworks(placementMeta.AdType);
-            if (adNetworks.Length == 0)
-            {
-                DebugLogger.LogError(AdsKitSettings.Domain, $"No ad networks configured for placement id: {placementMeta.Name} of ad type: {placementMeta.AdType}.");
-                SetFailedWithError(AdError.ConfigurationNotFound("No ad networks configured for the given placement."));
-                return;
-            }
-
-            // Cache information
-            AdType          = placementMeta.AdType;
-            AdNetworks      = adNetworks;
-            m_cachedStates  = new List<AdNetworkLoadAdStateInfo>(capacity: adNetworks.Length);
-            if ((m_contentOptions == null) || !m_contentOptions.IsCompatibleWithAdType(AdType))
-            {
-                m_contentOptions    = placementMeta.ContentOptions ?? Manager.GetDefaultAdContentOptions(adType: AdType);
+                Detach(load, abandon: true);
+                DidReceiveLoadAdResponse(network, Failure(network, exception.Message));
             }
         }
 
-        protected void StartLoadAdOn(AdNetworkAdapter adNetwork)
+        private void Detach(PendingLoad load, bool abandon)
         {
-            // Check whether we are requesting for compatible type
-            if (!adNetwork.HasPlacement(Placement))
-            {
-                var     stateInfo   = new AdNetworkLoadAdStateInfo(adUnitId: null,
-                                                                   adType: 0,
-                                                                   networkId: adNetwork.NetworkId,
-                                                                   placement: Placement,
-                                                                   placementState: AdPlacementState.LoadFailed,
-                                                                   error: AdError.ConfigurationNotFound("No details found for the given placement."));
-
-                DebugLogger.LogError(AdsKitSettings.Domain, $"{Placement} (placement id) and Ad Unit id mapping not found in {adNetwork.Name} settings. Open AdKitSettings to Configure in services section of {adNetwork.Name}");
-
-                HandleOnLoadAdStateChange(adNetwork: adNetwork,
-                                          stateInfo: stateInfo);
-                return;
-            }
-
-            // Register for callbacks
-            adNetwork.OnLoadAdStateChange   += HandleOnLoadAdStateChange;
-
-            // Make request
-            adNetwork.LoadAd(Placement, m_contentOptions);
+            load.Network.OnLoadAdStateChange -= load.Handler;
+            pending.Remove(load.Network.NetworkId);
+            if (abandon) load.Network.AbandonLoad(Placement, load.Attempt);
         }
 
-        protected void UpdateCachedStateInfo(AdNetworkAdapter adNetwork, AdNetworkLoadAdStateInfo newState)
-        {
-            var     cachedState         = FindCachedStateWithAdNetworkId(adNetwork.NetworkId);
-            if (cachedState == null)
-            {
-                var     stateCopy       = new AdNetworkLoadAdStateInfo(adUnitId: newState.AdUnitId,
-                                                                       adType: newState.AdType,
-                                                                       networkId: newState.NetworkId,
-                                                                       placement: newState.Placement,
-                                                                       placementState: newState.PlacementState,
-                                                                       error: newState.Error);
-                m_cachedStates.Add(stateCopy);
-            }
-            else
-            {
-                cachedState.PlacementState  = newState.PlacementState;
-                cachedState.Error           = newState.Error;
-            }
-        }
+        private AdNetworkLoadAdStateInfo Failure(AdNetworkAdapter network, string message) =>
+            new AdNetworkLoadAdStateInfo(null, AdType, network.NetworkId, Placement,
+                AdPlacementState.LoadFailed, AdError.LoadFail(message));
+
+        protected void UpdateCachedStateInfo(AdNetworkAdapter network, AdNetworkLoadAdStateInfo state) => states[network.NetworkId] = state;
 
         protected void ProcessLoadAdData()
         {
-            var     preferredProvider   = m_cachedStates.Find((item) => item.PlacementState == AdPlacementState.ReadyToShow);
-            if (preferredProvider != null)
-            {
-                var     result          = new LoadAdResult(adUnitId: preferredProvider.AdUnitId,
-                                                           adType: preferredProvider.AdType,
-                                                           placement: Placement,
-                                                           placementState: AdPlacementState.ReadyToShow,
-                                                           loadStateArray: m_cachedStates.ToArray(),
-                                                           preferredAdProvider: preferredProvider.NetworkId);
-                SetIsCompleted(result);
-            }
-            else
-            {
-                var     lastAdState     = m_cachedStates.Last();
-                var     error           = AdError.LoadFail(lastAdState.Error?.Description);
-                SetIsCompleted(error);
-            }
-        }
-
-        private void SetFailedWithError(Error error)
-        {
-            SetIsCompleted(error);
-        }
-
-        #endregion
-
-        #region Event handler methods
-
-        private void HandleOnLoadAdStateChange(AdNetworkAdapter adNetwork, AdNetworkLoadAdStateInfo stateInfo)
-        {
-            // Check whether callback is about the requested placement id
-            if (!CanAcceptEvent(stateInfo.Placement)) return;
-
-            // Unregister for events
-            adNetwork.OnLoadAdStateChange   -= HandleOnLoadAdStateChange;
-
-            // Forward result to the handler function
-            DidReceiveLoadAdResponse(adNetwork, stateInfo);
-        }
-
-        #endregion
-    }
-
-    internal class SequentialLoadAdOperation : LoadAdOperation
-    {
-        #region Fields
-
-        private     int     m_currentNetworkIndex;
-
-        #endregion
-
-        #region Constructors
-
-        public SequentialLoadAdOperation(string placement,
-                                         AdsManagerImpl manager)
-            : base(placement, manager)
-        {
-            // Set properties
-            m_currentNetworkIndex   = 0;
-        }
-
-        #endregion
-
-        #region Base class implementation
-
-        protected override void PerformLoad()
-        {
-            if (NextAdNetwork(out AdNetworkAdapter adNetwork))
-            {
-                StartLoadAdOn(adNetwork);
-            }
-        }
-
-        protected override void DidReceiveLoadAdResponse(AdNetworkAdapter adNetwork, AdNetworkLoadAdStateInfo stateInfo)
-        {
-            DebugLogger.Log(AdsKitSettings.Domain, $"Received LoadAd Response from {adNetwork.Name}. Placement: {stateInfo.Placement}. State: {stateInfo.PlacementState}. Error: {stateInfo.Error}.");
-            UpdateCachedStateInfo(adNetwork, stateInfo);
-
-            // Check whether any operation is completed
-            if ((stateInfo.PlacementState == AdPlacementState.ReadyToShow) || !NextAdNetwork(out AdNetworkAdapter nextNetwork))
-            {
-                ProcessLoadAdData();
-            }
-            else
-            {
-                StartLoadAdOn(nextNetwork);
-            }
-        }
-
-        #endregion
-
-        #region Private methods
-
-        private bool NextAdNetwork(out AdNetworkAdapter adNetwork)
-        {
-            // Set default reference values
-            adNetwork   = null;
-
-            int     adNetworkCount  = AvailableAdNetworksCount;
-            while (m_currentNetworkIndex < adNetworkCount)
-            {
-                var     current     = AdNetworks[m_currentNetworkIndex++];
-                if (current != null)
+            var ordered = new List<AdNetworkLoadAdStateInfo>();
+            AdNetworkLoadAdStateInfo preferred = null;
+            foreach (var network in AdNetworks)
+                if (states.TryGetValue(network.NetworkId, out var state))
                 {
-                    adNetwork       = current;
-                    return true;
+                    ordered.Add(state);
+                    if (preferred == null && state.PlacementState == AdPlacementState.ReadyToShow && state.Error == null) preferred = state;
                 }
-            }
-            return false;
+            if (preferred == null) { SetIsCompleted(AdError.LoadFail("All networks failed for " + Placement)); return; }
+            SetIsCompleted(new LoadAdResult(preferred.AdUnitId, AdType, Placement, AdPlacementState.ReadyToShow,
+                ordered.ToArray(), preferred.NetworkId));
         }
-
-        #endregion
     }
 
-    internal class ConcurrentLoadAdOperation : LoadAdOperation
+    internal sealed class SequentialLoadAdOperation : LoadAdOperation
     {
-        #region Constructors
+        private int next;
+        public SequentialLoadAdOperation(string placement, AdsManagerImpl manager) : base(placement, manager) { }
+        protected override void PerformLoad() => StartLoadAdOn(AdNetworks[next++]);
+        protected override void DidReceiveLoadAdResponse(AdNetworkAdapter network, AdNetworkLoadAdStateInfo state)
+        {
+            UpdateCachedStateInfo(network, state);
+            if (state.PlacementState == AdPlacementState.ReadyToShow || next == AvailableAdNetworksCount) ProcessLoadAdData();
+            else StartLoadAdOn(AdNetworks[next++]);
+        }
+    }
 
-        public ConcurrentLoadAdOperation(string placement,
-                                         AdsManagerImpl manager)
-            : base(placement, manager)
-        { }
-
-        #endregion
-
-        #region Base class implementation
-
+    internal sealed class ConcurrentLoadAdOperation : LoadAdOperation
+    {
+        public ConcurrentLoadAdOperation(string placement, AdsManagerImpl manager) : base(placement, manager) { }
         protected override void PerformLoad()
+        { foreach (var network in AdNetworks) StartLoadAdOn(network); }
+        protected override void DidReceiveLoadAdResponse(AdNetworkAdapter network, AdNetworkLoadAdStateInfo state)
         {
-            // Initiate load request on all the specified networks
-            foreach (var current in AdNetworks)
-            {
-                if (current == null) continue;
-
-                StartLoadAdOn(current);
-            }
+            UpdateCachedStateInfo(network, state);
+            if (CachedStateCount == AvailableAdNetworksCount) ProcessLoadAdData();
         }
-
-        protected override void DidReceiveLoadAdResponse(AdNetworkAdapter adNetwork, AdNetworkLoadAdStateInfo stateInfo)
-        {
-            UpdateCachedStateInfo(adNetwork, stateInfo);
-
-            if (AreAllRequestsCompleted()) //TODO: Ideally we need to pick the network which responds first to the request and then proceed - Cross check this
-            {
-                ProcessLoadAdData();
-            }
-        }
-
-        #endregion
-
-        #region Private methods
-
-        private bool AreAllRequestsCompleted()
-        {
-            int     trackedStateCount   = CachedStateCount;
-            if (trackedStateCount != AvailableAdNetworksCount) return false;
-
-            for (int iter = 0; iter < trackedStateCount; iter++)
-            {
-                var     current         = GetCachedStateAt(iter);
-                if ((current.Error == null) && (current.PlacementState == AdPlacementState.Unknown))  return false;
-            }
-            return true;
-        }
-
-        #endregion
     }
 }

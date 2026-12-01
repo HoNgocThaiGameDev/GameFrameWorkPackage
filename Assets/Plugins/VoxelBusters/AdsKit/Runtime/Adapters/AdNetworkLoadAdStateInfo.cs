@@ -12,6 +12,8 @@ namespace VoxelBusters.AdsKit.Adapters
 
         public Error Error { get; internal set; }
 
+        public long AttemptId { get; internal set; }
+
         #endregion
 
         #region Constructors

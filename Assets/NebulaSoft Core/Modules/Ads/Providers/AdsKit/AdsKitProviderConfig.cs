@@ -6,6 +6,8 @@ using UnityEngine;
 namespace NebulaSoft
 {
     [Define("MODULE_ADSKIT", "VoxelBusters.AdsKit.AdsManager", "Assets/Plugins/VoxelBusters/AdsKit")]
+    [Define("MODULE_MAX", "MaxSdk", "Assets/MaxSdk")]
+    [Define("MODULE_LEVELPLAY", "Unity.Services.LevelPlay.LevelPlay", "Packages/com.unity.services.levelplay")]
     [CreateAssetMenu(menuName = "NebulaSoft/Ads/Providers/Ads Kit")]
     public sealed class AdsKitProviderConfig : AdsProviderConfig
     {
@@ -53,6 +55,8 @@ namespace NebulaSoft
             else
             {
                 if (sdkSettings.AutoInitOnStart) yield return "Turn off Ads Kit Auto Init On Start; AdsModule owns initialization after consent.";
+                if (sdkSettings.LoadTimeoutSeconds <= 0) yield return "Ads load timeout must be positive.";
+                foreach (var error in ValidateNetworks(sdkSettings, mapped, catalog)) yield return error;
                 foreach (var mapping in mapped.Values)
                 {
                     var meta = Array.Find(sdkSettings.PlacementMetaArray, item => item.Name == mapping.SdkPlacement);
@@ -64,5 +68,52 @@ namespace NebulaSoft
             yield return "Ads Kit SDK is not installed; no SDK was imported by this module.";
 #endif
         }
+
+#if MODULE_ADSKIT
+        private static IEnumerable<string> ValidateNetworks(VoxelBusters.AdsKit.AdsKitSettings settings,
+            Dictionary<string, PlacementMapping> mapped, AdsCatalog catalog)
+        {
+            var networks = new Dictionary<string, VoxelBusters.AdsKit.AdNetworkSettings>(StringComparer.Ordinal);
+            var platform = VoxelBusters.CoreLibrary.ApplicationServices.GetActiveOrSimulationPlatform();
+            bool mobile = platform == RuntimePlatform.Android || platform == RuntimePlatform.IPhonePlayer;
+            foreach (var network in settings.NetworkSettingsArray)
+            {
+                if (!network.IsEnabled) continue;
+                if (networks.ContainsKey(network.NetworkId)) { yield return "Duplicate network: " + network.NetworkId; continue; }
+                networks.Add(network.NetworkId, network);
+                if (!VoxelBusters.AdsKit.AdsManager.IsNetworkAvailable(network.NetworkId))
+                    yield return "Enabled ads network is missing its SDK or adapter: " + network.NetworkId;
+                if (mobile)
+                {
+                    network.GetApiKeysForPlatform(platform, settings.IsTestMode, out var key, out _);
+                    if (string.IsNullOrWhiteSpace(key)) yield return "App/SDK key is missing for " + network.NetworkId + " on " + platform;
+                    var units = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var meta in network.AdMetaArray ?? Array.Empty<VoxelBusters.AdsKit.AdMeta>())
+                    {
+                        var unit = meta.GetAdUnitIdForPlatform(platform, settings.IsTestMode);
+                        if (string.IsNullOrWhiteSpace(unit)) yield return "Ad unit ID is missing: " + network.NetworkId + "/" + meta.Placement;
+                        else if (!units.Add(unit)) yield return "Ad unit IDs must be unique per placement for callback correlation: " + network.NetworkId;
+                    }
+                }
+            }
+            if (networks.Count == 0) yield return "Enable at least one ads network.";
+            foreach (var placement in catalog.Placements)
+            {
+                if (placement == null || !placement.IsEnabled || !mapped.TryGetValue(placement.Id, out var mapping)) continue;
+                var order = placement.Format == AdFormat.Banner ? settings.NetworkPreferenceMeta.Banner :
+                    placement.Format == AdFormat.Interstitial ? settings.NetworkPreferenceMeta.Interstitial : settings.NetworkPreferenceMeta.RewardedVideo;
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                bool found = false;
+                foreach (var id in order ?? Array.Empty<string>())
+                {
+                    if (string.IsNullOrWhiteSpace(id)) { yield return "Empty network priority: " + placement.Id; continue; }
+                    if (!seen.Add(id)) yield return "Duplicate network priority: " + placement.Id + "/" + id;
+                    if (!networks.TryGetValue(id, out var network)) { yield return "Priority references a disabled or unknown network: " + id; continue; }
+                    if (Array.Exists(network.AdMetaArray ?? Array.Empty<VoxelBusters.AdsKit.AdMeta>(), meta => meta.Placement == mapping.SdkPlacement)) found = true;
+                }
+                if (!found) yield return "No preferred enabled network maps placement: " + placement.Id;
+            }
+        }
+#endif
     }
 }

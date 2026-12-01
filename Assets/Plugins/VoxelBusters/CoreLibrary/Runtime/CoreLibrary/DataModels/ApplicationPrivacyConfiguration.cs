@@ -9,6 +9,12 @@ namespace VoxelBusters.CoreLibrary
 
         public ConsentStatus UsageConsent { get; private set; } //GDPR
 
+        // NebulaSoft: permission to request an ad is distinct from permission to personalize it.
+        public bool CanRequestAds { get; private set; }
+
+        public bool UsesExternalCmp { get; private set; }
+        public bool? IsUnderAgeOfConsent { get; private set; }
+
         public bool? IsAgeRestrictedUser { get; private set; } //COPPA  (Directed to children)
 
         public ContentRating? PreferredContentRating { get; private set; } 
@@ -25,7 +31,10 @@ namespace VoxelBusters.CoreLibrary
                                                bool? isAgeRestrictedUser = null,
                                                ContentRating? preferredContentRating = null,
                                                bool? doNotSell = null,
-                                               string version = null)
+                                               string version = null,
+                                               bool? canRequestAds = null,
+                                               bool usesExternalCmp = false,
+                                               bool? underAgeOfConsent = null)
         {
             // Set properties
             UsageConsent            = usageConsent;
@@ -33,6 +42,9 @@ namespace VoxelBusters.CoreLibrary
             PreferredContentRating  = preferredContentRating;
             DoNotSell               = doNotSell;
             Version                 = version;
+            CanRequestAds           = canRequestAds ?? usageConsent == ConsentStatus.Authorized;
+            UsesExternalCmp         = usesExternalCmp;
+            IsUnderAgeOfConsent     = underAgeOfConsent ?? isAgeRestrictedUser;
         }
 
         #endregion
@@ -43,7 +55,8 @@ namespace VoxelBusters.CoreLibrary
         {
             if (IsAgeRestrictedUser == null) return null;
 
-            return IsAgeRestrictedUser.Value || (UsageConsent != ConsentStatus.Authorized);
+            // A GDPR decision does not determine whether the player is a child.
+            return IsAgeRestrictedUser.Value;
         }
 
         #endregion

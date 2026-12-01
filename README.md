@@ -8,6 +8,8 @@ This repository currently targets **Unity 6000.6.8f1** and framework version **1
 2. `Assets/Project Files/Game/Scenes/Menu.unity`
 3. `Assets/Project Files/Game/Scenes/Game.unity`
 
+Ads now uses the attributed **NebulaSoft Ads fork 2.3.0-nebulasoft.1** with AdMob, MAX and LevelPlay integrations. See the [fork guide](docs/ads-fork.md) for SDK pins, consent ownership, validation sample, upgrade/rollback and verification limits, and [third-party notices](THIRD_PARTY_NOTICES.md) for component licenses.
+
 > The bundled reference game demonstrates one integration of the framework. Reuse the core services and add a focused game module for each new title; it is not necessary to retain the reference game's rules or content.
 
 The current template contains the application/UI shell and reusable services. Its `LevelData` is a lightweight session contract and its power-up bar is UI-only; a new game supplies its own board, input, level database and mechanics. See the Vietnamese [developer guide](docs/framework-developer-guide.md) and [PDF](output/pdf/GameFrameWorkPackage_Developer_Guide_MVC.pdf) for step-by-step onboarding, Astah-style UML diagrams, Init/Menu/Game hierarchies and flows, controller/UI/save interactions, model restoration, UI change events, module configuration and C# examples checked against the current source. Chapter 6 distinguishes scene controllers, UI routing, feature state and persistence; it also documents the current win/NEXT behavior and disabled periodic autosave.

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -54,12 +54,12 @@ namespace VoxelBusters.AdsKit
 
             if (isTestMode)
             {
-                adUnitId = m_testAdUnitIds.GetConstantForPlatform(platform: platform, defaultValue: null);
+                adUnitId = m_testAdUnitIds?.GetConstantForPlatform(platform: platform, defaultValue: null);
             }
 
             if (adUnitId == null)
             {
-                adUnitId = m_adUnitIds.GetConstantForPlatform(platform: platform, defaultValue: null);
+                adUnitId = m_adUnitIds?.GetConstantForPlatform(platform: platform, defaultValue: null);
             }
 
             return adUnitId;

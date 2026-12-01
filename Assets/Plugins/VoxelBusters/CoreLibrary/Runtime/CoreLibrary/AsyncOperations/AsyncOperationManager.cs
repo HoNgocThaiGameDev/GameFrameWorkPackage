@@ -59,10 +59,13 @@ namespace VoxelBusters.CoreLibrary
 
         private static void UpdateTargets()
         {
-            for (int iter = 0; iter < s_targets.Count; iter++)
+            // ClearOnReload can run before the old Editor scheduler is detached.
+            if (s_targets == null) return;
+            var snapshot = s_targets.ToArray();
+            for (int iter = 0; iter < snapshot.Length; iter++)
             {
-                var     target  = s_targets[iter];
-                if (target != null)
+                var     target  = snapshot[iter];
+                if (target != null && s_targets != null && s_targets.Contains(target))
                 {
                     target.Update();
                 }

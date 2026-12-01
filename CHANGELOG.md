@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — maintained Ads fork
+
+- Added attributed AdsKit `2.3.0-nebulasoft.1` fork, pinned MAX/LevelPlay integrations and native dependencies, source provenance, separate third-party notices and GUID/file verification tooling.
+- Unified startup consent and privacy changes; added request gating, deterministic fallback with bounded loads, callback fencing, scheduler lifecycle fixes, and framework policy for no-code actions.
+- Added diagnostics, a separate all-format validation scene, regression tests and migration/upgrade documentation in [Ads fork guide](docs/ads-fork.md).
+
+Validation: 129/129 selected Unity Ads/Consent/IAP/Save/scene tests passed on Unity 6000.6.8f1, Android Editor target. No player build was run at the user's request; native delivery, device geometry and iOS archive remain unverified.
+
 ## 1.9.3 — 2026-12-01
 
 `Assets/Project Files/Data` grouped by role. Assets moved with their `.meta` files, so every reference by GUID (modules, prefabs, Project Settings) is unchanged.

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
 
@@ -17,6 +17,12 @@ namespace VoxelBusters.AdsKit
 
         public void ShowAd()
         {
+            if (AdsComponentBridge.Current != null)
+            {
+                AdsComponentBridge.Current.Show(m_placement, null, null, null, null, error => Debug.LogWarning(error));
+                IsDone = true;
+                return;
+            }
             StartCoroutine(ShowAdInternal());
         }
 

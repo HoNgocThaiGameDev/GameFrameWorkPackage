@@ -25,6 +25,7 @@ namespace NebulaSoft.Tests
             now = 0;
             provider = new FakeProvider();
             service = new AdsService(provider, new[] { Banner, Rewarded, Interstitial }, () => now);
+            service.SetConsentAllowed(true);
             Assert.That(service.InitializeAsync().Result, Is.True);
         }
 
@@ -251,6 +252,7 @@ namespace NebulaSoft.Tests
             service.Dispose();
             provider = new FakeProvider();
             service = new AdsService(provider, new[] { Rewarded }, () => now);
+            service.SetConsentAllowed(true);
             Task<bool> reentrant = null;
             service.StatusChanged += value => { if (value == AdsStatus.Initializing) reentrant = service.InitializeAsync(); };
             var first = service.InitializeAsync();
@@ -265,6 +267,7 @@ namespace NebulaSoft.Tests
             var completion = new TaskCompletionSource<bool>();
             provider = new FakeProvider { Initialization = completion.Task };
             service = new AdsService(provider, new[] { Rewarded }, () => now);
+            service.SetConsentAllowed(true);
             var task = service.InitializeAsync();
             Assert.That(task.IsCompleted, Is.False);
             service.Dispose();
@@ -279,6 +282,7 @@ namespace NebulaSoft.Tests
             service.Dispose();
             provider = new FakeProvider { Initialization = Task.FromResult(false) };
             service = new AdsService(provider, new[] { Rewarded }, () => now);
+            service.SetConsentAllowed(true);
             Assert.That(service.InitializeAsync().Result, Is.False);
             Assert.That(service.Status, Is.EqualTo(AdsStatus.Failed));
             provider.Initialization = Task.FromResult(true);
@@ -371,6 +375,42 @@ namespace NebulaSoft.Tests
                 field.SetValue(null, previous); loaded.SetValue(null, previousLoaded);
                 required.SetValue(null, previousRequired); revision.SetValue(null, previousRevision);
             }
+        }
+
+        [Test]
+        public void NewService_DoesNotInitializeOrRequestAdsBeforeConsent()
+        {
+            using (var gated = new AdsService(provider, new[] { Rewarded, Banner }, () => now))
+            {
+                Assert.That(gated.InitializeAsync().Result, Is.False);
+                Assert.That(gated.Status, Is.EqualTo(AdsStatus.NotInitialized));
+                Assert.That(gated.Load(Rewarded.Id), Is.False);
+                Assert.That(gated.ShowBanner(Banner.Id), Is.False);
+                Assert.That(gated.ShowAsync(Rewarded.Id).Result.Outcome, Is.EqualTo(AdOutcome.Disabled));
+                gated.SetConsentAllowed(true);
+                Assert.That(gated.InitializeAsync().Result, Is.True);
+            }
+        }
+
+        [Test]
+        public void ConsentRevoked_BlocksNewRequestsButKeepsNativeFullscreenLockUntilClose()
+        {
+            service.ShowBanner(Banner.Id);
+            var show = service.ShowAsync(Rewarded.Id);
+            var request = provider.Last;
+            provider.Emit(request, AdEventKind.Started);
+            service.SetConsentAllowed(false);
+            Assert.That(service.Banner.IsVisible, Is.False);
+            Assert.That(service.Load(Rewarded.Id), Is.False);
+            Assert.That(service.ShowBanner(Banner.Id), Is.False);
+            Assert.That(service.IsFullscreenBusy, Is.True);
+            Assert.That(show.IsCompleted, Is.False);
+            provider.Emit(request, AdEventKind.RewardGranted);
+            provider.Emit(request, AdEventKind.Closed);
+            Assert.That(show.Result.RewardGranted, Is.True);
+            Assert.That(service.IsFullscreenBusy, Is.False);
+            service.SetConsentAllowed(true);
+            Assert.That(service.GetState(Rewarded.Id), Is.EqualTo(AdState.Ready));
         }
 
         private sealed class FakeProvider : IAdsProvider

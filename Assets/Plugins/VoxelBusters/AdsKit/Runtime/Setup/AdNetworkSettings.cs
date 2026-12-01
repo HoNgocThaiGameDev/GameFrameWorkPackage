@@ -144,8 +144,8 @@ namespace VoxelBusters.AdsKit
             }
             else
             {
-                apiKey      = RuntimeApiKeyOverrides.GetConstantForPlatform(platform, m_runtimeApiKey);
-                apiSecret   = RuntimeApiSecretOverrides.GetConstantForPlatform(platform, m_runtimeApiSecret);
+                apiKey      = RuntimeApiKeyOverrides?.GetConstantForPlatform(platform, m_runtimeApiKey) ?? m_runtimeApiKey;
+                apiSecret   = RuntimeApiSecretOverrides?.GetConstantForPlatform(platform, m_runtimeApiSecret) ?? m_runtimeApiSecret;
             }
         }
 

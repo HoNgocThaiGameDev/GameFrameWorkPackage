@@ -1,3 +1,4 @@
+#if MODULE_ADMOB
 using System;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -105,3 +106,5 @@ namespace VoxelBusters.AdsKit.Adapters.Editor
         }
     }
 }
+
+#endif

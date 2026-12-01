@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("Voxel Busters/Ads Kit/Hide Ad(works for Banners only)")]
+    [AddComponentMenu("NebulaSoft/Ads/Hide Ad(works for Banners only)")]
     [DisallowMultipleComponent]
     public class AdsKitHideAdComponent : ActionTriggerComponent
     {
@@ -47,6 +47,12 @@ namespace VoxelBusters.AdsKit
 
         private void HideAdInternal()
         {
+            if (AdsComponentBridge.Current != null)
+            {
+                AdsComponentBridge.Current.Hide(m_placement, m_destroy, error => { if (this && error != null) SendErrorEvent(error.Description); });
+                IsDone = true;
+                return;
+            }
             if (string.IsNullOrEmpty(m_placement))
             {
                 SendErrorEvent($"Placement is null or empty.");

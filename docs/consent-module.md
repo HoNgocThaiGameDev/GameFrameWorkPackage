@@ -1,5 +1,7 @@
 # Consent module
 
+The maintained Ads fork consumes this module's startup result. It never opens a second form. Privacy changes also gate requests and invalidate cached ads; see [Ads fork](ads-fork.md).
+
 Startup consent (GDPR / CMP) runs as an SDK loading task before ads start. Since 1.7.0 the consent platform is a plug-in: the startup task, `ConsentData` and the privacy options API only talk to `IConsentProvider` (assembly `NebulaSoft.Consent.Contracts`).
 
 ## What runs today

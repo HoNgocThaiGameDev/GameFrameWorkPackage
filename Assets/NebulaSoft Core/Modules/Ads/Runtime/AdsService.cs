@@ -30,6 +30,7 @@ namespace NebulaSoft.Ads
         private PendingShow pending;
         private AdRequest? bannerRequest;
         private bool bannerRequested;
+        private bool consentAllowed;
 
         public AdsStatus Status { get; private set; }
         public bool IsFullscreenBusy => pending != null;
@@ -56,7 +57,7 @@ namespace NebulaSoft.Ads
 
         public Task<bool> InitializeAsync(CancellationToken cancellation = default)
         {
-            if (Status == AdsStatus.Disposed) return Task.FromResult(false);
+            if (Status == AdsStatus.Disposed || !consentAllowed) return Task.FromResult(false);
             if (Status == AdsStatus.Ready) return Task.FromResult(true);
             if (Status == AdsStatus.Initializing) return initialization;
             initializationCompletion = new TaskCompletionSource<bool>();
@@ -91,7 +92,18 @@ namespace NebulaSoft.Ads
             }
         }
 
-        private bool Allowed(AdPlacementDefinition placement) => Status == AdsStatus.Ready && placement.Enabled &&
+        /// <summary>Composition-root gate. A new service cannot request ads until consent has been resolved.</summary>
+        public void SetConsentAllowed(bool allowed) => Dispatch(() =>
+        {
+            if (Status == AdsStatus.Disposed || consentAllowed == allowed) return;
+            consentAllowed = allowed;
+            if (!allowed) HideBanner(true);
+            else if (Status == AdsStatus.Ready)
+                foreach (var placement in placements.Values)
+                    if (placement.Preload && placement.Format != AdFormat.Banner) Load(placement.Id);
+        });
+
+        private bool Allowed(AdPlacementDefinition placement) => consentAllowed && Status == AdsStatus.Ready && placement.Enabled &&
             (!ForcedAdsDisabled || placement.Format == AdFormat.Rewarded);
 
         public AdState GetState(string placementId)
@@ -116,7 +128,7 @@ namespace NebulaSoft.Ads
             var requestId = Guid.NewGuid();
             if (Status == AdsStatus.Disposed) return Result(requestId, placementId, AdOutcome.Disposed);
             if (cancellation.IsCancellationRequested) return Result(requestId, placementId, AdOutcome.Cancelled);
-            if (placementId == null || !placements.TryGetValue(placementId, out var placement) || placement.Format == AdFormat.Banner || !placement.Enabled ||
+            if (!consentAllowed || placementId == null || !placements.TryGetValue(placementId, out var placement) || placement.Format == AdFormat.Banner || !placement.Enabled ||
                 (ForcedAdsDisabled && placement.Format != AdFormat.Rewarded)) return Result(requestId, placementId, AdOutcome.Disabled);
             if (IsFullscreenBusy) return Result(requestId, placementId, AdOutcome.Busy);
             if (nextAllowed.TryGetValue(placementId, out var next) && time() < next) return Result(requestId, placementId, AdOutcome.Disabled);
@@ -173,7 +185,7 @@ namespace NebulaSoft.Ads
 
         private void OnProviderBanner(BannerInfo banner) => Dispatch(() =>
         {
-            if (Status != AdsStatus.Disposed && bannerRequested && !ForcedAdsDisabled) SetBanner(banner);
+            if (Status != AdsStatus.Disposed && consentAllowed && bannerRequested && !ForcedAdsDisabled) SetBanner(banner);
         });
 
         private void OnProviderEvent(AdEvent value) => Dispatch(() =>

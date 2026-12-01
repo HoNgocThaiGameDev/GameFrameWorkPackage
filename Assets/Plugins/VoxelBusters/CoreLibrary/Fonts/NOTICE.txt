@@ -1,0 +1,2 @@
+Lato-Regular.ttf retains its embedded notice: Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic with Reserved Font Name "Lato". Licensed under the SIL Open Font License, Version 1.1.
+OFL.txt is the Lato family license from https://github.com/google/fonts/blob/main/ofl/lato/OFL.txt (downloaded 2026-12-01). The font has not been modified.

@@ -1,12 +1,22 @@
 {
   "name": "com.voxelbusters.ads-kit",
-  "displayName": "Ads Kit",
-  "version": "2.2.0",
+  "displayName": "NebulaSoft Ads (AdsKit fork)",
+  "version": "2.3.0-nebulasoft.1",
   "unity": "2021.3",
   "unityRelease": "45f2",
   "description": "Ads Kit is an Unity plugin that simplifies ad integration across multiple ad networks - AdMob, AppLovin, LevelPlay. With a unified API, you can easily manage Banner, Interstitial, and Rewarded ads, reducing the complexity of handling different SDKs.",
   "documentationUrl": "https://link.voxelbusters.com/ads-kit-tutorials",
-  "keywords": ["ads", "admob", "levelplay", "banner", "interstitial", "rewarded ad", "monetize", "ads kit", "unity"],
+  "keywords": [
+    "ads",
+    "admob",
+    "levelplay",
+    "banner",
+    "interstitial",
+    "rewarded ad",
+    "monetize",
+    "ads kit",
+    "unity"
+  ],
   "dependencies": {
     "com.google.external-dependency-manager": "1.2.187"
   },
@@ -14,5 +24,6 @@
     "name": "Voxel Busters",
     "email": "gameon@voxelbusters.com",
     "url": "https://www.voxelbusters.com"
-  }
+  },
+  "license": "MIT"
 }

@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-01",
+  "unity": "6000.6.8f1",
+  "target": "Android (Editor)",
+  "total": 129,
+  "passed": 129,
+  "failed": 0,
+  "skipped": 0,
+  "result": "Passed",
+  "tests": [
+    {
+      "name": "NebulaSoft.Tests.AdsDummyPlayModeTests.DummyUi_BannerRewardAndCloseUseTheServiceLifecycle",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkBridgeTests.ConsentBridge_UsesStartupResultWithoutRequestingAnotherForm",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkBridgeTests.InstalledAdapters_AreAvailableForAllThreeBackends",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkBridgeTests.NoCode_BannerHideDetachesCallbacksAndFinishesOnce",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkBridgeTests.NoCode_ReceivesRewardMetadataOnceAndFinishesAfterNativeClose",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkBridgeTests.NoCode_RespectsNoAdsAndFullscreenLock",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.AllNetworksFail_CompletesWithFailure",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.Concurrent_ReverseCallbackOrderStillSelectsConfiguredPriority",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.MissingMapping_FallsBackWithoutCallingThatSdk",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.NetworkSettings_OptionalPlatformOverridesUseConfiguredDefaultKeys",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.PermissionToRequest_DoesNotGrantPersonalizationOrDetermineAge",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.PrivacyChange_AbortsLoadsAndCannotPublishLateReadyState",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.Scheduler_HandlesReloadAndDoesNotSkipNextOperationWhenCurrentCompletes",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.Sequential_FailedNetworkFallsBackAndStopsAfterFirstSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.TimedOutNetwork_IsNotReusedBeforeItsNativeCallbackDrains",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.Timeout_FallsBackAndDiscardsLateNativeResponse",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkSdkPlayModeTests.LevelPlay_EditorLoadsAndShowsThroughFramework",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsForkSdkPlayModeTests.Max_EditorLoadsAndShowsThroughFramework",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitPlayModeTests.InstalledSdk_InitializesLoadsFormatsAndClearsBannerForNoAds",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.Banner_UsesActualGeometryAndRejectsLateVisibleEventAfterHide",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.BannerShowException_ClearsGeometryAndAllowsRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.CancelBeforeShow_DoesNotCallProvider",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.CancellationDuringNativeAd_KeepsLockUntilClose",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.CloseWithoutReward_DoesNotGrant",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.ConcurrentShows_RejectSecondWithoutReplacingFirst",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.ConsentRevoked_BlocksNewRequestsButKeepsNativeFullscreenLockUntilClose",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.Cooldown_UsesInjectedClock",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.Dispose_CompletesPendingAndIgnoresCapturedLateCallbacks",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.DisposeDuringInitialization_CompletesCallerAndIgnoresLateSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.DuplicateBannerShow_DoesNotStartAnotherLoadOrView",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.DuplicateCatalogIds_AreRejected",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.FailedInitialization_CanRetryWithoutReplacingTheProvider",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.Initialization_IsSharedEvenWhenAStatusSubscriberCallsItAgain",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.InvalidOrDisabledPlacement_DoesNotCallProvider",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.LatePreviousReward_CannotRewardNextRequest",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.NewService_DoesNotInitializeOrRequestAdsBeforeConsent",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.NoAds_BlocksForcedFormatsAndKeepsRewarded",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.NoAdsHidesBanner_AndRejectsLateGeometry",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.NotReady_ReturnsExplicitResultWithoutStartingShow",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.ProviderShowException_ReturnsFailureAndReleasesLock",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.ProviderTickOrDisposeException_DoesNotBreakServiceCleanup",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.RewardAndCloseRepeated_CompleteAndGrantOnce",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.RuntimeAssembly_CannotReferenceUnitySdkOrGameAssemblies",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.SaveBridge_PreservesLegacyNoAdsAndTimedReward",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.SubscriberException_DoesNotPreventResultOrOtherSubscribers",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.WiredTemplateSettings_ValidateAndPreserveCurrentFormats",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsModuleTests.WorkerThreadCallback_IsDeliveredOnTick",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsProviderIdTests.ActiveProviderId_IsNullBeforeConfiguration",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsProviderIdTests.BannerLayout_KeepsProviderIdsOutsideTheLegacyEnum",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsProviderIdTests.DefineAttribute_LivesInFoundation_SoSdkAssembliesCanDeclareDefines",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.AnswerAfterTimeout_IsReportedLate",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.Granted_CompletesTask_AndRegistersProvider",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.NoProvider_SkipsTask",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.NotRequiredConfig_AllowsAdsWithoutAForm",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.PrivacyOptions_UseTheRegisteredProvider",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.PrivacyOptionsError_DoesNotRaiseUpdate",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.ProviderError_FailsTask",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.RefreshError_WithStoredConsent_StillAllowsAds",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.ConsentProviderTests.Refused_FailsTask_AndKeepsAdsOff",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.FrameworkSceneSmokeTests.BuildSettings_UsesTheFrameworkSceneFlow",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.FrameworkSceneSmokeTests.FrameworkScenes_HaveNoMissingScripts",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.FrameworkSceneSmokeTests.LocalLeaderboard_ProvidesOfflineSampleData",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.FrameworkSceneSmokeTests.PopupContract_RemainsAvailable",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.ButtonOpenedBeforeInitialization_BecomesBuyableWhenStoreIsReady",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.Catalog_RejectsBlankKeyAndMissingPlatformId",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.Catalog_RejectsCustomKeyThatCollidesWithLegacySaveIdentity",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.Catalog_RejectsDuplicateKeysAndStoreIds",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.CatalogEditor_AddDuplicateReorderAndReload_PreserveExistingProducts",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.CurrencyObserver_CannotPersistRewardBeforeItsTransactionCheckpoint",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.CurrencyReward_InvalidLaterEntryCannotPartiallyGrant_AndRetryDeduplicates",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.DisabledModuleAndUnreadyStore_RejectPurchases",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.DummyRestore_AlwaysClearsInProgress",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.FailedInitialization_CanReconnect_AndResetsFailureCount",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.Initialization_IsGuardedWhileAsyncStoreStarts",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyAndStringApis_ResolveSameProductAndEmitBothEvents",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyProducts_PreserveEnumSaveKeys(NoAds,\"no_ads\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyProducts_PreserveEnumSaveKeys(StarterPack,\"starter_pack\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyProducts_PreserveEnumSaveKeys(GoldSmall,\"coins_small\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyProducts_PreserveEnumSaveKeys(GoldMedium,\"coins_medium\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyProducts_PreserveEnumSaveKeys(GoldBig,\"coins_big\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.LegacyProducts_PreserveEnumSaveKeys(PUPack,\"powerup_pack\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.ModuleAndMigratedPrefabs_UseSharedStandaloneSettings",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.MultiRewardPurchase_ResumesAtFailedRewardAfterReload",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.NewProduct_UsesKeyWithoutEnum_StoreIdLookupRemainsSeparate",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.NonConsumable_IsOwnedAfterFulfillment_AndCannotBeBoughtAgain",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.PresentationException_DoesNotInterruptFulfillmentOrOtherObservers",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.ReconnectDelay_BacksOffAndCapsAtTwoMinutes",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.RepeatedTransaction_GrantsOnce_AcrossServiceReload",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.Restart_IsIgnoredUntilStartupRequestsIAP",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.Restart_NeverInterruptsAnActivePurchase",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.RestoreException_ClearsBusyStateAndAllowsRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.RewardFailure_DoesNotMarkFulfilled_AndCanRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.SaveFailure_RetryPersistsWithoutGrantingAgain",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.TwoButtons_SynchronizeAndPreventRepeatedPurchase",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.IAPModuleTests.UnknownProductOrMissingTransaction_IsNotFulfilled",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.BackgroundWrites_KeepIndependentSnapshotsAndRunInOrder",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.CheckedFailure_ReachesCallerAndKeepsDirtyEvenForForcedCleanSave",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.CheckedSave_WaitsForOlderWriteAndPersistsLatestValueOnCallerThread",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.CleanSave_IsSkippedUnlessForced_AndCheckedSaveRequiresInitialization",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.CleanStart_RaisesSaveLoadedLikeANormalLoad",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.DefaultWrapper_ReportsIOFailureAndCanRetryWithoutLosingDirty",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.FailedAtomicSerialization_PreservesExistingFileAndRemovesTemporaryFile",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.FailedOrdinarySave_RemainsDirtyAndRetries(False)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.FailedOrdinarySave_RemainsDirtyAndRetries(True)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.FailedQueuedWrite_DoesNotPreventNextWrite",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.LegacyBinaryFile_MigratesToVersionedJsonWithoutLosingData",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.LegacyNamedSave_MigratesToStableIdentityAndReloadsWithoutTheOldHash",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.MutationDuringWrite_RemainsDirtyUntilItsOwnSuccessfulSave",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.OtherFileOperations_WaitForPendingWrites(\"custom\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.OtherFileOperations_WaitForPendingWrites(\"preset\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.OtherFileOperations_WaitForPendingWrites(\"delete\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.OtherFileOperations_WaitForPendingWrites(\"read\")",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.PauseCallback_FlushesPendingAndCurrentDataBeforeReturning",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.RepeatedInit_KeepsOneReceiverAndDoesNotClearExistingData",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.SnapshotFailure_ReachesCheckedCallerAndCanRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.SnapshotFlush_RunsOnCallerThreadBeforeBackgroundIO",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SaveModuleTests.WrapperWithoutThreadSupport_WritesOnCallerThread",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.CompletedAndSkippedTasks_ResolveConsent",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.CompleteOrReportLate_CompletesAnUnfinishedTask",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.ConsentUnavailable_HasNoDefaultSideEffects",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.FailedOrTimedOutTask_LeavesConsentUnavailable(Failed)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.FailedOrTimedOutTask_LeavesConsentUnavailable(TimedOut)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.LateConsent_StartsSDKsThatOnlyGotConsentUnavailable",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.LateConsentBeforeStartupEnds_IsUsedByStartup",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.LateRefusal_KeepsAdsOff",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.LateResult_IsOnlyAcceptedOnceAfterATimeout",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.TimedOutTask_UsesItsLateResult(Completed,True)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.TimedOutTask_UsesItsLateResult(Skipped,True)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.SDKConsentTests.TimedOutTask_UsesItsLateResult(Failed,False)",
+      "result": "Passed"
+    }
+  ],
+  "playerBuilds": "Not run, per user instruction",
+  "nativeDevices": "adb: no attached Android devices",
+  "ios": "No iOS support module or Xcode on this Windows host; not tested",
+  "configValidation": {
+    "template": [],
+    "sample": []
+  },
+  "guidAudit": "No changed existing upstream GUIDs; no duplicate GUIDs in Assets",
+  "sdkEditorSimulations": [
+    "AdMob banner/load/No Ads",
+    "MAX banner/interstitial/rewarded through service",
+    "LevelPlay banner/interstitial/rewarded including close-before-reward"
+  ],
+  "standaloneModuleAudit": "Existing harness cannot compile: IIAPStore source omitted; actual Unity IAP suite passes",
+  "freshProjectImport": "Not exercised in a separate Unity project"
+}

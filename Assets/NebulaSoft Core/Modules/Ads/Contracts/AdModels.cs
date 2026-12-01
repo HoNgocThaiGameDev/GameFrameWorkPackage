@@ -56,9 +56,14 @@ namespace NebulaSoft.Ads
         public AdEventKind Kind { get; }
         public string ProviderId { get; }
         public string Error { get; }
+        public double? RewardAmount { get; }
+        public string RewardType { get; }
 
         public AdEvent(Guid requestId, string placementId, AdFormat format, AdEventKind kind, string providerId, string error = null)
-        { RequestId = requestId; PlacementId = placementId; Format = format; Kind = kind; ProviderId = providerId; Error = error; }
+            : this(requestId, placementId, format, kind, providerId, error, null, null) { }
+
+        public AdEvent(Guid requestId, string placementId, AdFormat format, AdEventKind kind, string providerId, string error, double? rewardAmount, string rewardType)
+        { RequestId = requestId; PlacementId = placementId; Format = format; Kind = kind; ProviderId = providerId; Error = error; RewardAmount = rewardAmount; RewardType = rewardType; }
     }
 
     /// <summary>Display pixels. BottomInset is measured from the display bottom; unknown geometry stays hidden.</summary>

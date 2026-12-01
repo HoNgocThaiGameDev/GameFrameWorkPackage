@@ -1,4 +1,5 @@
-﻿using System.Collections;
+#if MODULE_ADMOB
+using System.Collections;
 using System.Collections.Generic;
 using GoogleMobileAds.Ump.Api;
 using UnityEngine;
@@ -137,3 +138,4 @@ namespace VoxelBusters.AdsKit.Adapters
         #endregion
     }
 }
+#endif

@@ -1,0 +1,84 @@
+"""Verify the internal Assets-based fork without changing the project.
+
+Run --record after reviewing a fork release; commit its lockfile with the patch.
+SDK packages retain their own licenses and are intentionally excluded from export.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FORK = ROOT / "Assets/Plugins/VoxelBusters/AdsKit"
+LOCK = FORK / "fork-files.json"
+FOLDERS = (FORK, ROOT / "Assets/Plugins/VoxelBusters/CoreLibrary")
+
+
+def inventory():
+    result = {}
+    for folder in FOLDERS:
+        for path in sorted(folder.rglob("*")):
+            if not path.is_file() or path == LOCK or path.name == ".git":
+                continue
+            raw = path.read_bytes()
+            if path.suffix == ".meta":
+                match = re.search(rb"^guid: ([0-9a-f]{32})", raw, re.M)
+                if not match:
+                    raise ValueError(f"Missing GUID: {path}")
+                value = {"guid": match.group(1).decode()}
+            else:
+                # Git can change line endings; content checks are independent of autocrlf.
+                if path.suffix.lower() in {".cs", ".json", ".asmdef", ".xml", ".md", ".txt", ".h", ".mm", ".swift", ".gradle", ".properties", ".command"} or not path.suffix:
+                    raw = raw.replace(b"\r\n", b"\n")
+                value = {"sha256": hashlib.sha256(raw).hexdigest()}
+            result[path.relative_to(ROOT).as_posix()] = value
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--export", type=Path, help="Export fork + integration for an existing NebulaSoft template")
+    args = parser.parse_args()
+    current = inventory()
+    if args.record:
+        LOCK.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n", encoding="utf8")
+        print(f"Recorded {len(current)} files and GUIDs.")
+    else:
+        expected = json.loads(LOCK.read_text(encoding="utf8"))
+        changed = [name for name in sorted(current.keys() | expected.keys()) if current.get(name) != expected.get(name)]
+        if changed:
+            raise SystemExit("Fork differs from reviewed release:\n" + "\n".join(changed))
+        print(f"PASS: {len(current)} fork files/GUIDs match the reviewed release.")
+    package = json.loads((FORK / "package.json").read_text(encoding="utf8"))
+    manifest = json.loads((FORK / "fork-manifest.json").read_text(encoding="utf8"))
+    assert package["version"] == manifest["forkVersion"], "Fork versions disagree"
+    assert (FORK / "LICENSE").read_text(encoding="utf8").startswith("MIT License")
+    assert "Copyright (c) 2025 Voxel Busters" in (FORK / "LICENSE").read_text(encoding="utf8")
+    dependency = json.loads((ROOT / "Packages/manifest.json").read_text(encoding="utf8"))["dependencies"]
+    assert dependency.get("com.unity.services.levelplay") == "9.3.0", "LevelPlay must stay pinned"
+    sdk = ROOT / "Assets/MaxSdk/Scripts/MaxSdk.cs"
+    if sdk.exists():
+        assert '"8.6.2"' in sdk.read_text(encoding="utf-8-sig"), "MAX version differs from tested baseline"
+    native = ROOT / "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml"
+    assert "mediation-sdk:9.3.0" in native.read_text(encoding="utf8"), "Native LevelPlay SDK pin is missing"
+    print("PASS: attribution, package version, and installed SDK pins.")
+    if args.export:
+        destination = args.export.resolve()
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        paths = set(current) | {LOCK.relative_to(ROOT).as_posix()}
+        for folder in (ROOT / "Assets/NebulaSoft Core/Modules/Ads", ROOT / "Assets/NebulaSoft Core/Modules/Consent", ROOT / "Assets/NebulaSoft Core/Examples/Example 04 - Ads"):
+            paths.update(p.relative_to(ROOT).as_posix() for p in folder.rglob("*") if p.is_file())
+        paths.update(["docs/ads-fork.md", "docs/ads-module.md", "docs/consent-module.md", "THIRD_PARTY_NOTICES.md", "tools/AdsKitFork/audit_fork.py", "tools/AdsKitFork/repack_adapters.py", "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml", "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml.meta"])
+        with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name in sorted(paths):
+                archive.write(ROOT / name, name)
+        print(f"Exported {destination}; requires NebulaSoft template + separately installed SDKs.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,3 +1,4 @@
+#if MODULE_ADMOB
 using System;
 using System.Reflection;
 using GoogleMobileAds.Editor;
@@ -39,3 +40,5 @@ namespace VoxelBusters.AdsKit.Adapters.Editor
         }
     }
 }
+
+#endif

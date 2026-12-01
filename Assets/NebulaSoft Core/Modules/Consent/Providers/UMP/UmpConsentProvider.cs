@@ -29,6 +29,7 @@ namespace NebulaSoft
         }
 
         public string Id => "ump";
+        public bool TagForUnderAgeOfConsent => tagForUnderAgeOfConsent;
 
         /// <summary>True when the UMP SDK is compiled in (<c>MODULE_ADMOB</c>).</summary>
         public static bool IsAvailable
@@ -84,7 +85,7 @@ namespace NebulaSoft
                 {
                     if (showError != null)
                     {
-                        completed?.Invoke(new ConsentResult(false, CurrentStatus(), showError.Message));
+                        completed?.Invoke(new ConsentResult(ConsentInformation.CanRequestAds(), CurrentStatus(), showError.Message));
                         return;
                     }
 

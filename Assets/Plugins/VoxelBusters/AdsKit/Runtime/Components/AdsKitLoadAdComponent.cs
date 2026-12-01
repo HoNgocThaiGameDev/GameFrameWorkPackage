@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("Voxel Busters/Ads Kit/Load Ad")]
+    [AddComponentMenu("NebulaSoft/Ads/Load Ad")]
     [DisallowMultipleComponent]
     public class AdsKitLoadAdComponent : ActionTriggerComponent
     {
@@ -51,6 +51,12 @@ namespace VoxelBusters.AdsKit
 
         private void LoadAdInternal()
         {
+            if (AdsComponentBridge.Current != null)
+            {
+                AdsComponentBridge.Current.Load(m_placement, error => { if (!this) return; if (error == null) m_onLoad?.Invoke(m_placement); else SendErrorEvent(error); });
+                IsDone = true;
+                return;
+            }
             if (string.IsNullOrEmpty(m_placement))
             {
                 SendErrorEvent(new Error($"Placement is null or empty."));

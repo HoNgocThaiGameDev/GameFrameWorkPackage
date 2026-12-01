@@ -13,7 +13,7 @@ namespace VoxelBusters.AdsKit
     {
         #region Properties
 
-        internal new LoadAdOperation InternalOp => InternalOp;
+        internal new LoadAdOperation InternalOp => (LoadAdOperation)base.InternalOp;
 
         public string PlacementId => InternalOp.Placement;
 

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+#if MODULE_ADMOB
+using System.Collections.Generic;
 using UnityEngine;
 using VoxelBusters.CoreLibrary;
 using GoogleMobileAds.Api;
@@ -7,6 +8,7 @@ using GoogleMobileAds.Common;
 
 namespace VoxelBusters.AdsKit.Adapters
 {
+    [UnityEngine.Scripting.Preserve]
     [AdNetwork(AdNetworkServiceId.kGoogleMobileAds)]
     public class AdMobAdapter : AdNetworkAdapter
     {
@@ -49,7 +51,7 @@ namespace VoxelBusters.AdsKit.Adapters
 
             var contentRating = AdMobUtility.ConvertToNativeContentRating(privacyConfiguration.PreferredContentRating);
             requestConfig.MaxAdContentRating = contentRating;
-            requestConfig.TagForUnderAgeOfConsent = AdMobUtility.ConvertToNativeUnderAgeOfConsent(privacyConfiguration.IsAgeRestrictedUser);
+            requestConfig.TagForUnderAgeOfConsent = AdMobUtility.ConvertToNativeUnderAgeOfConsent(privacyConfiguration.IsUnderAgeOfConsent);
 
             return requestConfig;
         }
@@ -177,6 +179,23 @@ namespace VoxelBusters.AdsKit.Adapters
                     adView.Destroy();
                 }
             }
+        }
+
+        public override void DiscardAd(string placement)
+        {
+            var meta = GetAdMetaWithPlacement(placement);
+            if (meta == null) return;
+            string unit = meta.GetAdUnitIdForActiveOrSimulationPlatform(m_isTestMode);
+            if (m_bannerViewCache.TryGetValue(unit, out var banner)) { m_bannerViewCache.Remove(unit); banner.Destroy(); }
+            if (m_interstitialViewCache.TryGetValue(unit, out var interstitial)) { m_interstitialViewCache.Remove(unit); interstitial.Destroy(); }
+            if (m_rewardedViewCache.TryGetValue(unit, out var rewarded)) { m_rewardedViewCache.Remove(unit); rewarded.Destroy(); }
+            if (m_rewardedInterstitialViewCache.TryGetValue(unit, out var rewardedInterstitial)) { m_rewardedInterstitialViewCache.Remove(unit); rewardedInterstitial.Destroy(); }
+        }
+
+        protected override void OnDestroy()
+        {
+            foreach (var meta in AdMetaArray ?? System.Array.Empty<AdMeta>()) DiscardAd(meta.Placement);
+            base.OnDestroy();
         }
 
         public override void SetPaused(bool pauseStatus)
@@ -479,58 +498,20 @@ namespace VoxelBusters.AdsKit.Adapters
 
         private void ShowInterstitialAd(string adUnitId)
         {
-            InterstitialAd cachedAdView;
-            if (m_interstitialViewCache.TryGetValue(adUnitId, out cachedAdView) && cachedAdView.CanShowAd())
-            {
-                cachedAdView.Show();
-            }
-            else
-            {
-                RequestInterstitialAd(adUnitId, (newAdView) =>
-                {
-                    newAdView?.Show();
-                });
-            }
+            if (m_interstitialViewCache.TryGetValue(adUnitId, out var ad) && ad.CanShowAd()) ad.Show();
+            else HandleAdFailedToShow(adUnitId, null);
         }
 
         private void ShowRewardedInterstitialVideoAd(string adUnitId)
         {
-            RewardedInterstitialAd  cachedAdView;
-            if (m_rewardedInterstitialViewCache.TryGetValue(adUnitId, out cachedAdView) && cachedAdView.CanShowAd())
-            {
-                cachedAdView.Show((reward) => { 
-                    HandleAdReward(adUnitId, reward);
-                });
-            }
-            else
-            {
-                RequestRewardedInterstitialAd(adUnitId, (newAdView) =>
-                {
-                    newAdView?.Show((reward) => {
-                        HandleAdReward(adUnitId, reward);
-                     });
-                });
-            }
+            if (m_rewardedInterstitialViewCache.TryGetValue(adUnitId, out var ad) && ad.CanShowAd()) ad.Show(reward => HandleAdReward(adUnitId, reward));
+            else HandleAdFailedToShow(adUnitId, null);
         }
 
         private void ShowRewardedVideoAd(string adUnitId)
         {
-            RewardedAd  cachedAdView;
-            if (m_rewardedViewCache.TryGetValue(adUnitId, out cachedAdView) && cachedAdView.CanShowAd())
-            {
-                cachedAdView.Show((reward) => { 
-                    HandleAdReward(adUnitId, reward);
-                });
-            }
-            else
-            {
-                RequestRewardedAd(adUnitId, (newAdView) =>
-                {
-                    newAdView?.Show((reward) => {
-                        HandleAdReward(adUnitId, reward);
-                     });
-                });
-            }
+            if (m_rewardedViewCache.TryGetValue(adUnitId, out var ad) && ad.CanShowAd()) ad.Show(reward => HandleAdReward(adUnitId, reward));
+            else HandleAdFailedToShow(adUnitId, null);
         }
 
         private void AddRequestCallbackToCollection<T>(string adUnitId,
@@ -654,7 +635,7 @@ namespace VoxelBusters.AdsKit.Adapters
                                                                    placement: placementMeta.Name,
                                                                    networkId: NetworkId,
                                                                    state: ShowAdState.Failed,
-                                                                   error: new Error(error.GetDomain(), error.GetCode(), error.GetMessage()));
+                                                                   error: error == null ? AdError.ShowFail("No loaded ad is ready to show.") : new Error(error.GetDomain(), error.GetCode(), error.GetMessage()));
             SendShowAdStateChangeEvent(stateInfo);
         }
 
@@ -692,3 +673,5 @@ namespace VoxelBusters.AdsKit.Adapters
         #endregion
     }
 }
+
+#endif
