@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.9.0 — 2026-12-01
+
+Removed legacy Ads code that nothing in the framework, game layer, tests or assets referenced (confirmed by code search and asset GUID search):
+
+- `LevelPlayContainer` (runtime), `EditorLevelPlayContainer` and `EditorApplovinContainer` (editor). `AdsSettingsEditor` only draws the Dummy container.
+- `AdsManager.GetAdProvider(AdProvider)` (always returned null) and `AdsManager.IsModuleInititalized(AdProvider)`. Use `AdsManager.Service.Status` or `AdsManager.ActiveProviderId` instead.
+
+Breaking only for external code that called these members. Kept on purpose: `AdProviderHandler` (its `AdvertisementCallback` delegate is the parameter type of `ShowInterstitial` / `ShowRewardBasedVideo`), `ApplovinContainer` (serialized in `AdsSettings`), the `[Obsolete]` `Execute*Callback` methods and the `AdProvider` enum.
+
+Validation: runtime, Editor and test assemblies compile with 0 errors. Not yet run: the Unity EditMode suite.
+
 ## 1.8.0 — 2026-12-01
 
 Ads provider identity and SDK assemblies. Public APIs are kept.

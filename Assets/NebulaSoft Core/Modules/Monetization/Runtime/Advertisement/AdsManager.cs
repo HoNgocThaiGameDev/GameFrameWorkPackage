@@ -246,9 +246,7 @@ namespace NebulaSoft
         public static bool IsModuleEnabled(AdProvider provider) => configuration != null && configuration.IsEnabled &&
             provider != AdProvider.Disable && module != null && Provider(module.ProviderId) == provider;
         public static bool IsModuleActive(AdProvider provider) => IsModuleEnabled(provider);
-        public static bool IsModuleInititalized(AdProvider provider) => IsModuleActive(provider) && Service.Status == AdsStatus.Ready;
         [Obsolete("Use IAdsService. Native provider access is outside the module's public API.")]
-        public static AdProviderHandler GetAdProvider(AdProvider provider) => null;
         public static void ShowErrorMessage() => ErrorMessageRequested?.Invoke();
         public static void CallEventInMainThread(SimpleCallback callback) { if (callback != null) callbacks.Enqueue(callback); }
         internal static void TickCompatibility()

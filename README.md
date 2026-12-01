@@ -2,7 +2,7 @@
 
 GameFrameWorkPackage is a reusable Unity mobile-game framework for casual, puzzle, idle, merge, tap/drag, and hyper-casual projects. Shared services live in `NebulaSoft Core`; each title adds its own gameplay rules, content, UI, and scenes under `Project Files` without changing the framework layer.
 
-This repository currently targets **Unity 6000.6.8f1** and framework version **1.8.0**. Its enabled build scenes are:
+This repository currently targets **Unity 6000.6.8f1** and framework version **1.9.0**. Its enabled build scenes are:
 
 1. `Assets/Project Files/Game/Scenes/Init.unity`
 2. `Assets/Project Files/Game/Scenes/Menu.unity`

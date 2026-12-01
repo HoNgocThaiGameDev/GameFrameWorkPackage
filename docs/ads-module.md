@@ -71,7 +71,7 @@ Only grant the gameplay reward when `RewardGranted` is true. Closing a rewarded 
 
 Cooldown/preload in AdPlacement apply to the service API. Legacy AdsManager calls also retain their existing first-launch/interstitial delays and remote flags. A new game's placement eligibility rules belong in its presenter or policy layer rather than in a provider.
 
-Existing `AdsManager.ShowRewardBasedVideo`, interstitial calls, events and banner methods delegate to the service. `GetAdProvider` is obsolete and returns null; direct legacy native-handler access has been retired. Old AppLovin/LevelPlay/Dummy handlers were removed. Provider-specific diagnostics should use SDK tooling, outside gameplay.
+Existing `AdsManager.ShowRewardBasedVideo`, interstitial calls, events and banner methods delegate to the service. `GetAdProvider` was removed in 1.9.0 (it always returned null); direct legacy native-handler access has been retired. Old AppLovin/LevelPlay/Dummy handlers were removed. Provider-specific diagnostics should use SDK tooling, outside gameplay.
 
 ## Save, UI and banner layout
 
