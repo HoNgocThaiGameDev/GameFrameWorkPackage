@@ -118,11 +118,13 @@ namespace NebulaSoft
             var owner = module;
             bool ready = await owner.InitializeAsync();
             if (!ready || module != owner || owner.Service == null) return;
+#if MODULE_ADSKIT
+            if (owner.Settings.Provider is AdsKitProviderConfig) return;
+#endif
             if (settings == null || settings.LoadAdsOnStart) TryToLoadFirstAds();
         }
 
-        private static AdPlacement Placement(AdFormat format) => configuration == null ? null :
-            format == AdFormat.Banner ? configuration.Banner : format == AdFormat.Interstitial ? configuration.Interstitial : configuration.Rewarded;
+        private static string Placement(AdFormat format) => module == null ? null : module.GetDefaultPlacementId(format);
         private static bool Ready(AdFormat format) => Service != null && Service.GetState(Placement(format)) == AdState.Ready;
         public static bool IsInterstitialLoaded() => remoteInterstitialEnabled && IsForcedAdEnabled() && Ready(AdFormat.Interstitial);
         public static bool IsRewardBasedVideoLoaded() => Ready(AdFormat.Rewarded);

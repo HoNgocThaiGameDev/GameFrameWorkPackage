@@ -1,9 +1,11 @@
 {
   "AdsKit": [
     "Assets/Plugins/VoxelBusters/AdsKit/Editor/BuildPipeline/Xcode/PBXNativePluginsProcessor.cs",
-    "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAdapter.unitypackage",
     "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/AppLovinAsset.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAdapter.unitypackage",
     "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/GoogleMobileAdsAsset.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAdapter.unitypackage",
     "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages/LevelPlayAsset.cs",
     "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkAdapter.cs",
     "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Adapters/AdNetworkLoadAdStateInfo.cs",
@@ -22,7 +24,8 @@
     "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/LoadAdRequest.cs",
     "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdMeta.cs",
     "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdNetworkSettings.cs",
-    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs"
+    "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs",
+    "Assets/Plugins/VoxelBusters/AdsKit/package.json"
   ],
   "CoreLibrary": [
     "Assets/Plugins/VoxelBusters/CoreLibrary/Runtime/CoreLibrary/AsyncOperations/AsyncOperationManager.cs",

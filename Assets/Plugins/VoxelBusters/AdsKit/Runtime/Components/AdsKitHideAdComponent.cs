@@ -5,7 +5,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("NebulaSoft/Ads/Hide Ad(works for Banners only)")]
+    [AddComponentMenu("Voxel Busters/Ads Kit/Hide Ad(works for Banners only)")]
     [DisallowMultipleComponent]
     public class AdsKitHideAdComponent : ActionTriggerComponent
     {

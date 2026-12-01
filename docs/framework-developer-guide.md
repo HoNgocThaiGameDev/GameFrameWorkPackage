@@ -6,7 +6,7 @@ Tài liệu cho developer và technical designer. Bản framework gốc dùng In
 
 Unity 6000.6.8f1 | Framework 1.9.3 | Init > Menu > Game
 
-NebulaSoft Ads fork 2.3.0-nebulasoft.1 | GMA 11.0.0 | MAX 8.6.2 | LevelPlay 9.3.0 | EDM4U 1.2.187
+NebulaSoft Ads fork 2.3.0-nebulasoft.2 | GMA 11.0.0 | MAX 8.6.2 | LevelPlay 9.3.0 | EDM4U 1.2.187
 
 Ads lifecycle/consent/upgrade details: [maintained Ads fork](ads-fork.md). Older upstream installation notes below are historical; the fork guide takes precedence for Ads setup.
 
@@ -978,14 +978,14 @@ AdsModule tạo và Dispose AdsService nên dùng composition. AdsSaveBridge gi�
 | Asset/kiểu | Vai trò |
 | --- | --- |
 | AdsModuleSettings | Provider, catalog, default banner/interstitial/rewarded |
-| AdsCatalog + AdPlacement | ID ổn định, format, enabled, preload, cooldown |
-| AdsKitProvider.asset | Mapping ID framework sang vendor placement |
-| AdsKitAdMobConsent.asset | Factory consent: Editor simulation/native UMP |
+| AdsCatalog + AdPlacement | Catalog provider như Dummy; reference/alias gameplay cũ với AdsKit |
+| AdsKitProvider.asset | Dùng settings gốc; mapping cũ là alias tùy chọn |
+| AdsKitAdMobConsent.asset | Bridge đọc CMP startup của framework |
 | Resources/AdsKitSettings.asset | Vendor app/unit IDs, network, Test Mode |
 | GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset | App ID native Android/iOS |
 | IAdsService | Gameplay API; không expose vendor type |
 
-Hiện có menu_banner bật, level_transition và rewarded tắt. Muốn dùng rewarded/interstitial phải bật placement tương ứng trong asset. SDK Auto Init và Auto Load tắt để module điều khiển. Test IDs của Google đã gán Android/iOS; Force Test Mode đang bật. Provider được chọn là Ads Kit; có thể đổi sang Dummy bằng asset.
+Chỉnh AdsKit qua **Window → Voxel Busters → Ads Kit → Open Settings** bằng Inspector gốc. Placement, format, Auto Load, network và Banner Options lấy trực tiếp từ đó; không cần chỉnh Catalog/Mapping lần nữa. Flag enabled/preload trong AdPlacement chỉ điều khiển provider dùng catalog như Dummy. Auto Init vẫn tắt để startup consent của framework điều khiển. Test IDs của Google đã gán Android/iOS; Force Test Mode đang bật. Provider được chọn là Ads Kit; có thể đổi sang Dummy bằng asset.
 
 ### Presenter thuần cho continue
 
@@ -1573,7 +1573,7 @@ namespace FrameworkGuide.Samples
 1. Tạo GuideLevelData cho từng level, gán board prefab và reward.
 2. Triển khai GuideBoardPort trong gameplay: xây board, accept input, phát Won/Lost, pause/stop và revive đúng mechanic.
 3. Gắn GuideGameFlow vào Game scene, gán levels, concrete board và continue button. GameController/UIController hiện hữu vẫn phụ trách shell và page.
-4. Bật ADP_Rewarded, gán nó vào GuideContinueButton, bind Unity Button.OnClick tới OnClicked.
+4. Cấu hình rewarded trong Ads Kit settings (hoặc bật ADP_Rewarded nếu dùng Dummy), gán reference vào GuideContinueButton, bind Unity Button.OnClick tới OnClicked.
 5. Với UIComplete, đổi binding nút Next sang GuideGameFlow.NextLevel thay callback mẫu GameController.OnCompleteRewardRecieved; không giữ cả hai listener.
 6. Nếu dùng UI GameOver sẵn có, nối action revive vào cùng board flow; không để nút chỉ gọi GameController.Revive mà bỏ qua board/timer.
 
@@ -1626,7 +1626,7 @@ Không diễn giải 77/77 là toàn bộ suite. Các audit trước ghi nhận 
 | UI page not found | Pages/CachedPages có đúng concrete type, InitPages đã gọi? |
 | Popup đóng nhưng vẫn pause | OnPageClosed gọi đúng một lần, unscaled hide animation? |
 | Background hụt safe area | Background đang là con SafeContent hoặc được đăng ký safe panel? |
-| Ads Disabled/NotReady | Placement enabled, module ready, preload và mapping hợp lệ? |
+| Ads Disabled/NotReady | AdsKit Is Enabled, placement/network/Auto Load trong settings gốc, module và consent ready? Với Dummy: catalog/placement enabled? |
 | Ads simulation không load | Android/iOS target, test IDs, defines và package đã import? |
 | IAP button mua hai lần | Có cả IAPButton auto binding và listener Buy tự thêm? |
 | Save không persist | Mutation có mark dirty, Save là async, lỗi IO hoặc key đổi? |

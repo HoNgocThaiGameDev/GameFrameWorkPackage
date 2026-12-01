@@ -1,4 +1,4 @@
-# NebulaSoft Ads fork: 2.3.0-nebulasoft.1
+# NebulaSoft Ads fork: 2.3.0-nebulasoft.2
 
 Internal Assets-based fork of AdsKit 2.3.0. Unity baseline: **6000.6.8f1**. Upstream namespaces, assemblies, resource names and existing GUIDs are retained. The studio maintains this version; it does not claim exclusive authorship of upstream code.
 
@@ -31,19 +31,21 @@ After privacy options close, the service blocks requests while provider privacy 
 - **Concurrent** waits for terminal results or per-network timeout, then chooses the first successful network in configured priority order. Callback arrival order does not choose the winner.
 - Native callbacks that contain only an ad-unit ID cannot safely distinguish overlapping requests. A timed-out backend is quarantined for that placement until its terminal callback drains. The late ad is discarded. If the SDK never calls back, other backends remain available, but that backend is not retried for the placement during that adapter lifetime.
 - An ad-unit ID must be unique per placement within a backend. Share one placement across callers instead of assigning the same unit to multiple placements.
-- Framework catalog owns initial preload. Fork runtime mirrors enabled/preload settings to subsequent reload/retry policy without modifying ScriptableObject assets. One real-time retry schedule exists per placement; explicit Load cancels its outstanding scheduled retry.
+- Original Ads Kit settings own placements, formats, Auto Load, options and network priorities. Auto Load drives initial loading (including banners), reload and retry. Framework definitions are derived without generating catalog/placement assets; old mappings remain optional gameplay aliases. Legacy Load Ads On Start no longer overrides original Auto Load or automatically shows a banner for AdsKit; show actions remain explicit. One real-time retry schedule exists per placement; explicit Load cancels its outstanding scheduled retry.
 - Show requires previously loaded content. SDK adapters do not silently load and later show after a failed show request. A started ad never triggers another fullscreen show as fallback.
 - Fullscreen callback subscriptions are attached before native Show. Completion removes old manager content before observers can request the next ad. Fullscreen close is forwarded on the next service tick so a reward dispatched immediately after close remains attached to its original request. Native content and callbacks are disposed with their owner.
 
-No Ads keeps the existing save key `advertisement_forced_ad` and permanent `-1` marker. It blocks banner/interstitial through the service and keeps rewarded available. The template's existing placement enable flags are unchanged.
+No Ads keeps the existing save key `advertisement_forced_ad` and permanent `-1` marker. It blocks banner/interstitial through the service and keeps rewarded available. Ads Kit's Is Enabled controls SDK availability. AdPlacement enabled/preload/format fields apply to catalog providers such as Dummy; they no longer override Ads Kit settings.
 
 ## Editor, no-code and sample
 
-Open **Window → NebulaSoft → Ads → Diagnostics** for configuration errors, placement state, SDK settings and SDK debuggers. Original vendor settings access remains available for compatibility.
+Open **Window → Voxel Busters → Ads Kit → Open Settings**, or **Edit → Project Settings → Voxel Busters → Ads Kit**. This reuses the unchanged original 2.3.0 inspector: General/Services/Help, placement rows with Auto Load and banner options, network configuration panels, app/ad-unit IDs, network preferences and test devices. The version suffix identifies the maintained fork. The audit checks inspector/drawer/menu entry files against pinned upstream hashes.
 
-Original no-code component classes/GUIDs are retained under **Add Component → NebulaSoft → Ads**. Their actions use the framework component bridge and share its consent, placement, No Ads and fullscreen policies. Run them after framework startup is ready; they do not initialize a second SDK lifecycle. Serialized reward events retain SDK amount/type when supplied; unavailable metadata is reported as unavailable, not invented.
+The existing framework AdsSettings, AdsModuleSettings and AdsKitProviderConfig inspectors reuse that same inspector when AdsKit is selected. Framework integration and legacy aliases are collapsed underneath; no second catalog/mapping edit is required. **Window → NebulaSoft → Ads → Open Settings** opens the same Project Settings page. Diagnostic state and SDK debuggers are separate at **Window → NebulaSoft → Ads → Advanced → Diagnostics**.
 
-Open **Ads Fork Validation.unity** under Example 04 - Ads. Its separate settings enable banner, interstitial and rewarded using the existing Google test inventory. It has its own UMP startup, manual load/show buttons, event trace, privacy options and an in-memory No Ads QA switch. Run the scene by itself with an Android/iOS Editor target. It is a developer sample, not an IAP entitlement implementation. SDK configuration remains shared with the template; select/configure MAX or LevelPlay in SDK settings before testing those backends.
+Original no-code component classes/GUIDs and menus are retained under **Add Component → Voxel Busters → Ads Kit**. A configured AdsModule installs the bridge, so actions share its consent, No Ads and fullscreen policies. Initialise starts/awaits that service after startup consent; Load forwards the component's options asset. New original placement names work directly. Components retain their upstream path when no host bridge is installed. Video and Rewarded Interstitial keep their original SDK type/priority lists; host contracts classify them as interstitial and rewarded respectively. Serialized reward events retain SDK amount/type when supplied; unavailable metadata is reported as unavailable, not invented.
+
+Open **Ads Fork Validation.unity** under Example 04 - Ads. It derives banner, interstitial and rewarded placements from the shared original Ads Kit settings and existing Google test inventory. It has its own UMP startup, manual load/show buttons, event trace, privacy options and an in-memory No Ads QA switch. Run the scene by itself with an Android/iOS Editor target. It is a developer sample, not an IAP entitlement implementation. SDK configuration remains shared with the template; select/configure MAX or LevelPlay in SDK settings before testing those backends.
 
 Banner spacers use positive display-pixel measurements supplied by the provider. Unknown geometry reserves no invented height. Arbitrary banner placement, native safe-area behavior and backend-specific dimensions require device verification; Editor simulation is insufficient evidence.
 
@@ -60,14 +62,14 @@ Banner spacers use positive display-pixel measurements supplied by the provider.
 python -X utf8 tools/AdsKitFork/repack_adapters.py
 python -X utf8 tools/AdsKitFork/audit_fork.py --record
 python -X utf8 tools/AdsKitFork/audit_fork.py
-python -X utf8 tools/AdsKitFork/audit_fork.py --export output/AdsKitFork/nebula-ads-2.3.0-nebulasoft.1.zip
+python -X utf8 tools/AdsKitFork/audit_fork.py --export output/AdsKitFork/nebula-ads-2.3.0-nebulasoft.2.zip
 ```
 
 The initial checkpoint is `Library/AdsKitFork/Before-nebulasoft.1.zip`. Rollback the Ads/Consent integration, settings and SDK/package pins together from a reviewed version. Preserve unrelated user changes. Do not import the unpatched upstream adapter archives over this fork.
 
 ## Release verification
 
-Verified on 2026-12-01: **129/129 selected Unity tests passed** on the Android Editor target, including real SDK Editor simulations for AdMob, MAX and LevelPlay, routing/consent/no-code regressions, IAP, Save and scene smoke tests. Both template and validation sample configuration validation passed. Existing upstream GUIDs are unchanged and no duplicate GUIDs were found.
+Verified on 2026-12-01: **137/137 selected Unity tests passed** on the Android Editor target, including eight original-authoring/no-code option regressions, real SDK Editor simulations for AdMob, MAX and LevelPlay, routing/consent/no-code regressions, IAP, Save and scene smoke tests. Both template and validation sample configuration validation passed. Existing upstream GUIDs are unchanged and no duplicate GUIDs were found.
 
 Automated evidence belongs in `output/AdsKitFork/verification.json`. **No player build was run, as requested by the user.** A passing Editor suite proves the exercised managed/simulation behavior. Android IL2CPP/AAB, iOS export/archive, physical-device delivery, consent presentation, native geometry and fresh-project native integration remain unverified release gates. No Android device was attached and this Windows Editor has no iOS support module or Xcode. The legacy standalone ModuleAudit harness also cannot compile because its existing source list omits `IIAPStore`; Unity's actual IAP regression tests passed.
 

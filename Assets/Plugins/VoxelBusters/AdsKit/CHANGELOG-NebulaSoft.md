@@ -1,5 +1,14 @@
 # NebulaSoft Ads fork
 
+## 2.3.0-nebulasoft.2
+
+- Restored the original Ads Kit name, component menus and unchanged 2.3.0 settings inspector/drawers/menu entry points. The visible fork version remains explicit.
+- Reused that inspector for existing framework Ads settings assets; integration fields and legacy aliases are collapsed below it. Diagnostics moved under Advanced.
+- Made original Ads Kit placements, formats, Auto Load, network priorities and banner option assets authoritative. Catalogs, mappings and a separate consent config are no longer required for AdsKit; old gameplay IDs remain optional aliases.
+- Kept Video and Rewarded Interstitial native types/priority lists while translating them to fullscreen/rewarded host policies.
+- Forwarded no-code banner load options through the framework policy gate, allowed its Initialise action to await initialization, and limited bridge registration to a configured module.
+- Verified 137 selected Unity tests and original UI source hashes. No player build was run.
+
 ## 2.3.0-nebulasoft.1
 
 Based on AdsKit tag 2.3.0 (`f5c8e81ed8f94b6cf6af915009ad4eb79210c1cd`). Copyright and MIT license retained. New integration/tooling belongs to the surrounding framework under its existing license.

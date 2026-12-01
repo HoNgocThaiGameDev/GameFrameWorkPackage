@@ -8,7 +8,7 @@ This repository currently targets **Unity 6000.6.8f1** and framework version **1
 2. `Assets/Project Files/Game/Scenes/Menu.unity`
 3. `Assets/Project Files/Game/Scenes/Game.unity`
 
-Ads now uses the attributed **NebulaSoft Ads fork 2.3.0-nebulasoft.1** with AdMob, MAX and LevelPlay integrations. See the [fork guide](docs/ads-fork.md) for SDK pins, consent ownership, validation sample, upgrade/rollback and verification limits, and [third-party notices](THIRD_PARTY_NOTICES.md) for component licenses.
+Ads now uses the attributed **NebulaSoft Ads fork 2.3.0-nebulasoft.2** with AdMob, MAX and LevelPlay integrations. See the [fork guide](docs/ads-fork.md) for SDK pins, consent ownership, validation sample, upgrade/rollback and verification limits, and [third-party notices](THIRD_PARTY_NOTICES.md) for component licenses.
 
 > The bundled reference game demonstrates one integration of the framework. Reuse the core services and add a focused game module for each new title; it is not necessary to retain the reference game's rules or content.
 
@@ -188,7 +188,7 @@ Since 1.6.0 the store is a plug-in. `IAPManager` talks to one port, `IIAPStore`,
 
 ## Ads module
 
-Configure **Project Init Settings → Monetization/Ads** using **AdsModuleSettings**, an **AdsCatalog**, placement assets and a provider configuration. Gameplay uses `IAdsService`; SDK translation, existing No Ads save state and game UI each have their own boundary. Ads Kit 2.3.0 with AdMob 11.0.0 is installed and configured with test IDs; Dummy remains available as another provider. Identify providers by string (`AdsManager.ActiveProviderId`, `AdsManager.AdEventReceived`, `BannerLayoutInfo.ProviderId`); the `AdProvider` enum is kept for compatibility. See [Ads module setup and migration](docs/ads-module.md).
+Configure **Project Init Settings → Monetization/Ads** using **AdsModuleSettings** and a provider configuration. With AdsKit, use the original **Window → Voxel Busters → Ads Kit → Open Settings** inspector for networks, placements, Auto Load and banner options; a separate catalog/mapping is unnecessary. Catalog providers such as Dummy retain their catalog/placement workflow. Gameplay uses `IAdsService`; SDK translation, existing No Ads save state and game UI each have their own boundary. Ads Kit 2.3.0 with AdMob 11.0.0 is installed and configured with test IDs; Dummy remains available as another provider. Identify providers by string (`AdsManager.ActiveProviderId`, `AdsManager.AdEventReceived`, `BannerLayoutInfo.ProviderId`); the `AdProvider` enum is kept for compatibility. See [Ads module setup and migration](docs/ads-module.md).
 
 ## Consent module
 

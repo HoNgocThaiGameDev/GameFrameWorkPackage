@@ -75,8 +75,8 @@ namespace VoxelBusters.AdsKit
                 {
                     s_package   = new UnityPackageDefinition(
                         name: "com.voxelbusters.adskit",
-                        displayName: "NebulaSoft Ads (AdsKit fork)",
-                        version: "2.3.0-nebulasoft.1",
+                        displayName: "Ads Kit",
+                        version: "2.3.0-nebulasoft.2",
                         defaultInstallPath: $"Assets/Plugins/VoxelBusters/AdsKit");
                 }
                 return s_package;

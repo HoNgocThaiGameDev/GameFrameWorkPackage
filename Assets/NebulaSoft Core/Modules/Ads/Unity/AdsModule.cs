@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using NebulaSoft.Ads;
@@ -12,6 +13,7 @@ namespace NebulaSoft
         private CancellationTokenSource lifetime;
         private AdsService service;
         private IAdsProvider provider;
+        private readonly Dictionary<AdFormat, string> defaultPlacements = new Dictionary<AdFormat, string>();
 #if MODULE_ADSKIT
         private FrameworkAdsComponentBridge componentBridge;
 #endif
@@ -19,6 +21,7 @@ namespace NebulaSoft
         public AdsSaveBridge Save { get; private set; }
         public AdsModuleSettings Settings { get; private set; }
         public string ProviderId { get; private set; }
+        public string GetDefaultPlacementId(AdFormat format) => defaultPlacements[format];
 
         public void Configure(AdsModuleSettings settings)
         {
@@ -26,14 +29,16 @@ namespace NebulaSoft
             lifetime = new CancellationTokenSource();
             provider = settings.Provider.CreateProvider();
             ProviderId = provider.Id;
-            service = new AdsService(provider, settings.Catalog.CreateDefinitions(),
+            foreach (AdFormat format in Enum.GetValues(typeof(AdFormat)))
+                defaultPlacements[format] = settings.GetDefaultPlacementId(format);
+            service = new AdsService(provider, settings.CreateDefinitions(),
                 () => Time.realtimeSinceStartupAsDouble, Debug.LogException);
             Save = new AdsSaveBridge(service, () => TimeUtils.GetCurrentUnixTimestamp());
             ConsentData.OnConsentUpdated += ApplyConsentState;
             ApplyConsentState(ConsentData.IsConsentGiven);
 #if MODULE_ADSKIT
             componentBridge = VoxelBusters.AdsKit.AdsComponentBridge.Current as FrameworkAdsComponentBridge ?? new FrameworkAdsComponentBridge();
-            componentBridge.Configure(settings, () => service);
+            componentBridge.Configure(settings, () => service, provider as AdsKitProvider);
             VoxelBusters.AdsKit.AdsComponentBridge.Current = componentBridge;
 #endif
         }

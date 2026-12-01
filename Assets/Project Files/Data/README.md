@@ -63,13 +63,13 @@ Skin database và level database của một game mới đặt ở đây.
 | IAP/IAP Settings | `IAPSettings` | Catalog sản phẩm (key, store ID, loại, phần thưởng) và Store Config | Module IAP, Monetization Settings |
 | IAP/Rewards/* | `RewardsSet` | Phần thưởng của từng gói mua: Coins Small/Medium/Big, No Ads, PU Pack, Starter Pack | IAP Settings, prefab gói tương ứng |
 | Ads/AdsModuleSettings | `AdsModuleSettings` | Provider đang dùng, catalog, cấu hình mặc định | Module Ads, Monetization Settings |
-| Ads/AdsCatalog | `AdsCatalog` | Danh sách placement | AdsModuleSettings |
+| Ads/AdsCatalog | `AdsCatalog` | Placement cho Dummy/provider dùng catalog; AdsKit đọc settings gốc | AdsModuleSettings |
 | Ads/Placements/ADP_* | `AdPlacement` | Từng vị trí quảng cáo: banner menu, interstitial chuyển màn, rewarded | AdsCatalog, AdsKitProvider |
-| Ads/Providers/AdsKitProvider | `AdsKitProviderConfig` | Provider AdsKit (AdMob), ánh xạ placement sang SDK | AdsModuleSettings |
-| Ads/Providers/AdsKitAdMobConsent | `AdsKitAdMobConsentConfig` | Consent nội bộ của AdsKit | AdsKitProvider |
+| Ads/Providers/AdsKitProvider | `AdsKitProviderConfig` | Provider AdsKit, dùng settings gốc; mapping cũ chỉ là alias tùy chọn | AdsModuleSettings |
+| Ads/Providers/AdsKitAdMobConsent | `AdsKitAdMobConsentConfig` | Bridge đọc kết quả CMP của framework, không mở form thứ hai | AdsKitProvider |
 | Ads/Providers/DummyAdsProvider | `DummyAdsProviderConfig` | Provider giả cho Editor/test; gán vào AdsModuleSettings khi cần | Hiện chưa được gán |
 
-Thêm gói IAP mới: tạo `RewardsSet` trong `IAP/Rewards`, thêm sản phẩm trong IAP Settings. Thêm SDK quảng cáo: tạo asset provider trong `Ads/Providers` rồi gán vào AdsModuleSettings.
+Thêm gói IAP mới: tạo `RewardsSet` trong `IAP/Rewards`, thêm sản phẩm trong IAP Settings. Chỉnh AdsKit tại **Window → Voxel Busters → Ads Kit → Open Settings** bằng giao diện gốc; không cần thêm Catalog/Mapping cho placement mới. Thêm SDK quảng cáo: tạo asset provider trong `Ads/Providers` rồi gán vào AdsModuleSettings.
 
 ## Engine
 

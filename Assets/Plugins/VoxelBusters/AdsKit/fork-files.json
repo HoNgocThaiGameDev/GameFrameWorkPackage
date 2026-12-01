@@ -1,6 +1,6 @@
 {
   "Assets/Plugins/VoxelBusters/AdsKit/CHANGELOG-NebulaSoft.md": {
-    "sha256": "9651b4e2da8d620924e510e3c86e53dbced303950ea6689fecbfe06c5809a856"
+    "sha256": "a8eadcacea021fac4c5ff6f7b7c2c642ff8a8343cc1048d3099c1376aa3a24ee"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/CHANGELOG-NebulaSoft.md.meta": {
     "guid": "dc40b4645728ad2448e58da93bdd02ad"
@@ -87,7 +87,7 @@
     "guid": "91d5935f46c474c6db3e039319bf3e73"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs": {
-    "sha256": "fa6f906a4cb86c85f676439f175f56bd176ef089d155d2c15400554f6065b4c8"
+    "sha256": "5ad0912dc1942aabad525bba4e674727b48d84f29d40ca76421950184f961ebe"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs.meta": {
     "guid": "1f86c886f29eb45bd9675adbc410e91c"
@@ -453,31 +453,31 @@
     "guid": "0a6872c926ce047e7bc08998a96536bb"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitHideAdComponent.cs": {
-    "sha256": "ab291aef171a81737ad7b5c12e2b8570689a725bc4a69420228d0ffd104add03"
+    "sha256": "5d42925e91921577c5314a47adaa239969445a784835a81f7e30fc565b2a820a"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitHideAdComponent.cs.meta": {
     "guid": "c0dfa4f70ff104ea199d36a113dfc6c3"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitInitialiseComponent.cs": {
-    "sha256": "7cb67d3fb00b9de6de257a29c6be38c67c9008530b96d22ef9f73dc3f151a12d"
+    "sha256": "c0bf0dc31a6e687449de77ee9a511b9132bb4806d65782f15bcd49b471af38bd"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitInitialiseComponent.cs.meta": {
     "guid": "b22741a408e9d472d896b99647634f01"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitLoadAdComponent.cs": {
-    "sha256": "1a1dc8690e83c4ec3fcb0400dff15fa40607e9632111758f87ed37fc24ac7db0"
+    "sha256": "d70e9127e96a638e736c6ec45c75b5aa95eddf924cf843285158924f0b1876cc"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitLoadAdComponent.cs.meta": {
     "guid": "cb2e306c6a46d42fa96084a140c145bb"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitShowAdComponent.cs": {
-    "sha256": "249e3f78ec5fc3700674c683506e7ba1d1230446402be5c364871f252ee73060"
+    "sha256": "5220527cd7708174782343a0a6b5ee62c309b18707c137138b7ffcb451506c87"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/AdsKitShowAdComponent.cs.meta": {
     "guid": "9c182af51aaf1435da42fbe5a8929385"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/IAdsComponentBridge.cs": {
-    "sha256": "780253a9c243aa124a6dc78f761b21c0f8446db9511dce0db2fddea64298741f"
+    "sha256": "5c2abbf8136d42ebda5fbc4d3fb5c4828b26a8db1cce9728e748ef2f1b00df83"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Components/IAdsComponentBridge.cs.meta": {
     "guid": "32d8a9616b3814e47bbbd9dd2ec1595d"
@@ -618,7 +618,7 @@
     "guid": "e6c70a3136fd449ba8ecc84a245be09c"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManagerImpl.cs": {
-    "sha256": "1819f507392da4cbe67507c9ad2a8ffeb77a5f0ade3bad7c439dcd8b615797e6"
+    "sha256": "178f08de871f1680e6aa88e54903816e8469f7a90d3b8592bdcd2d530277d99c"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Manager/AdsManagerImpl.cs.meta": {
     "guid": "80e2c22001537485b979a2bebb75a244"
@@ -768,7 +768,7 @@
     "guid": "ea0c4b7ef321a411bad98f0ef98d6315"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs": {
-    "sha256": "0143710510ff3d3df427ca43ac2f85b5a97c72a49414d070cb967e3f25cf4242"
+    "sha256": "4583fa996e2a6dd323222a6ede99415df98d3ec493aa60784b55155153447e04"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/Runtime/Setup/AdsKitSettings.cs.meta": {
     "guid": "37e64e32fb2cd4151be3655efff4145f"
@@ -1134,7 +1134,7 @@
     "guid": "ba035e9305ef4bf8bc0be7f1b65ee4a8"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/fork-manifest.json": {
-    "sha256": "5cc9461529c33aa346e401b3ec97b6605f8c2038da0c24d40fbb73b5fb671418"
+    "sha256": "d778700ae2e8fa0f27db68efa6e230e635d3488804a323f8d04bdee17bedf2d0"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/fork-manifest.json.meta": {
     "guid": "140cfa4bef38dc84eb4c3403653ed5cf"
@@ -1146,7 +1146,7 @@
     "guid": "913f3091589ec44bf9d7334028b21968"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/package.json": {
-    "sha256": "a2b15b4e2f9bbdd914a08baaa87d7b0a2c7f2924c072f697ad544c1ea3270fc3"
+    "sha256": "670c9669775b2214f7fff99ea4020cc414537cc62ef86e97e1a811862af4556d"
   },
   "Assets/Plugins/VoxelBusters/AdsKit/package.json.meta": {
     "guid": "8ac6fb82f098b414bb3abd84254ad204"

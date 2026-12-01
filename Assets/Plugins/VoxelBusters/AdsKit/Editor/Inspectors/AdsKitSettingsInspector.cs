@@ -211,7 +211,6 @@ namespace VoxelBusters.AdsKit.Editor
             CustomDrawProperty("m_isEnabled");
             CustomDrawProperty("m_forceTestMode");
             CustomDrawProperty("m_autoLoadRetryDelay");
-            CustomDrawProperty("m_loadTimeoutSeconds");
             CustomDrawProperty("m_userTrackingUsageDescription");
             GUILayout.Space(3f);
             EditorGUILayout.EndVertical();

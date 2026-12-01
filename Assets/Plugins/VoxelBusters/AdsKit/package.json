@@ -1,7 +1,7 @@
 {
   "name": "com.voxelbusters.ads-kit",
-  "displayName": "NebulaSoft Ads (AdsKit fork)",
-  "version": "2.3.0-nebulasoft.1",
+  "displayName": "Ads Kit",
+  "version": "2.3.0-nebulasoft.2",
   "unity": "2021.3",
   "unityRelease": "45f2",
   "description": "Ads Kit is an Unity plugin that simplifies ad integration across multiple ad networks - AdMob, AppLovin, LevelPlay. With a unified API, you can easily manage Banner, Interstitial, and Rewarded ads, reducing the complexity of handling different SDKs.",

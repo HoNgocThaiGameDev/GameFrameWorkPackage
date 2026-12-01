@@ -85,8 +85,8 @@ namespace VoxelBusters.AdsKit
 
         public void ConfigureFrameworkPlacements(IEnumerable<string> enabled, IEnumerable<string> autoLoad)
         {
-            frameworkEnabledPlacements = new HashSet<string>(enabled);
-            frameworkAutoLoadPlacements = new HashSet<string>(autoLoad);
+            frameworkEnabledPlacements = enabled == null ? null : new HashSet<string>(enabled);
+            frameworkAutoLoadPlacements = autoLoad == null ? null : new HashSet<string>(autoLoad);
         }
 
         private bool PlacementAllowed(string placement) => frameworkEnabledPlacements == null || frameworkEnabledPlacements.Contains(placement);

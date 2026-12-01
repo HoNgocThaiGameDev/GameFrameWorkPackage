@@ -25,6 +25,33 @@ namespace NebulaSoft
         [SerializeField] AdsKitConsentProviderConfig consentProvider;
 #endif
         public IReadOnlyList<PlacementMapping> Mappings => mappings;
+        public override bool RequiresCatalog => false;
+
+        public override AdPlacementDefinition[] CreateDefinitions(AdsCatalog catalog)
+        {
+#if MODULE_ADSKIT
+            var result = new List<AdPlacementDefinition>();
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            var settings = VoxelBusters.AdsKit.AdsKitSettings.Instance;
+            foreach (var meta in settings.PlacementMetaArray)
+            {
+                if (string.IsNullOrWhiteSpace(meta.Name) || !ids.Add(meta.Name)) continue;
+                result.Add(new AdPlacementDefinition(meta.Name, AdsKitProvider.GetFormat(meta.AdType), settings.IsEnabled, meta.AutoLoad));
+            }
+            // Existing gameplay IDs remain aliases. Ads Kit owns format and Auto Load.
+            foreach (var mapping in mappings ?? Array.Empty<PlacementMapping>())
+            {
+                if (mapping?.Placement == null || string.IsNullOrWhiteSpace(mapping.Placement.Id)) continue;
+                var meta = Array.Find(settings.PlacementMetaArray, item => item.Name == mapping.SdkPlacement);
+                if (meta == null || !ids.Add(mapping.Placement.Id)) continue;
+                result.Add(new AdPlacementDefinition(mapping.Placement.Id, AdsKitProvider.GetFormat(meta.AdType),
+                    settings.IsEnabled, meta.AutoLoad, mapping.Placement.ToDefinition().CooldownSeconds));
+            }
+            return result.ToArray();
+#else
+            return Array.Empty<AdPlacementDefinition>();
+#endif
+        }
 
         public override IAdsProvider CreateProvider()
         {
@@ -37,32 +64,21 @@ namespace NebulaSoft
 
         public override IEnumerable<string> ValidateProvider(AdsCatalog catalog)
         {
-            var mapped = new Dictionary<string, PlacementMapping>(StringComparer.Ordinal);
-            foreach (var mapping in mappings ?? Array.Empty<PlacementMapping>())
-            {
-                if (mapping == null || mapping.Placement == null || string.IsNullOrWhiteSpace(mapping.SdkPlacement))
-                { yield return "Ads Kit mapping is incomplete."; continue; }
-                if (string.IsNullOrWhiteSpace(mapping.Placement.Id)) continue;
-                if (mapped.ContainsKey(mapping.Placement.Id)) yield return "Duplicate Ads Kit mapping: " + mapping.Placement.Id;
-                else mapped.Add(mapping.Placement.Id, mapping);
-            }
-            foreach (var placement in catalog.Placements)
-                if (placement != null && placement.IsEnabled && !mapped.ContainsKey(placement.Id)) yield return "Ads Kit mapping is missing: " + placement.Id;
 #if MODULE_ADSKIT
-            if (consentProvider == null) yield return "Ads Kit consent provider is missing.";
             var sdkSettings = VoxelBusters.AdsKit.AdsKitSettings.Instance;
-            if (sdkSettings == null || !sdkSettings.IsEnabled) yield return "Ads Kit settings are missing or disabled.";
+            if (sdkSettings == null) yield return "Ads Kit settings are missing.";
+            else if (!sdkSettings.IsEnabled) yield break;
             else
             {
                 if (sdkSettings.AutoInitOnStart) yield return "Turn off Ads Kit Auto Init On Start; AdsModule owns initialization after consent.";
                 if (sdkSettings.LoadTimeoutSeconds <= 0) yield return "Ads load timeout must be positive.";
-                foreach (var error in ValidateNetworks(sdkSettings, mapped, catalog)) yield return error;
-                foreach (var mapping in mapped.Values)
+                var names = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var meta in sdkSettings.PlacementMetaArray)
                 {
-                    var meta = Array.Find(sdkSettings.PlacementMetaArray, item => item.Name == mapping.SdkPlacement);
-                    if (meta == null) yield return "Placement is absent from AdsKitSettings: " + mapping.SdkPlacement;
-                    else if (!AdsKitProvider.MatchesFormat(mapping.Placement.Format, meta.AdType)) yield return "Ads Kit placement format mismatch: " + mapping.SdkPlacement;
+                    if (string.IsNullOrWhiteSpace(meta.Name)) yield return "Ads Kit placement name is missing.";
+                    else if (!names.Add(meta.Name)) yield return "Duplicate Ads Kit placement: " + meta.Name;
                 }
+                foreach (var error in ValidateNetworks(sdkSettings)) yield return error;
             }
 #else
             yield return "Ads Kit SDK is not installed; no SDK was imported by this module.";
@@ -70,8 +86,7 @@ namespace NebulaSoft
         }
 
 #if MODULE_ADSKIT
-        private static IEnumerable<string> ValidateNetworks(VoxelBusters.AdsKit.AdsKitSettings settings,
-            Dictionary<string, PlacementMapping> mapped, AdsCatalog catalog)
+        private static IEnumerable<string> ValidateNetworks(VoxelBusters.AdsKit.AdsKitSettings settings)
         {
             var networks = new Dictionary<string, VoxelBusters.AdsKit.AdNetworkSettings>(StringComparer.Ordinal);
             var platform = VoxelBusters.CoreLibrary.ApplicationServices.GetActiveOrSimulationPlatform();
@@ -97,21 +112,22 @@ namespace NebulaSoft
                 }
             }
             if (networks.Count == 0) yield return "Enable at least one ads network.";
-            foreach (var placement in catalog.Placements)
+            foreach (var placement in settings.PlacementMetaArray)
             {
-                if (placement == null || !placement.IsEnabled || !mapped.TryGetValue(placement.Id, out var mapping)) continue;
-                var order = placement.Format == AdFormat.Banner ? settings.NetworkPreferenceMeta.Banner :
-                    placement.Format == AdFormat.Interstitial ? settings.NetworkPreferenceMeta.Interstitial : settings.NetworkPreferenceMeta.RewardedVideo;
+                var order = placement.AdType == VoxelBusters.AdsKit.AdType.Banner ? settings.NetworkPreferenceMeta.Banner :
+                    placement.AdType == VoxelBusters.AdsKit.AdType.Interstitial ? settings.NetworkPreferenceMeta.Interstitial :
+                    placement.AdType == VoxelBusters.AdsKit.AdType.Video ? settings.NetworkPreferenceMeta.Video :
+                    placement.AdType == VoxelBusters.AdsKit.AdType.RewardedInterstitial ? settings.NetworkPreferenceMeta.RewardedInterstitial : settings.NetworkPreferenceMeta.RewardedVideo;
                 var seen = new HashSet<string>(StringComparer.Ordinal);
                 bool found = false;
                 foreach (var id in order ?? Array.Empty<string>())
                 {
-                    if (string.IsNullOrWhiteSpace(id)) { yield return "Empty network priority: " + placement.Id; continue; }
-                    if (!seen.Add(id)) yield return "Duplicate network priority: " + placement.Id + "/" + id;
+                    if (string.IsNullOrWhiteSpace(id)) { yield return "Empty network priority: " + placement.Name; continue; }
+                    if (!seen.Add(id)) yield return "Duplicate network priority: " + placement.Name + "/" + id;
                     if (!networks.TryGetValue(id, out var network)) { yield return "Priority references a disabled or unknown network: " + id; continue; }
-                    if (Array.Exists(network.AdMetaArray ?? Array.Empty<VoxelBusters.AdsKit.AdMeta>(), meta => meta.Placement == mapping.SdkPlacement)) found = true;
+                    if (Array.Exists(network.AdMetaArray ?? Array.Empty<VoxelBusters.AdsKit.AdMeta>(), meta => meta.Placement == placement.Name)) found = true;
                 }
-                if (!found) yield return "No preferred enabled network maps placement: " + placement.Id;
+                if (!found) yield return "No preferred enabled network maps placement: " + placement.Name;
             }
         }
 #endif

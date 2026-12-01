@@ -16,7 +16,9 @@ namespace NebulaSoft
     /// <summary>Translates framework contracts to the maintained, attributed AdsKit fork.</summary>
     public sealed class AdsKitProvider : IAdsProvider, IAdLifecycleEventListener
     {
-        private readonly Dictionary<string, AdsKitProviderConfig.PlacementMapping> mappings = new Dictionary<string, AdsKitProviderConfig.PlacementMapping>(StringComparer.Ordinal);
+        private readonly Dictionary<string, string> mappings = new Dictionary<string, string>(StringComparer.Ordinal);
+        private readonly Dictionary<string, AdFormat> formats = new Dictionary<string, AdFormat>(StringComparer.Ordinal);
+        private readonly Dictionary<string, AdContentOptions> loadOptions = new Dictionary<string, AdContentOptions>(StringComparer.Ordinal);
         private readonly Dictionary<string, AdNetworkAdapter> networks = new Dictionary<string, AdNetworkAdapter>(StringComparer.Ordinal);
         private readonly AdsKitConsentProviderConfig consent;
         private readonly List<Action> detachContentHandlers = new List<Action>();
@@ -34,25 +36,30 @@ namespace NebulaSoft
         public AdsKitProvider(IEnumerable<AdsKitProviderConfig.PlacementMapping> mappings, AdsKitConsentProviderConfig consent)
         {
             this.consent = consent;
-            foreach (var mapping in mappings) this.mappings.Add(mapping.Placement.Id, mapping);
+            foreach (var meta in AdsKitSettings.Instance.PlacementMetaArray)
+            {
+                this.mappings[meta.Name] = meta.Name;
+                formats[meta.Name] = GetFormat(meta.AdType);
+            }
+            foreach (var mapping in mappings ?? Array.Empty<AdsKitProviderConfig.PlacementMapping>())
+            {
+                if (mapping?.Placement == null || string.IsNullOrWhiteSpace(mapping.Placement.Id) || !formats.ContainsKey(mapping.SdkPlacement ?? "") || this.mappings.ContainsKey(mapping.Placement.Id)) continue;
+                this.mappings.Add(mapping.Placement.Id, mapping.SdkPlacement);
+                formats[mapping.Placement.Id] = formats[mapping.SdkPlacement];
+            }
         }
+
+        private IConsentFormProvider CreateConsentProvider() => consent != null ? consent.CreateProvider() : new FrameworkConsentFormProvider();
 
         public async Task<bool> InitializeAsync(CancellationToken cancellation)
         {
             if (disposed || cancellation.IsCancellationRequested) return false;
             if (!registered) { SdkAds.RegisterListener(this); registered = true; }
-            var enabled = new List<string>();
-            var autoLoad = new List<string>();
-            foreach (var mapping in mappings.Values)
-            {
-                var definition = mapping.Placement.ToDefinition();
-                enabled.Add(mapping.SdkPlacement);
-                if (definition.Enabled && definition.Preload) autoLoad.Add(mapping.SdkPlacement);
-            }
-            SdkAds.ConfigureFrameworkPlacements(enabled, autoLoad);
+            // Use the original settings for initial loads, reloads and retries, including banners.
+            SdkAds.ConfigureFrameworkPlacements(null, null);
             if (SdkAds.IsInitialised)
             {
-                if (consent.CreateProvider() is FrameworkConsentFormProvider bridge)
+                if (CreateConsentProvider() is FrameworkConsentFormProvider bridge)
                     SdkAds.ApplyFrameworkPrivacy(bridge.CreateConfiguration());
                 CacheNetwork(SdkAds.AdMob); CacheNetwork(SdkAds.AppLovin); CacheNetwork(SdkAds.LevelPlay);
                 return true;
@@ -61,7 +68,7 @@ namespace NebulaSoft
             initialization = completion;
             using (cancellation.Register(() => completion.TrySetCanceled()))
             {
-                var operation = SdkAds.Initialise(consent.CreateProvider());
+                var operation = SdkAds.Initialise(CreateConsentProvider());
                 if (operation == null) return false;
                 operation.OnComplete += completed =>
                 {
@@ -86,12 +93,12 @@ namespace NebulaSoft
         {
             if (disposed || !SdkAds.IsInitialised) return;
             HideBanner(true);
-            var configuration = consent.CreateProvider() is FrameworkConsentFormProvider bridge
+            var configuration = CreateConsentProvider() is FrameworkConsentFormProvider bridge
                 ? bridge.CreateConfiguration()
                 : new ApplicationPrivacyConfiguration(VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: allowed);
             SdkAds.ApplyFrameworkPrivacy(configuration);
         }
-        private string Resolve(AdPlacementDefinition placement) => mappings[placement.Id].SdkPlacement;
+        private string Resolve(AdPlacementDefinition placement) => mappings[placement.Id];
 
         public AdState GetState(AdPlacementDefinition placement)
         {
@@ -106,7 +113,18 @@ namespace NebulaSoft
             }
         }
 
-        public void Load(AdPlacementDefinition placement) => SdkAds.LoadAd(Resolve(placement));
+        internal void SetLoadOptions(string placement, AdContentOptions options)
+        {
+            if (options == null) loadOptions.Remove(placement);
+            else loadOptions[placement] = options;
+        }
+
+        public void Load(AdPlacementDefinition placement)
+        {
+            loadOptions.TryGetValue(placement.Id, out var options);
+            loadOptions.Remove(placement.Id);
+            SdkAds.LoadAd(Resolve(placement), options);
+        }
 
         public void Show(AdRequest request)
         {
@@ -231,8 +249,8 @@ namespace NebulaSoft
         }
         private void BroadcastLoad(string sdkPlacement, AdEventKind kind, string network, string error)
         {
-            foreach (var mapping in mappings.Values)
-                if (mapping.SdkPlacement == sdkPlacement) AdEvent?.Invoke(new AdEvent(Guid.Empty, mapping.Placement.Id, mapping.Placement.Format, kind, network ?? Id, error));
+            foreach (var mapping in mappings)
+                if (mapping.Value == sdkPlacement) AdEvent?.Invoke(new AdEvent(Guid.Empty, mapping.Key, formats[mapping.Key], kind, network ?? Id, error));
         }
         public void OnShowAdStart(string placement)
         {
@@ -262,10 +280,20 @@ namespace NebulaSoft
         }
         public void OnAdPaid(string placement, AdTransaction transaction) { }
 
-        public static bool MatchesFormat(AdFormat format, SdkAdType sdkType) =>
-            format == AdFormat.Banner && sdkType == SdkAdType.Banner ||
-            format == AdFormat.Interstitial && sdkType == SdkAdType.Interstitial ||
-            format == AdFormat.Rewarded && sdkType == SdkAdType.RewardedVideo;
+        public static bool MatchesFormat(AdFormat format, SdkAdType sdkType) => format == GetFormat(sdkType);
+
+        public static AdFormat GetFormat(SdkAdType sdkType)
+        {
+            switch (sdkType)
+            {
+                case SdkAdType.Banner: return AdFormat.Banner;
+                case SdkAdType.Interstitial:
+                case SdkAdType.Video: return AdFormat.Interstitial;
+                case SdkAdType.RewardedVideo:
+                case SdkAdType.RewardedInterstitial: return AdFormat.Rewarded;
+                default: throw new ArgumentOutOfRangeException(nameof(sdkType));
+            }
+        }
 
         public void Dispose()
         {

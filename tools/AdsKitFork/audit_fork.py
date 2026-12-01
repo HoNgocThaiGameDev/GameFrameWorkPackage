@@ -67,6 +67,14 @@ def main():
     native = ROOT / "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml"
     assert "mediation-sdk:9.3.0" in native.read_text(encoding="utf8"), "Native LevelPlay SDK pin is missing"
     print("PASS: attribution, package version, and installed SDK pins.")
+    upstream = json.loads((FORK / "upstream-files.json").read_text(encoding="utf8"))
+    ui_files = {name: digest for name, digest in upstream.items()
+                if name.startswith("AdsKit/Editor/Inspectors/") or name in {
+                    "AdsKit/Editor/AdsKitMenuManager.cs", "AdsKit/Editor/AdsKitSettingsEditorUtility.cs"}}
+    for name, digest in ui_files.items():
+        raw = (ROOT / "Assets/Plugins/VoxelBusters" / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == digest, f"Original Ads Kit authoring UI changed: {name}"
+    print(f"PASS: {len(ui_files)} original Ads Kit inspector/drawer/menu entry files match upstream 2.3.0.")
     if args.export:
         destination = args.export.resolve()
         destination.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 # Ads module
 
-Module API version: **1.1.0**. Current implementation is **NebulaSoft fork 2.3.0-nebulasoft.1**; see [fork ownership, migration and verification](ads-fork.md). The following installation history describes the original upstream baseline.
+Module API version: **1.2.0**. Current implementation is **NebulaSoft fork 2.3.0-nebulasoft.2**; see [fork ownership, migration and verification](ads-fork.md). The following installation history describes the original upstream baseline.
 
  Implemented in the original GameFrameWorkPackage, using its existing InitModule system without a DI container. **Ads Kit 2.3.0** and **Google Mobile Ads 11.0.0** are installed, with **EDM4U 1.2.187** and the bundled AdMob adapter. The selected provider is Ads Kit in forced test mode, using Google's test app/ad-unit IDs.
 
@@ -27,21 +27,23 @@ Assets are under `Assets/Project Files/Data/Monetization/Ads` (placements in `Pl
 | Asset | Role | Current setting |
 | --- | --- | --- |
 | AdsModuleSettings | Provider, catalog, defaults | Enabled, Ads Kit |
-| AdsCatalog | Placement list | Three placements |
+| AdsCatalog | Placement list for catalog providers (e.g. Dummy) | Optional for AdsKit |
 | ADP_MenuBanner | `menu_banner`, Banner | Enabled |
-| ADP_LevelTransition | `level_transition`, Interstitial | Disabled |
-| ADP_Rewarded | `rewarded`, Rewarded | Disabled |
+| ADP_LevelTransition | Legacy `level_transition` gameplay reference | Enable/preload read from AdsKit |
+| ADP_Rewarded | Legacy `rewarded` gameplay reference | Enable/preload read from AdsKit |
 | DummyAdsProvider | Editor UI provider configuration | Bottom banner |
-| AdsKitProvider | Framework-to-SDK placement mapping | All three placements |
+| AdsKitProvider | Uses original settings; optional old gameplay aliases | No mappings required |
 | AdsKitAdMobConsent | Consent provider factory | Consumes the framework startup CMP result |
 
-The initial format selection preserves the existing framework configuration. To exercise fullscreen ads, enable the corresponding placement. Each placement has a stable ID, format, enabled flag, preload flag, and cooldown. Reference placement assets from gameplay/UI instead of duplicating SDK IDs in scripts. Add assets through **Create → NebulaSoft → Ads** and include them in the catalog. Validation rejects missing/duplicate IDs, wrong default formats, and invalid provider mappings.
+For AdsKit, configure ads in **Window → Voxel Busters → Ads Kit → Open Settings** using the original inspector. Add/remove placements, select formats, toggle Auto Load, assign Banner Ad Options, enable networks and set their platform IDs/preferences there. Runtime definitions and no-code placement lookup use those settings directly; do not create another catalog or mapping for each new placement. Existing gameplay placement references/aliases still work. The legacy default format reference is retained when present; otherwise the first original placement of that format is used.
 
-Vendor settings live at `Assets/Resources/AdsKitSettings.asset`, banner options at `Assets/Resources/DefaultBannerAdOptions.asset`, and Google settings at `Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset`. Open them through **Window → Voxel Busters → Ads Kit → Open Settings**. Auto Init On Start is off; the module owns initialization. Serialized SDK auto-load stays off; enabled module placements control initial preload and the fork mirrors catalog flags for subsequent reload/retry. Dummy remains available by selecting its provider asset.
+Catalog providers such as Dummy still use AdPlacement assets with stable ID, format, enabled, preload and cooldown, included in an AdsCatalog.
+
+Vendor settings live at `Assets/Resources/AdsKitSettings.asset`, banner options at `Assets/Resources/DefaultBannerAdOptions.asset`, and Google settings at `Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset`. Open them through **Window → Voxel Busters → Ads Kit → Open Settings**. Auto Init On Start is off; the module owns initialization. Original Auto Load flags control initial loading (including banners) and subsequent reload/retry; the currently saved flags are off. Legacy Load Ads On Start is ignored for AdsKit; banners are shown by explicit gameplay/no-code actions. A separate consent config asset is optional: the provider uses the framework CMP bridge by default. Dummy remains available by selecting its provider asset.
 
 For Editor ad simulation, use an Android or iOS build target: Ads Kit selects platform-specific unit IDs from the active target. Android is configured in this project. Force Test Mode stays on until a new game's own app/ad-unit IDs are supplied and native behavior is verified. Both platform app IDs and all three unit IDs currently belong to Google's test inventory.
 
-Project Init Settings and the legacy Monetization Settings Ads subasset point to the same AdsModuleSettings. Legacy banner/interstitial/rewarded provider dropdowns are ignored when the module settings are linked. Existing compatibility loading presentation, first-launch delays, remote flags, and reward icon stay in AdsSettings.
+Project Init Settings and the legacy Monetization Settings Ads subasset point to the same AdsModuleSettings. Legacy banner/interstitial/rewarded provider dropdowns are ignored when the module settings are linked. Their inspectors now show the original Ads Kit inspector first, with framework integration fields collapsed underneath. Existing compatibility loading presentation, first-launch delays, remote flags, and reward icon stay in that advanced section.
 
 ## Gameplay API
 
@@ -71,7 +73,7 @@ public sealed class ContinuePresenter
 
 Only grant the gameplay reward when `RewardGranted` is true. Closing a rewarded ad without a reward never succeeds. Reward events and completion callbacks are deduplicated by request ID; old content callbacks cannot reward a newer request. Fullscreen formats share one lock. `Busy`, `NotReady`, `Disabled`, `Cancelled`, `Failed`, and `Disposed` are explicit results, not successful ad completions. Cancellation stops the caller's wait, but the lock remains until the native ad closes; cancellation cannot dismiss the SDK's ad.
 
-Cooldown/preload in AdPlacement apply to the service API. Legacy AdsManager calls also retain their existing first-launch/interstitial delays and remote flags. A new game's placement eligibility rules belong in its presenter or policy layer rather than in a provider.
+AdPlacement enabled/preload fields apply to catalog providers; AdsKit reads the original settings. Optional gameplay aliases preserve their cooldown when they use a separate SDK placement name. Legacy AdsManager calls also retain their existing first-launch/interstitial delays and remote flags. A new game's placement eligibility rules belong in its presenter or policy layer rather than in a provider.
 
 Existing `AdsManager.ShowRewardBasedVideo`, interstitial calls, events and banner methods delegate to the service. `GetAdProvider` was removed in 1.9.0 (it always returned null); direct legacy native-handler access has been retired. Old AppLovin/LevelPlay/Dummy handlers were removed. Provider-specific diagnostics should use SDK tooling, outside gameplay.
 
@@ -96,7 +98,7 @@ When separately adding Ads Kit:
 5. The maintained fork targets Ads Kit 2.3.0 states and added fork lifecycle APIs. Older upstream SDKs and NEBULASOFT_ADSKIT_LEGACY_STATES are not supported by this version.
 6. Verify native consent, all three formats, reward/cancel/failure callbacks, orientation, banner geometry and No Ads on devices.
 
-Updating the SDK should require changing this adapter/configuration translation only. Gameplay references `IAdsService` and AdPlacement assets; network selection comes from initialized SDK adapters, with no hardcoded network-name switch. Vendor files are not patched. To use another SDK, implement `IAdsProvider` and an `AdsProviderConfig` factory, then select the new configuration asset. Preserve request IDs when emitting reward/close events and release native subscriptions in Dispose.
+Updating the SDK should require changing this adapter/configuration translation only. Gameplay references `IAdsService` and AdPlacement assets; network selection comes from initialized SDK adapters, with no hardcoded network-name switch. The maintained fork patches runtime behavior while retaining the original settings UI. To use another SDK, implement `IAdsProvider` and an `AdsProviderConfig` factory, then select the new configuration asset. Preserve request IDs when emitting reward/close events and release native subscriptions in Dispose.
 
 ## Add an ads SDK in its own assembly
 

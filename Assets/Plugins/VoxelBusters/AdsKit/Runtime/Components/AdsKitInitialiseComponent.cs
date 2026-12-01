@@ -5,7 +5,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("NebulaSoft/Ads/Initialise")]
+    [AddComponentMenu("Voxel Busters/Ads Kit/Initialise")]
     [DisallowMultipleComponent]
     public class AdsKitInitialiseComponent : ActionTriggerComponent
     {

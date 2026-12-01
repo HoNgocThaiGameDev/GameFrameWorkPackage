@@ -1,5 +1,5 @@
 {
-  "forkVersion": "2.3.0-nebulasoft.1",
+  "forkVersion": "2.3.0-nebulasoft.2",
   "upstreamVersion": "2.3.0",
   "upstreamRepository": "https://github.com/voxelbusters/ads-kit",
   "upstreamCommit": "f5c8e81ed8f94b6cf6af915009ad4eb79210c1cd",
@@ -61,13 +61,14 @@
   "nativeVerification": "Pending Android/iOS device execution and iOS archive; Editor simulation is not ad-delivery evidence",
   "verification": {
     "editorTests": {
-      "total": 129,
-      "passed": 129,
+      "total": 137,
+      "passed": 137,
       "failed": 0
     },
     "playerBuilds": "Not run at user request",
     "deviceDelivery": "Not verified",
     "iosExportArchive": "Not verified",
-    "freshProjectImport": "Not verified"
+    "freshProjectImport": "Not verified",
+    "originalAuthoringUi": "Original 2.3.0 inspector/drawer/menu entry hashes match; General and Services inspected in Unity"
   }
 }

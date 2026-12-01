@@ -5,7 +5,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("NebulaSoft/Ads/Load Ad")]
+    [AddComponentMenu("Voxel Busters/Ads Kit/Load Ad")]
     [DisallowMultipleComponent]
     public class AdsKitLoadAdComponent : ActionTriggerComponent
     {
@@ -53,7 +53,7 @@ namespace VoxelBusters.AdsKit
         {
             if (AdsComponentBridge.Current != null)
             {
-                AdsComponentBridge.Current.Load(m_placement, error => { if (!this) return; if (error == null) m_onLoad?.Invoke(m_placement); else SendErrorEvent(error); });
+                AdsComponentBridge.Current.Load(m_placement, error => { if (!this) return; if (error == null) m_onLoad?.Invoke(m_placement); else SendErrorEvent(error); }, m_adContentOptionsAsset?.GetRawData());
                 IsDone = true;
                 return;
             }

@@ -14,22 +14,38 @@ namespace NebulaSoft
     {
         private readonly List<Action> subscriptions = new List<Action>();
         private readonly List<Action> bannerClosures = new List<Action>();
-        private AdsModuleSettings settings;
+        private AdsKitProvider provider;
+        private readonly Dictionary<string, SdkType> rewardTypes = new Dictionary<string, SdkType>();
+        private AdPlacementDefinition[] placements = Array.Empty<AdPlacementDefinition>();
         private Func<IAdsService> getService = () => FrameworkAds.Service;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Register() => AdsComponentBridge.Current = new FrameworkAdsComponentBridge();
+        private static void Reset() => AdsComponentBridge.Current = null;
 
-        public void Configure(AdsModuleSettings configuration, Func<IAdsService> service)
-        { settings = configuration; getService = service; }
+        public void Configure(AdsModuleSettings configuration, Func<IAdsService> service, AdsKitProvider adsKit = null)
+        {
+            provider = adsKit; placements = configuration.CreateDefinitions(); getService = service;
+            rewardTypes.Clear();
+            if (configuration.Provider is AdsKitProviderConfig kit)
+            {
+                foreach (var meta in AdsKitSettings.Instance.PlacementMetaArray) rewardTypes[meta.Name] = meta.AdType;
+                foreach (var mapping in kit.Mappings)
+                    if (mapping?.Placement != null && !string.IsNullOrWhiteSpace(mapping.Placement.Id) &&
+                        !rewardTypes.ContainsKey(mapping.Placement.Id) && rewardTypes.TryGetValue(mapping.SdkPlacement ?? "", out var type))
+                        rewardTypes[mapping.Placement.Id] = type;
+            }
+        }
 
         public void Dispose()
         {
             foreach (var unsubscribe in subscriptions.ToArray()) unsubscribe();
             subscriptions.Clear();
             bannerClosures.Clear();
-            settings = null;
+            provider = null;
+            rewardTypes.Clear();
+            placements = Array.Empty<AdPlacementDefinition>();
             getService = () => null;
+            if (ReferenceEquals(AdsComponentBridge.Current, this)) AdsComponentBridge.Current = null;
         }
 
         public void CloseBanners()
@@ -37,24 +53,22 @@ namespace NebulaSoft
             foreach (var close in bannerClosures.ToArray()) close();
         }
 
-        private AdPlacement FindPlacement(string id)
+        private AdPlacementDefinition FindPlacement(string id)
         {
-            if (settings == null || settings.Catalog == null) return null;
-            foreach (var placement in settings.Catalog.Placements)
-                if (placement != null && placement.Id == id) return placement;
-            if (settings.Provider is AdsKitProviderConfig kit)
-                foreach (var mapping in kit.Mappings)
-                    if (mapping.SdkPlacement == id) return mapping.Placement;
+            foreach (var placement in placements)
+                if (placement.Id == id) return placement;
             return null;
         }
 
-        public void Initialise(Action<Error> completed)
+        public async void Initialise(Action<Error> completed)
         {
             var service = getService();
-            completed?.Invoke(service?.Status == AdsStatus.Ready ? null : new Error("Wait for framework bootstrap and startup consent before using ads components."));
+            if (service == null) { completed?.Invoke(new Error("Wait for framework bootstrap and startup consent before using ads components.")); return; }
+            try { completed?.Invoke(await service.InitializeAsync() ? null : new Error("Ads initialization is unavailable. Resolve startup consent first.")); }
+            catch (Exception exception) { completed?.Invoke(new Error(exception.Message)); }
         }
 
-        public void Load(string id, Action<Error> completed)
+        public void Load(string id, Action<Error> completed, AdContentOptions options = null)
         {
             var service = getService();
             var placement = FindPlacement(id);
@@ -71,7 +85,12 @@ namespace NebulaSoft
             };
             service.AdEvent += handler;
             subscriptions.Add(detach);
-            if (!service.Load(placement.Id)) { detach(); completed?.Invoke(new Error("Load was rejected by framework policy.")); }
+            provider?.SetLoadOptions(placement.Id, options);
+            try
+            {
+                if (!service.Load(placement.Id)) { detach(); completed?.Invoke(new Error("Load was rejected by framework policy.")); }
+            }
+            finally { provider?.SetLoadOptions(placement.Id, null); }
         }
 
         public async void Show(string id, Action started, Action clicked, Action<AdReward> rewarded, Action finished, Action<Error> failed)
@@ -94,7 +113,8 @@ namespace NebulaSoft
                 if (value.Kind == AdEventKind.Started) started?.Invoke();
                 else if (value.Kind == AdEventKind.Clicked) clicked?.Invoke();
                 else if (value.Kind == AdEventKind.RewardGranted)
-                    rewarded?.Invoke(new AdReward(null, SdkType.RewardedVideo, id, value.ProviderId, value.RewardAmount ?? -1, value.RewardType));
+                    rewarded?.Invoke(new AdReward(null, rewardTypes.TryGetValue(id, out var type) ? type : SdkType.RewardedVideo,
+                        id, value.ProviderId, value.RewardAmount ?? -1, value.RewardType));
                 else if (placement.Format == AdFormat.Banner && (value.Kind == AdEventKind.Closed || value.Kind == AdEventKind.ShowFailed))
                 {
                     detach();

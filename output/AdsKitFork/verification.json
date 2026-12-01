@@ -2,8 +2,8 @@
   "date": "2026-12-01",
   "unity": "6000.6.8f1",
   "target": "Android (Editor)",
-  "total": 129,
-  "passed": 129,
+  "total": 137,
+  "passed": 137,
   "failed": 0,
   "skipped": 0,
   "result": "Passed",
@@ -49,6 +49,10 @@
       "result": "Passed"
     },
     {
+      "name": "NebulaSoft.Tests.AdsForkRoutingTests.NoCode_BannerOptionsReachSdkWithoutCatalogOrMappings",
+      "result": "Passed"
+    },
+    {
       "name": "NebulaSoft.Tests.AdsForkRoutingTests.PermissionToRequest_DoesNotGrantPersonalizationOrDetermineAge",
       "result": "Passed"
     },
@@ -78,6 +82,34 @@
     },
     {
       "name": "NebulaSoft.Tests.AdsForkSdkPlayModeTests.Max_EditorLoadsAndShowsThroughFramework",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.DisabledInOriginalSettings_DisablesAllFrameworkPlacements",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.LegacyAlias_KeepsGameplayIdButUsesOriginalFormatAndAutoLoad",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.NoCode_NewPlacementWorksWithoutCatalogOrMapping",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.OriginalExtendedFormats_KeepTheirNativeSettings(Video,Interstitial)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.OriginalExtendedFormats_KeepTheirNativeSettings(RewardedInterstitial,Rewarded)",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.OriginalSettings_ValidateWithoutCatalogMappingsOrConsentAsset",
+      "result": "Passed"
+    },
+    {
+      "name": "NebulaSoft.Tests.AdsKitAuthoringTests.PlacementAndAutoLoadEdits_AreUsedWithoutCreatingFrameworkAssets",
       "result": "Passed"
     },
     {
@@ -539,5 +571,12 @@
     "LevelPlay banner/interstitial/rewarded including close-before-reward"
   ],
   "standaloneModuleAudit": "Existing harness cannot compile: IIAPStore source omitted; actual Unity IAP suite passes",
-  "freshProjectImport": "Not exercised in a separate Unity project"
+  "freshProjectImport": "Not exercised in a separate Unity project",
+  "originalAuthoringUi": {
+    "source": "7 inspector/drawer/menu entry hashes match AdsKit 2.3.0",
+    "visual": "General and Services inspected in the live Unity Project Settings window",
+    "forkVersionMarker": "Retained intentionally",
+    "regressions": 8
+  },
+  "testJob": "7665781ab0384bef9ad5442cb8c596dc"
 }

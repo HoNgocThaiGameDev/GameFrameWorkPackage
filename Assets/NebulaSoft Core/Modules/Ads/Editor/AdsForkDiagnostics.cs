@@ -14,13 +14,13 @@ namespace NebulaSoft.Ads.EditorTools
         private AdsModuleSettings settings;
         private Vector2 scroll;
 
-        [MenuItem("Window/NebulaSoft/Ads/Diagnostics")]
-        private static void Open() => GetWindow<AdsForkDiagnostics>("NebulaSoft Ads");
+        [MenuItem("Window/NebulaSoft/Ads/Advanced/Diagnostics")]
+        private static void Open() => GetWindow<AdsForkDiagnostics>("Ads Diagnostics");
 
         private void OnGUI()
         {
             EditorGUILayout.LabelField("NebulaSoft Ads — based on AdsKit", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Fork 2.3.0-nebulasoft.1 · MIT attribution retained");
+            EditorGUILayout.LabelField("Fork 2.3.0-nebulasoft.2 · MIT attribution retained");
             EditorGUILayout.LabelField("SDK baseline: GMA 11.0.0 / MAX 8.6.2 / LevelPlay 9.3.0");
             EditorGUILayout.LabelField("Target", EditorUserBuildSettings.activeBuildTarget.ToString());
             settings = (AdsModuleSettings)EditorGUILayout.ObjectField("Module Settings", settings, typeof(AdsModuleSettings), false);
@@ -32,10 +32,9 @@ namespace NebulaSoft.Ads.EditorTools
                 var errors = settings.ValidateSettings();
                 if (errors.Count == 0) EditorGUILayout.HelpBox("Configuration validation passed. Native delivery and geometry still require device checks.", MessageType.Info);
                 foreach (var error in errors) EditorGUILayout.HelpBox(error, MessageType.Error);
-                if (settings.Catalog != null)
-                    foreach (var placement in settings.Catalog.Placements)
-                        if (placement != null)
-                            EditorGUILayout.LabelField(placement.Id, placement.Format + " · " + (placement.IsEnabled ? "Enabled" : "Disabled") +
+                if (settings.Provider != null)
+                    foreach (var placement in settings.CreateDefinitions())
+                            EditorGUILayout.LabelField(placement.Id, placement.Format + " · " + (placement.Enabled ? "Enabled" : "Disabled") +
                                 " · " + (AdsManager.Service?.GetState(placement.Id).ToString() ?? "Not running"));
                 EditorGUILayout.EndScrollView();
             }

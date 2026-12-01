@@ -7,7 +7,7 @@ namespace VoxelBusters.AdsKit
     public interface IAdsComponentBridge
     {
         void Initialise(Action<Error> completed);
-        void Load(string placement, Action<Error> completed);
+        void Load(string placement, Action<Error> completed, AdContentOptions options = null);
         void Show(string placement, Action started, Action clicked, Action<AdReward> rewarded, Action finished, Action<Error> failed);
         void Hide(string placement, bool destroy, Action<Error> completed);
     }

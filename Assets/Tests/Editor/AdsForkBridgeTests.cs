@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using NebulaSoft.Ads;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 using VoxelBusters.CoreLibrary;
 using Assert = NUnit.Framework.Assert;
 
@@ -126,6 +127,150 @@ namespace NebulaSoft.Tests
             public void Reward() => Emit(AdEventKind.RewardGranted);
             public void Close() => Emit(AdEventKind.Closed);
             private void Emit(AdEventKind kind) => AdEvent?.Invoke(new AdEvent(request.Id, request.Placement.Id, request.Placement.Format, kind, Id, null, 7, "coins"));
+        }
+    }
+}
+#endif
+
+#if MODULE_ADSKIT
+namespace NebulaSoft.Tests
+{
+    public sealed class AdsKitAuthoringTests
+    {
+        private VoxelBusters.AdsKit.AdsKitSettings previous, sdk;
+        private AdsKitProviderConfig provider;
+        private AdsModuleSettings module;
+        private AdPlacement alias;
+        private static readonly System.Reflection.FieldInfo SharedSettings = typeof(VoxelBusters.AdsKit.AdsKitSettings)
+            .GetField("s_sharedInstance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+
+        [SetUp]
+        public void SetUp()
+        {
+            previous = VoxelBusters.AdsKit.AdsKitSettings.Instance;
+            sdk = UnityEngine.Object.Instantiate(previous);
+            SharedSettings.SetValue(null, sdk);
+            provider = ScriptableObject.CreateInstance<AdsKitProviderConfig>();
+            module = ScriptableObject.CreateInstance<AdsModuleSettings>();
+            Set(module, "provider", provider);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            SharedSettings.SetValue(null, previous);
+            UnityEngine.Object.DestroyImmediate(module);
+            UnityEngine.Object.DestroyImmediate(provider);
+            UnityEngine.Object.DestroyImmediate(sdk);
+            if (alias) UnityEngine.Object.DestroyImmediate(alias);
+        }
+
+        [Test]
+        public void OriginalSettings_ValidateWithoutCatalogMappingsOrConsentAsset()
+        {
+            Assert.That(module.Catalog, Is.Null);
+            Assert.That(provider.Mappings, Is.Empty);
+            Assert.That(module.ValidateSettings(), Is.Empty);
+            Assert.That(module.CreateDefinitions().Select(p => p.Id),
+                Is.EquivalentTo(sdk.PlacementMetaArray.Select(p => p.Name)));
+        }
+
+        [Test]
+        public void PlacementAndAutoLoadEdits_AreUsedWithoutCreatingFrameworkAssets()
+        {
+            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("new_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, false));
+            Assert.That(module.CreateDefinitions().Single().Preload, Is.False);
+            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("new_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, true));
+            var definition = module.CreateDefinitions().Single();
+            Assert.That(definition.Id, Is.EqualTo("new_reward"));
+            Assert.That(definition.Format, Is.EqualTo(AdFormat.Rewarded));
+            Assert.That(definition.Preload, Is.True);
+            Assert.That(module.GetDefaultPlacementId(AdFormat.Rewarded), Is.EqualTo("new_reward"));
+        }
+
+        [Test]
+        public void LegacyAlias_KeepsGameplayIdButUsesOriginalFormatAndAutoLoad()
+        {
+            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("native_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, true));
+            alias = ScriptableObject.CreateInstance<AdPlacement>();
+            Set(alias, "id", "old_gameplay_id");
+            Set(alias, "format", AdFormat.Interstitial);
+            Set(alias, "isEnabled", false);
+            Set(alias, "preload", false);
+            var serialized = new SerializedObject(provider);
+            var mappings = serialized.FindProperty("mappings");
+            mappings.arraySize = 1;
+            mappings.GetArrayElementAtIndex(0).FindPropertyRelative("placement").objectReferenceValue = alias;
+            mappings.GetArrayElementAtIndex(0).FindPropertyRelative("sdkPlacement").stringValue = "native_reward";
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var definitions = module.CreateDefinitions();
+            Assert.That(definitions.Length, Is.EqualTo(2));
+            var definition = definitions.Single(p => p.Id == alias.Id);
+            Assert.That(definition.Enabled && definition.Preload, Is.True);
+            Assert.That(definition.Format, Is.EqualTo(AdFormat.Rewarded));
+            SetPlacements();
+            Assert.That(module.CreateDefinitions(), Is.Empty, "Removing a placement in Ads Kit must remove its stale alias too.");
+        }
+
+        [TestCase(VoxelBusters.AdsKit.AdType.Video, AdFormat.Interstitial)]
+        [TestCase(VoxelBusters.AdsKit.AdType.RewardedInterstitial, AdFormat.Rewarded)]
+        public void OriginalExtendedFormats_KeepTheirNativeSettings(VoxelBusters.AdsKit.AdType type, AdFormat format)
+        {
+            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("extended", type, false));
+            Assert.That(module.CreateDefinitions().Single().Format, Is.EqualTo(format));
+            using (var runtime = provider.CreateProvider()) Assert.That(runtime.Id, Is.EqualTo("AdsKit"));
+            Assert.That(sdk.PlacementMetaArray.Single().AdType, Is.EqualTo(type));
+        }
+
+        [Test]
+        public void DisabledInOriginalSettings_DisablesAllFrameworkPlacements()
+        {
+            Set(sdk, "m_isEnabled", false);
+            Assert.That(module.CreateDefinitions().All(p => !p.Enabled), Is.True);
+            Assert.That(module.ValidateSettings(), Is.Empty);
+        }
+
+        [Test]
+        public void NoCode_NewPlacementWorksWithoutCatalogOrMapping()
+        {
+            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("new_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, false));
+            var backend = new AuthoringProvider();
+            using (var service = new AdsService(backend, module.CreateDefinitions(), () => 0))
+            {
+                service.SetConsentAllowed(true);
+                Assert.That(service.InitializeAsync().Result, Is.True);
+                var bridge = new FrameworkAdsComponentBridge();
+                bridge.Configure(module, () => service);
+                int starts = 0;
+                bridge.Show("new_reward", () => starts++, null, null, null, error => Assert.Fail(error.Description));
+                Assert.That(starts, Is.EqualTo(1));
+                Assert.That(backend.Placement, Is.EqualTo("new_reward"));
+                bridge.Dispose();
+            }
+        }
+
+        private void SetPlacements(params VoxelBusters.AdsKit.AdPlacementMeta[] placements) => Set(sdk, "m_placementMetaArray", placements);
+        private static void Set(object target, string field, object value) => target.GetType()
+            .GetField(field, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(target, value);
+
+        private sealed class AuthoringProvider : IAdsProvider
+        {
+            public string Placement;
+            public string Id => "AuthoringTest";
+            public event Action<AdEvent> AdEvent;
+            public event Action<BannerInfo> BannerChanged { add { } remove { } }
+            public Task<bool> InitializeAsync(CancellationToken cancellation) => Task.FromResult(true);
+            public AdState GetState(AdPlacementDefinition placement) => AdState.Ready;
+            public void Load(AdPlacementDefinition placement) { }
+            public void Show(AdRequest request)
+            {
+                Placement = request.Placement.Id;
+                AdEvent?.Invoke(new AdEvent(request.Id, Placement, request.Placement.Format, AdEventKind.Started, Id));
+            }
+            public void ShowBanner(AdRequest request) { }
+            public void HideBanner(bool destroy) { }
+            public void Tick() { }
+            public void Dispose() { }
         }
     }
 }

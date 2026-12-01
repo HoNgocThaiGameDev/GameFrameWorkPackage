@@ -7,6 +7,8 @@ namespace NebulaSoft.Ads
     public abstract class AdsProviderConfig : ScriptableObject
     {
         public abstract IAdsProvider CreateProvider();
+        public virtual bool RequiresCatalog => true;
+        public virtual AdPlacementDefinition[] CreateDefinitions(AdsCatalog catalog) => catalog.CreateDefinitions();
         public virtual IEnumerable<string> ValidateProvider(AdsCatalog catalog) { yield break; }
     }
 }

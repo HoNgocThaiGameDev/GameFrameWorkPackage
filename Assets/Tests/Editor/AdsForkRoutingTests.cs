@@ -72,6 +72,55 @@ namespace NebulaSoft.Tests
             target.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
 
         [Test]
+        public void NoCode_BannerOptionsReachSdkWithoutCatalogOrMappings()
+        {
+            var sharedSettings = typeof(AdsKitSettings).GetField("s_sharedInstance", BindingFlags.NonPublic | BindingFlags.Static);
+            var sharedManager = typeof(VoxelBusters.AdsKit.AdsManager).GetProperty("SharedInstance", BindingFlags.NonPublic | BindingFlags.Static);
+            var oldSettings = sharedSettings.GetValue(null);
+            var oldManager = sharedManager.GetValue(null);
+            var oldConsent = ConsentData.IsConsentGiven;
+            var oldConsentProvider = ConsentData.Provider;
+            var providerConfig = ScriptableObject.CreateInstance<AdsKitProviderConfig>();
+            var module = ScriptableObject.CreateInstance<AdsModuleSettings>();
+            var meta = new[] { new AdPlacementMeta("test", VoxelBusters.AdsKit.AdType.Banner, false) };
+            Set(settings, "m_placementMetaArray", meta);
+            Set(settings, "m_isEnabled", true);
+            Set(manager, "m_placementMetaArray", meta);
+            Set(manager, "m_networkPreferenceMap", new Dictionary<VoxelBusters.AdsKit.AdType, AdNetworkAdapter[]>
+                { [VoxelBusters.AdsKit.AdType.Banner] = new AdNetworkAdapter[] { first, second } });
+            Set(module, "provider", providerConfig);
+            try
+            {
+                sharedSettings.SetValue(null, settings);
+                sharedManager.SetValue(null, manager);
+                ConsentData.SetProvider(new ConsentNotRequiredProvider());
+                ConsentData.SetConsentGiven(true);
+                var provider = (AdsKitProvider)providerConfig.CreateProvider();
+                using (var service = new AdsService(provider, module.CreateDefinitions(), () => now))
+                {
+                    service.SetConsentAllowed(true);
+                    Assert.That(service.InitializeAsync().Result, Is.True);
+                    var bridge = new FrameworkAdsComponentBridge();
+                    bridge.Configure(module, () => service, provider);
+                    var options = new BannerAdOptions(AdPosition.Create(AdPositionPreset.TopCenter), AdSize.Banner());
+                    bridge.Load("test", _ => { }, options);
+                    Assert.That(first.Loads, Is.EqualTo(1));
+                    Assert.That(first.LastOptions, Is.SameAs(options));
+                    bridge.Dispose();
+                }
+            }
+            finally
+            {
+                sharedSettings.SetValue(null, oldSettings);
+                sharedManager.SetValue(null, oldManager);
+                ConsentData.SetProvider(oldConsentProvider);
+                ConsentData.SetConsentGiven(oldConsent);
+                UnityEngine.Object.DestroyImmediate(module);
+                UnityEngine.Object.DestroyImmediate(providerConfig);
+            }
+        }
+
+        [Test]
         public void Sequential_FailedNetworkFallsBackAndStopsAfterFirstSuccess()
         {
             var request = Load();
@@ -207,13 +256,14 @@ namespace NebulaSoft.Tests
     public sealed class ForkTestNetwork : AdNetworkAdapter
     {
         public int Loads, Discards;
+        public AdContentOptions LastOptions;
         public void UseSynchronousCallbacks() => ForceSendEventOnMainThread = false;
         public override bool IsInitialised => true;
         public override bool IsSupported => true;
         public override void Initialise(AdNetworkInitialiseProperties properties) { }
         public override void LaunchAdDebugger(EventCallback<bool> callback = null) { }
         public override AdPlacementState GetPlacementState(string placement) => AdPlacementState.NoAdLoaded;
-        public override void LoadAd(string placement, AdContentOptions options = null) => Loads++;
+        public override void LoadAd(string placement, AdContentOptions options = null) { Loads++; LastOptions = options; }
         public override void ShowAd(string placement) { }
         public override void HideBanner(string placement, bool destroy = false) { }
         public override void DiscardAd(string placement) => Discards++;

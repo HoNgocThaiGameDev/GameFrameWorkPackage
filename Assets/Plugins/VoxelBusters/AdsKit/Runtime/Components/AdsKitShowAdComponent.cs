@@ -5,7 +5,7 @@ using VoxelBusters.CoreLibrary;
 
 namespace VoxelBusters.AdsKit
 {
-    [AddComponentMenu("NebulaSoft/Ads/Show Ad")]
+    [AddComponentMenu("Voxel Busters/Ads Kit/Show Ad")]
     [DisallowMultipleComponent]
     public class AdsKitShowAdComponent : ActionTriggerComponent
     {

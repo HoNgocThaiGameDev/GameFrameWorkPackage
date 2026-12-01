@@ -33,7 +33,7 @@ namespace NebulaSoft.Examples
             ConsentData.SetProvider(consent);
             ConsentData.SetConsentGiven(false);
             provider = settings.Provider.CreateProvider();
-            service = new AdsService(provider, settings.Catalog.CreateDefinitions(), () => Time.realtimeSinceStartupAsDouble, Debug.LogException);
+            service = new AdsService(provider, settings.CreateDefinitions(), () => Time.realtimeSinceStartupAsDouble, Debug.LogException);
             service.AdEvent += value =>
             {
                 events.Add(value.PlacementId + " / " + value.ProviderId + " / " + value.Kind);
@@ -42,7 +42,7 @@ namespace NebulaSoft.Examples
             ConsentData.OnConsentUpdated += OnConsentUpdated;
 #if MODULE_ADSKIT
             components = new FrameworkAdsComponentBridge();
-            components.Configure(settings, () => service);
+            components.Configure(settings, () => service, provider as AdsKitProvider);
             VoxelBusters.AdsKit.AdsComponentBridge.Current = components;
 #endif
             consent.RequestConsent(result =>
@@ -69,10 +69,10 @@ namespace NebulaSoft.Examples
 
         private void Update() => service?.Tick();
 
-        private async void Show(AdPlacement placement)
+        private async void Show(string placement)
         {
             var result = await service.ShowAsync(placement);
-            if (this) status = placement.Id + ": " + result.Outcome;
+            if (this) status = placement + ": " + result.Outcome;
         }
 
         private void OnGUI()
@@ -83,11 +83,11 @@ namespace NebulaSoft.Examples
             if (service != null && settings != null)
             {
                 GUILayout.Label("Status: " + service.Status + " · Fullscreen busy: " + service.IsFullscreenBusy);
-                if (GUILayout.Button("Load all placements")) foreach (var placement in settings.Catalog.Placements) service.Load(placement);
-                if (GUILayout.Button("Show banner")) service.ShowBanner(settings.Banner);
+                if (GUILayout.Button("Load all placements")) foreach (var placement in settings.CreateDefinitions()) service.Load(placement.Id);
+                if (GUILayout.Button("Show banner")) service.ShowBanner(settings.GetDefaultPlacementId(AdFormat.Banner));
                 if (GUILayout.Button("Hide / destroy banner")) service.HideBanner(true);
-                if (GUILayout.Button("Show interstitial")) Show(settings.Interstitial);
-                if (GUILayout.Button("Show rewarded")) Show(settings.Rewarded);
+                if (GUILayout.Button("Show interstitial")) Show(settings.GetDefaultPlacementId(AdFormat.Interstitial));
+                if (GUILayout.Button("Show rewarded")) Show(settings.GetDefaultPlacementId(AdFormat.Rewarded));
                 bool noAds = GUILayout.Toggle(service.ForcedAdsDisabled, "No Ads (in-memory QA switch)");
                 service.SetForcedAdsDisabled(noAds);
                 if (ConsentData.IsPrivacyOptionsRequired && GUILayout.Button("Privacy options")) ConsentData.ShowPrivacyOptions();
@@ -103,7 +103,7 @@ namespace NebulaSoft.Examples
 #if MODULE_ADSKIT
             components?.Dispose();
             if (VoxelBusters.AdsKit.AdsComponentBridge.Current == components)
-                VoxelBusters.AdsKit.AdsComponentBridge.Current = new FrameworkAdsComponentBridge();
+                VoxelBusters.AdsKit.AdsComponentBridge.Current = null;
 #endif
             lifetime?.Cancel();
             service?.Dispose();

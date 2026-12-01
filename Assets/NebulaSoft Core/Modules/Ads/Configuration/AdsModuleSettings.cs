@@ -18,15 +18,34 @@ namespace NebulaSoft.Ads
         public AdPlacement Banner => banner;
         public AdPlacement Interstitial => interstitial;
         public AdPlacement Rewarded => rewarded;
+        public AdPlacementDefinition[] CreateDefinitions() => provider.CreateDefinitions(catalog);
+
+        public string GetDefaultPlacementId(AdFormat format)
+        {
+            var preferred = format == AdFormat.Banner ? banner : format == AdFormat.Interstitial ? interstitial : rewarded;
+            if (provider.RequiresCatalog) return preferred != null ? preferred.Id : null;
+            var definitions = CreateDefinitions();
+            if (preferred != null)
+                foreach (var item in definitions)
+                    if (item.Id == preferred.Id && item.Format == format) return item.Id;
+            foreach (var item in definitions)
+                if (item.Format == format) return item.Id;
+            return null;
+        }
 
         public List<string> ValidateSettings()
         {
-            var errors = catalog != null ? catalog.ValidateCatalog() : new List<string> { "Ads catalog is missing." };
+            var errors = new List<string>();
+            if (provider == null || provider.RequiresCatalog)
+                errors.AddRange(catalog != null ? catalog.ValidateCatalog() : new List<string> { "Ads catalog is missing." });
             if (provider == null) errors.Add("Ads provider configuration is missing.");
-            else if (catalog != null) errors.AddRange(provider.ValidateProvider(catalog));
-            CheckDefault(banner, AdFormat.Banner, errors);
-            CheckDefault(interstitial, AdFormat.Interstitial, errors);
-            CheckDefault(rewarded, AdFormat.Rewarded, errors);
+            else if (catalog != null || !provider.RequiresCatalog) errors.AddRange(provider.ValidateProvider(catalog));
+            if (provider == null || provider.RequiresCatalog)
+            {
+                CheckDefault(banner, AdFormat.Banner, errors);
+                CheckDefault(interstitial, AdFormat.Interstitial, errors);
+                CheckDefault(rewarded, AdFormat.Rewarded, errors);
+            }
             return errors;
         }
 
