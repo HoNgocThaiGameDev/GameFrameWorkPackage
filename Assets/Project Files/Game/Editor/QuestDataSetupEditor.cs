@@ -10,9 +10,9 @@ namespace NebulaSoft.EditorTools
     /// </summary>
     internal static class QuestDataSetupEditor
     {
-        private const string DatabaseFolder = "Assets/Project Files/Data/Quest";
+        private const string DatabaseFolder = "Assets/Project Files/Data/Progression";
         private const string DatabasePath = DatabaseFolder + "/Quest Database.asset";
-        private const string ProjectInitSettingsPath = "Assets/Project Files/Data/Project Init Settings.asset";
+        private const string ProjectInitSettingsPath = "Assets/Project Files/Data/Bootstrap/Project Init Settings.asset";
 
         public static void CreateDefaultQuestData()
         {

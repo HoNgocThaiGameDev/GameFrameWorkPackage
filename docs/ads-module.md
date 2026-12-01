@@ -20,7 +20,7 @@ SDKs prefab → AdsGameBridge → game UI, analytics, Firebase entitlement sync
 
 ## Configuration
 
-Assets are under `Assets/Project Files/Data/Ads`:
+Assets are under `Assets/Project Files/Data/Monetization/Ads` (placements in `Placements/`, provider configs in `Providers/`):
 
 | Asset | Role | Current setting |
 | --- | --- | --- |

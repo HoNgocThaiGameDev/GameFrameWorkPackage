@@ -328,8 +328,8 @@ namespace NebulaSoft.Tests
         [Test]
         public void WiredTemplateSettings_ValidateAndPreserveCurrentFormats()
         {
-            var settings = AssetDatabase.LoadAssetAtPath<AdsModuleSettings>("Assets/Project Files/Data/Ads/AdsModuleSettings.asset");
-            var init = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Project Init Settings.asset");
+            var settings = AssetDatabase.LoadAssetAtPath<AdsModuleSettings>("Assets/Project Files/Data/Monetization/Ads/AdsModuleSettings.asset");
+            var init = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Bootstrap/Project Init Settings.asset");
             Assert.That(settings, Is.Not.Null);
             Assert.That(settings.ValidateSettings(), Is.Empty);
             Assert.That(init.GetModule<AdsInitModule>().Settings, Is.SameAs(settings));

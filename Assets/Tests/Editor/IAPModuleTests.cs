@@ -324,9 +324,9 @@ namespace NebulaSoft.Tests
         [Test]
         public void ModuleAndMigratedPrefabs_UseSharedStandaloneSettings()
         {
-            var registry = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Project Init Settings.asset");
-            var catalog = AssetDatabase.LoadAssetAtPath<IAPSettings>("Assets/Project Files/Data/IAP Settings.asset");
-            var monetization = AssetDatabase.LoadAssetAtPath<MonetizationSettings>("Assets/Project Files/Data/Monetization Settings.asset");
+            var registry = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Bootstrap/Project Init Settings.asset");
+            var catalog = AssetDatabase.LoadAssetAtPath<IAPSettings>("Assets/Project Files/Data/Monetization/IAP/IAP Settings.asset");
+            var monetization = AssetDatabase.LoadAssetAtPath<MonetizationSettings>("Assets/Project Files/Data/Monetization/Monetization Settings.asset");
             Assert.That(registry.GetModule<IAPInitModule>().Settings, Is.SameAs(catalog));
             Assert.That(monetization.IAPSettings, Is.SameAs(catalog));
             Assert.That(catalog.ValidateCatalog(), Is.Empty);
@@ -350,7 +350,7 @@ namespace NebulaSoft.Tests
         public void CatalogEditor_AddDuplicateReorderAndReload_PreserveExistingProducts()
         {
             string path = "Assets/__IAPCatalogTest_" + Guid.NewGuid().ToString("N") + ".asset";
-            var original = AssetDatabase.LoadAssetAtPath<IAPSettings>("Assets/Project Files/Data/IAP Settings.asset");
+            var original = AssetDatabase.LoadAssetAtPath<IAPSettings>("Assets/Project Files/Data/Monetization/IAP/IAP Settings.asset");
             var draft = UnityEngine.Object.Instantiate(original);
             Editor editor = null;
             try

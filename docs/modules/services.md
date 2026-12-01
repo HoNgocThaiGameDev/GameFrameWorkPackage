@@ -24,7 +24,7 @@ Nếu dùng facade cũ, game gọi `AdsManager.ShowRewardBasedVideo(onResult, "c
 
 **Khi thêm provider.** Viết `IAdsProvider` trong adapter, trả đúng request ID trong `AdEvent`, rồi tạo `AdsProviderConfig` để dựng instance. Giải phóng native listener và cancel request khi provider dispose. Dùng `AdsService` làm nơi chuẩn hóa trạng thái và duplicate callback. [IAdsProvider](../../Assets/NebulaSoft%20Core/Modules/Ads/Contracts/IAdsProvider.cs)
 
-**Kiểm tra.** Dùng `AdsModuleTests`, Dummy flow và AdsKit test mode. Thử reward callback lặp, đóng không thưởng, request đồng thời, banner ẩn khi No Ads và scene unload. [Cấu hình mẫu](../../Assets/Project%20Files/Data/Ads/AdsModuleSettings.asset) · [Ads chuyên sâu](../ads-module.md)
+**Kiểm tra.** Dùng `AdsModuleTests`, Dummy flow và AdsKit test mode. Thử reward callback lặp, đóng không thưởng, request đồng thời, banner ẩn khi No Ads và scene unload. [Cấu hình mẫu](../../Assets/Project%20Files/Data/Monetization/Ads/AdsModuleSettings.asset) · [Ads chuyên sâu](../ads-module.md)
 
 ## Monetization
 
@@ -53,7 +53,7 @@ IAPManager.RestorePurchases();
 
 `GetIAPItemByKey` nhận key catalog. Overload `GetIAPItem(string)` nhận store ID. Grant thuộc adapter và manager, nên callback UI chỉ cập nhật trình bày. Adapter gọi `TryFulfillPurchase` với định danh giao dịch ổn định, ghi checkpoint từng reward trước khi xác nhận giao dịch thành công. Restore dùng cho entitlement và behavior restore đã cấu hình.
 
-**Kiểm tra.** Dùng Dummy để kiểm tra price placeholder, khóa nút, duplicate transaction và retry qua reload. Dùng store sandbox để kiểm tra giá thật, deferred order và restore. [Catalog mẫu](../../Assets/Project%20Files/Data/IAP%20Settings.asset) · [IAP chuyên sâu](../iap-module.md) · [IAPModuleTests](../../Assets/Tests/Editor/IAPModuleTests.cs)
+**Kiểm tra.** Dùng Dummy để kiểm tra price placeholder, khóa nút, duplicate transaction và retry qua reload. Dùng store sandbox để kiểm tra giá thật, deferred order và restore. [Catalog mẫu](../../Assets/Project%20Files/Data/Monetization/IAP/IAP%20Settings.asset) · [IAP chuyên sâu](../iap-module.md) · [IAPModuleTests](../../Assets/Tests/Editor/IAPModuleTests.cs)
 
 ## Analytics
 
@@ -73,7 +73,7 @@ AnalyticsController.Events.LevelEnd(
     levelNumber, success, durationSeconds, attemptNumber, moveCount);
 ```
 
-Adapter Firebase Analytics dùng `FIREBASE_ANALYTICS` khi SDK đã có. Đối chiếu event tự ghi của SDK và event game để tránh đếm doanh thu hoặc impression hai lần. [Analytics settings mẫu](../../Assets/Project%20Files/Data/Analytics/Analytics%20Settings.asset) · [Analytics chuyên sâu](../analytics-module.md)
+Adapter Firebase Analytics dùng `FIREBASE_ANALYTICS` khi SDK đã có. Đối chiếu event tự ghi của SDK và event game để tránh đếm doanh thu hoặc impression hai lần. [Analytics settings mẫu](../../Assets/Project%20Files/Data/Services/Analytics%20Settings.asset) · [Analytics chuyên sâu](../analytics-module.md)
 
 **Kiểm tra.** Dùng `AnalyticsModuleTests` cho queue và retry. Chạy start/win/fail/retry với Console provider, kiểm tra số event và tham số trước khi bật adapter.
 

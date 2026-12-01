@@ -54,7 +54,7 @@ Ba module này dùng chung một khuôn. Thêm SDK mới chỉ thêm thư mục 
 
 Module mới đặt code chạy trong `Modules/<Module>/Runtime`, công cụ trong `Editor`, prefab trong `Prefabs`, và Resources chỉ khi cần tải bằng resource key. Chỉ tạo thư mục khi có nội dung. Module lớn có thể thêm `Contracts`, `Configuration`, `Providers`, `Unity` theo ranh giới dependency như Ads và Analytics hiện có.
 
-Với một feature như Quest, logic tái sử dụng thuộc `NebulaSoft Core/Features/Quest/Runtime`. UI và adapter nối tiến độ gameplay thuộc `Project Files/Game/Features/Quest/Scripts`; prefab và art nằm cạnh đó. Quest database của game tiếp tục ở `Project Files/Data/Quest`.
+Với một feature như Quest, logic tái sử dụng thuộc `NebulaSoft Core/Features/Quest/Runtime`. UI và adapter nối tiến độ gameplay thuộc `Project Files/Game/Features/Quest/Scripts`; prefab và art nằm cạnh đó. Quest database của game ở `Project Files/Data/Progression`.
 
 UI dùng chung trong một game thuộc `Game/UI`. Chỉ đưa vào core khi nó không cần dữ liệu, tên scene hoặc controller riêng của game. Core prefab không tham chiếu asset của `Project Files`.
 
@@ -88,6 +88,7 @@ Khi thêm asmdef, kiểm tra dependency trước, tách `Editor` bằng assembly
 | `Initializer/Runtime/Loading Tasks/UMPTaskBehavior`, `ATTTaskBehavior`, `MD_ConsentData` (1.9.1) | `Modules/Consent/Providers/UMP`, `Modules/Consent/Runtime` (`ConsentData.cs`) |
 | `Integrations/Firebase` (1.9.1) | `Integration/Firebase` |
 | `Initializer/Runtime/Modules/SaveInitModule` (1.9.1) | `Integration/Save/Runtime` |
+| `Project Files/Data/*` để chung một chỗ (1.9.3) | Nhóm theo vai trò: `Bootstrap`, `Game`, `Services`, `Economy`, `Progression`, `Monetization`, `Engine`. Xem [Data/README.md](../Assets/Project%20Files/Data/README.md) |
 
 Resource key `UI/btn_close` giữ nguyên. Các asset được di chuyển cùng metadata, không tạo bản sao với GUID mới. Các báo cáo audit lịch sử và PDF/DOCX đã xuất có thể chứa đường dẫn trước thay đổi; hướng dẫn Markdown hiện tại là nguồn để cập nhật tài liệu.
 

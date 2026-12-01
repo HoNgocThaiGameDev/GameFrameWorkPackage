@@ -4,7 +4,7 @@
 
 Tài liệu cho developer và technical designer. Bản framework gốc dùng InitModule, không dùng DI container. Đối chiếu README, tài liệu Ads/IAP/Save và source trong dự án ngày 11/10/2026.
 
-Unity 6000.6.8f1 | Framework 1.9.2 | Init > Menu > Game
+Unity 6000.6.8f1 | Framework 1.9.3 | Init > Menu > Game
 
 Ads Kit 2.3.0 | Google Mobile Ads 11.0.0 | EDM4U 1.2.187
 
@@ -59,7 +59,7 @@ Chỉ bước khởi chạy nằm ở Init. Khi retry/next hoặc quay về sả
 
 ### Bước 2: cấu hình dữ liệu và service cho game mới
 
-1. Mở `Assets/Project Files/Data/Project Init Settings.asset`. Đây là danh sách module thực sự được Initializer gọi. Kiểm tra asset cấu hình của từng module; giữ Save trước các module đọc player state.
+1. Mở `Assets/Project Files/Data/Bootstrap/Project Init Settings.asset`. Đây là danh sách module thực sự được Initializer gọi. Kiểm tra asset cấu hình của từng module; giữ Save trước các module đọc player state.
 2. Chuẩn bị GameData, currency database, audio settings/library, lives, quest và reward catalog theo game. Dùng asset config cho cân bằng; dùng SaveController cho dữ liệu người chơi.
 3. Xác định feature nào game cần. Nếu bỏ feature, xử lý cả module, button/popup và listener phụ thuộc; không chỉ xóa file settings đang được scene tham chiếu.
 4. Với Ads hiện tại, chọn Android target và test IDs. Ads Kit đã cài; Test Mode bật, chỉ placement banner bật. Fullscreen/rewarded cần được cấu hình và bật trước khi tích hợp flow thật.
@@ -117,7 +117,7 @@ Camera loading và Canvas thuộc Loading Graphics nên được giữ tạm khi
 
 | Component / field | Giá trị trong scene hiện tại | Mục đích |
 | --- | --- | --- |
-| Initializer.initSettings | Project Files/Data/Project Init Settings.asset | Danh sách và config module |
+| Initializer.initSettings | Project Files/Data/Bootstrap/Project Init Settings.asset | Danh sách và config module |
 | Initializer.sdkInitializer | Initializer/SDKs | Chạy SDK behaviors và loading tasks |
 | Initializer.systemMessage | Core System Messages Canvas | Thông báo, loading panel dùng chung |
 | Initializer.globalMusicSource | Initializer/Music | Nguồn nhạc toàn ứng dụng |
@@ -535,7 +535,7 @@ Một feature nên giữ một nguồn state chính: lấy model save rồi thao
 
 ### Source dùng để kiểm chứng phần này
 
-Controller: `Game/Scripts/Controllers/MenuController.cs`, `GameController.cs`. UI: `Game/UI/Scripts/StaticMapPanel.cs`, `UIComplete.cs`, `UIMainMenu.cs`; core `Modules/UI/Runtime/UIController.cs`. State/session: `Game/Scripts/Level System/ActiveSession.cs`, `LevelSave.cs`, `WinStreakProgress.cs`. Currency: `Modules/Currency/Runtime/CurrencyController.cs`, `Currency.cs`, `UI/CurrencyUIPanelSimple.cs`. Persistence: `Modules/Save/Runtime/SaveController.cs`, `GlobalSave.cs`, `SavedDataContainer.cs`. Cấu hình: `Assets/Project Files/Data/Project Init Settings.asset`.
+Controller: `Game/Scripts/Controllers/MenuController.cs`, `GameController.cs`. UI: `Game/UI/Scripts/StaticMapPanel.cs`, `UIComplete.cs`, `UIMainMenu.cs`; core `Modules/UI/Runtime/UIController.cs`. State/session: `Game/Scripts/Level System/ActiveSession.cs`, `LevelSave.cs`, `WinStreakProgress.cs`. Currency: `Modules/Currency/Runtime/CurrencyController.cs`, `Currency.cs`, `UI/CurrencyUIPanelSimple.cs`. Persistence: `Modules/Save/Runtime/SaveController.cs`, `GlobalSave.cs`, `SavedDataContainer.cs`. Cấu hình: `Assets/Project Files/Data/Bootstrap/Project Init Settings.asset`.
 
 ## 7. Scene, vòng đời và thứ tự module
 
@@ -772,7 +772,7 @@ Ads Kit adapter hiện đọc ad-view proxy public, hỗ trợ bottom banner v�
 
 ## 12. Audio: SFX, music và settings
 
-AudioInitModule nhận `Project Files/Data/Audio Clips.asset`, AudioSource pool và default 3D settings. AudioController khởi tạo sau Save; volume dùng state của framework. Global music được Initializer khởi tạo sau các module.
+AudioInitModule nhận `Project Files/Data/Services/Audio Clips.asset`, AudioSource pool và default 3D settings. AudioController khởi tạo sau Save; volume dùng state của framework. Global music được Initializer khởi tạo sau các module.
 
 ```csharp
 using NebulaSoft;
@@ -1068,7 +1068,7 @@ Khi Ads Kit update: giữ gameplay và save identity, cập nhật vendor nguyê
 
 ## 17. IAP: catalog, prefab và controller
 
-IAPInitModule chuẩn bị standalone `Project Files/Data/IAP Settings.asset`; monetization SDK behavior kết nối store sau consent. Với module đã đăng ký, setting module là nguồn chính, kể cả khi disabled. Luồng legacy giữ tương thích cho dự án chưa có module.
+IAPInitModule chuẩn bị standalone `Project Files/Data/Monetization/IAP/IAP Settings.asset`; monetization SDK behavior kết nối store sau consent. Với module đã đăng ký, setting module là nguồn chính, kể cả khi disabled. Luồng legacy giữ tương thích cho dự án chưa có module.
 
 ### Thêm sản phẩm bằng Inspector
 

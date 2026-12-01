@@ -46,7 +46,7 @@ public sealed class RunProgressInitModule : InitModule
 }
 ```
 
-Asset mẫu đang chạy Remote Config, Save, Analytics, Tween, Audio, Currency, Haptic, Dev Panel, Game Settings, Lives, Screen Settings, Quest, Daily Reward, IAP và Ads theo thứ tự này. Các module đọc save khai báo hoặc cần được đặt sau Save. Lives còn dùng Currency và Tween. [Registry hiện tại](../../Assets/Project%20Files/Data/Project%20Init%20Settings.asset)
+Asset mẫu đang chạy Remote Config, Save, Analytics, Tween, Audio, Currency, Haptic, Dev Panel, Game Settings, Lives, Screen Settings, Quest, Daily Reward, IAP và Ads theo thứ tự này. Các module đọc save khai báo hoặc cần được đặt sau Save. Lives còn dùng Currency và Tween. [Registry hiện tại](../../Assets/Project%20Files/Data/Bootstrap/Project%20Init%20Settings.asset)
 
 **Khi thêm SDK task.** Cài `ISDKTaskBehavior` để cung cấp một `LoadingTask`, gọi `CompleteTask` khi SDK trả kết quả và xử lý callback đến muộn. Mặc định task timeout sau 30 giây và `IsRequired` là false. Hiện `GameLoading` cho qua lỗi task tùy chọn, còn `SDKInitializer` bỏ qua lượt gọi `OnUserConsentReceived` khi có task lỗi hoặc timeout. Vì vậy cần kiểm tra riêng trường hợp vào Menu nhưng Ads/IAP chưa sẵn sàng. [LoadingTask](../../Assets/NebulaSoft%20Core/Modules/Initializer/Runtime/LoadingTask.cs) · [SDKInitializer](../../Assets/NebulaSoft%20Core/Modules/Initializer/Runtime/SDKInitializer.cs)
 

@@ -5,7 +5,7 @@ The IAP module configures the shared `IAPManager`. It uses the existing `IAPRewa
 ## Configure once
 
 1. Open **Project Init Settings** and add **Monetization/IAP** after Save. The reference project already includes this module.
-2. Assign **Assets/Project Files/Data/IAP Settings.asset**. To create another catalog use **Create > NebulaSoft > IAP Settings**.
+2. Assign **Assets/Project Files/Data/Monetization/IAP/IAP Settings.asset**. To create another catalog use **Create > NebulaSoft > IAP Settings**.
 3. Enable IAP and configure products in the catalog. The module prepares configuration during module initialization; the existing monetization SDK behavior connects after consent.
 
 A registered module is authoritative, including when disabled or missing its settings. Projects without this module retain the legacy Monetization Settings path. The editor reports conflicting catalogs rather than selecting an arbitrary asset.

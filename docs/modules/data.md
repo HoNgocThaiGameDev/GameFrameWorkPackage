@@ -83,7 +83,7 @@ public sealed class BoardTuning : RemoteConfigData
 }
 ```
 
-Thêm `"board": { "moveLimit": 30 }` vào JSON object và đọc `RemoteConfigController.TryGetConfig<BoardTuning>("board")?.moveLimit ?? 30`. Validator cần kiểm tra giá trị có ý nghĩa, vì field thiếu trong JSON có thể nhận mặc định của model. [Bundled config mẫu](../../Assets/Project%20Files/Data/Remote%20Config%20Defaults.json)
+Thêm `"board": { "moveLimit": 30 }` vào JSON object và đọc `RemoteConfigController.TryGetConfig<BoardTuning>("board")?.moveLimit ?? 30`. Validator cần kiểm tra giá trị có ý nghĩa, vì field thiếu trong JSON có thể nhận mặc định của model. [Bundled config mẫu](../../Assets/Project%20Files/Data/Bootstrap/Remote%20Config%20Defaults.json)
 
 **Kiểm tra.** Chạy offline, payload sai và override thiếu một key. `RemoteConfigModuleTests` bao phủ parser/fallback; test thêm validator của game.
 
@@ -106,7 +106,7 @@ if (CurrencyController.TrySpend("Gem", 5, "extra_moves"))
 CurrencyController.Add("Gem", 10, "level_win");
 ```
 
-Phần trình bày legacy còn dùng `CurrencyType`, gồm FloatingCloud và reward của Quest/Daily Reward. Với Gem/Energy, kiểm tra đường đọc icon, animation và reward picker trước khi dùng toàn bộ UI mẫu. Tránh đổi ID currency đã có dữ liệu hoặc chuyển entry legacy sang ID mới nếu chưa có mapping save. [Database mẫu](../../Assets/Project%20Files/Data/Currency%20Database.asset) · [FloatingCloud](../../Assets/NebulaSoft%20Core/Modules/UI/Runtime/FloatingCloud.cs)
+Phần trình bày legacy còn dùng `CurrencyType`, gồm FloatingCloud và reward của Quest/Daily Reward. Với Gem/Energy, kiểm tra đường đọc icon, animation và reward picker trước khi dùng toàn bộ UI mẫu. Tránh đổi ID currency đã có dữ liệu hoặc chuyển entry legacy sang ID mới nếu chưa có mapping save. [Database mẫu](../../Assets/Project%20Files/Data/Economy/Currency%20Database.asset) · [FloatingCloud](../../Assets/NebulaSoft%20Core/Modules/UI/Runtime/FloatingCloud.cs)
 
 **Kiểm tra.** Thêm currency thử qua asset, kiểm tra số dư sau reload, giá âm, thiếu tiền và overflow. Kiểm tra `CoreModuleUpgradeTests` cho batch currency.
 

@@ -1,6 +1,6 @@
 # Analytics
 
-Module Analytics dùng chung cho casual/puzzle, thuộc `Assets/NebulaSoft Core/Modules/Analytics`. Module đã được đăng ký trong `Project Init Settings.asset`, ngay sau Save, và trỏ tới `Assets/Project Files/Data/Analytics/Analytics Settings.asset`.
+Module Analytics dùng chung cho casual/puzzle, thuộc `Assets/NebulaSoft Core/Modules/Analytics`. Module đã được đăng ký trong `Project Init Settings.asset`, ngay sau Save, và trỏ tới `Assets/Project Files/Data/Services/Analytics Settings.asset`.
 
 ## Cấu trúc
 
@@ -50,7 +50,7 @@ Các caller trong project dùng tên trong bảng trên. Đổi tên giữ nguy�
 
 ## Cấu hình trong Unity
 
-1. Chọn `Assets/Project Files/Data/Project Init Settings.asset`.
+1. Chọn `Assets/Project Files/Data/Bootstrap/Project Init Settings.asset`.
 2. Tìm module **Analytics**, xem trường **Settings**. Với settings asset khác, thêm module bằng **Add Module → Analytics**.
 3. Tạo settings mới bằng **Create → NebulaSoft → Analytics → Settings** nếu cần.
 4. Tạo factory bằng **Create → NebulaSoft → Analytics → Providers → Console/Firebase**, gán vào **Provider Config**. Factory được ưu tiên khi đã gán; trường **Provider** tiếp tục phục vụ asset cũ chưa có factory.

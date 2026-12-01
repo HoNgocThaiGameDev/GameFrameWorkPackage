@@ -22,7 +22,7 @@ namespace NebulaSoft.Tests
             Application.runInBackground = true;
             EditorApplication.isPaused = false;
             Time.timeScale = 1;
-            var config = AssetDatabase.LoadAssetAtPath<AdsModuleSettings>("Assets/Project Files/Data/Ads/AdsModuleSettings.asset");
+            var config = AssetDatabase.LoadAssetAtPath<AdsModuleSettings>("Assets/Project Files/Data/Monetization/Ads/AdsModuleSettings.asset");
             Assert.That(config.Provider, Is.TypeOf<AdsKitProviderConfig>());
             Assert.That(config.ValidateSettings(), Is.Empty);
             Assert.That(VoxelBusters.AdsKit.AdsKitSettings.Instance.ForceTestMode, Is.True);

@@ -23,7 +23,7 @@ namespace NebulaSoft.Tests
             EditorApplication.isPaused = false;
 
             AnalyticsController.Shutdown();
-            var registry = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Project Init Settings.asset");
+            var registry = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Bootstrap/Project Init Settings.asset");
             var registration = registry.GetModule<AnalyticsInitModule>();
             var service = AnalyticsController.Service;
             AnalyticsController.Events.LevelStart(7);

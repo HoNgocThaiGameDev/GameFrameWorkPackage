@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.3 — 2026-12-01
+
+`Assets/Project Files/Data` grouped by role. Assets moved with their `.meta` files, so every reference by GUID (modules, prefabs, Project Settings) is unchanged.
+
+- New layout: `Bootstrap` (Project Init Settings, Remote Config defaults), `Game` (Game Data, Dev Panel), `Services` (Analytics, Audio Clips), `Economy` (Currency Database, coin preview, free rewards), `Progression` (Lives, Quest, Daily Reward), `Monetization` (Monetization Settings; `IAP/` with IAP Settings and product rewards; `Ads/` with settings, catalog, `Placements/`, `Providers/`), `Engine` (URP, Input System).
+- `Reward Coins RV` and `Reward Coins Timer` moved out of the IAP rewards folder: they are rewarded-ad and timer rewards, not purchases.
+- Removed the empty `Skins` folder.
+- New `Assets/Project Files/Data/README.md` lists every asset, its type, what it controls and who uses it.
+- Updated hard-coded paths in `QuestDataSetupEditor` and seven EditMode tests, and paths in the docs.
+
+Validation: every hard-coded asset path in code resolves to an existing asset and every relative doc link resolves. Not yet run: the Unity EditMode suite and a check in the Editor that modules still show their assigned assets.
+
 ## 1.9.2 — 2026-12-01
 
 - Removed `IDFALoadingTask` and `ConsentRequirementStatus` from `Modules/Consent/Runtime`; nothing referenced them in code or assets. `IDFALoadingTask` was an older copy of `ATTTaskBehavior` that called the missing `AdsManager.IsIDFADetermined()` and would have broken iOS builds once `MODULE_IDFA` was enabled. The iOS tracking prompt stays handled by `ATTTaskBehavior` on the SDKs prefab.

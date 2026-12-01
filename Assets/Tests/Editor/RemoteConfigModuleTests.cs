@@ -37,7 +37,7 @@ namespace NebulaSoft.Tests
         [Test]
         public void TemplateRegistersOptionalModuleWithBundledFallback()
         {
-            var settings = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Project Init Settings.asset");
+            var settings = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Bootstrap/Project Init Settings.asset");
             var module = settings.GetModule<RemoteConfigInitModule>();
 
             Assert.That(module, Is.Not.Null);

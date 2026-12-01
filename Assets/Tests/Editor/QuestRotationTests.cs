@@ -8,7 +8,7 @@ using UnityEngine;
 
 public sealed class QuestRotationTests
 {
-    private const string DatabasePath = "Assets/Project Files/Data/Quest/Quest Database.asset";
+    private const string DatabasePath = "Assets/Project Files/Data/Progression/Quest Database.asset";
     private const string PanelPrefabPath = "Assets/Project Files/Game/Features/Quest/Prefabs/Panel_quest.prefab";
     private const string QuestElementPrefabPath = "Assets/Project Files/Game/Features/Quest/Prefabs/QuestElement.prefab";
     private const string QuestRewardPopupPrefabPath = "Assets/Project Files/Game/Features/Quest/Prefabs/QuestRewardClaimPopup.prefab";

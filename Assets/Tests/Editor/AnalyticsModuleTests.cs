@@ -223,7 +223,7 @@ namespace NebulaSoft.Tests
         [Test]
         public void ProjectRegistry_HasOneConfiguredAnalyticsModule()
         {
-            var registry = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Project Init Settings.asset");
+            var registry = AssetDatabase.LoadAssetAtPath<ProjectInitSettings>("Assets/Project Files/Data/Bootstrap/Project Init Settings.asset");
             Assert.That(registry.Modules.OfType<AnalyticsInitModule>().Count(), Is.EqualTo(1));
             var module = registry.GetModule<AnalyticsInitModule>();
             Assert.That(module.Settings, Is.Not.Null);
@@ -526,7 +526,7 @@ namespace NebulaSoft.Tests
         public void ExistingSettingsAsset_KeepsLegacyProviderAndDefaultsForAddedFields()
         {
             var settings = AssetDatabase.LoadAssetAtPath<AnalyticsSettings>(
-                "Assets/Project Files/Data/Analytics/Analytics Settings.asset");
+                "Assets/Project Files/Data/Services/Analytics Settings.asset");
             Assert.That(settings, Is.Not.Null);
             Assert.That(settings.Provider, Is.EqualTo(AnalyticsBackend.Console));
             Assert.That(settings.ProviderConfig, Is.Null);

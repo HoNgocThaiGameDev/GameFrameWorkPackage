@@ -2,7 +2,7 @@
 
 GameFrameWorkPackage is a reusable Unity mobile-game framework for casual, puzzle, idle, merge, tap/drag, and hyper-casual projects. Shared services live in `NebulaSoft Core`; each title adds its own gameplay rules, content, UI, and scenes under `Project Files` without changing the framework layer.
 
-This repository currently targets **Unity 6000.6.8f1** and framework version **1.9.2**. Its enabled build scenes are:
+This repository currently targets **Unity 6000.6.8f1** and framework version **1.9.3**. Its enabled build scenes are:
 
 1. `Assets/Project Files/Game/Scenes/Init.unity`
 2. `Assets/Project Files/Game/Scenes/Menu.unity`
@@ -175,7 +175,7 @@ The core is organized under `Assets/NebulaSoft Core/Modules`. The table describe
 | **Pool** | Reusable object pools and scene holders | `PoolManager`, `Pool`, `PoolGeneric` | Owns object reuse, not game-object behavior rules |
 | **Analytics** | Analytics module registration and event dispatch integration | `AnalyticsModules`, `AnalyticsController` | Provider/event plumbing; event semantics are defined by the game feature |
 | **Defines** | Attributes and tooling for conditional compile definitions | `DefineAttribute` (in `NebulaSoft.Foundation` since 1.8.0) and project symbols | Controls feature compilation; any assembly, including an SDK adapter assembly, can declare a define |
-| **Skins** | Shared skin-selection extension point used by game data | `SkinController` and game-specific skin databases | The template's concrete level skins live under `Project Files/Data/Skins` |
+| **Skins** | Shared skin-selection extension point used by game data | `SkinController` and game-specific skin databases | A title adds its skin databases under `Project Files/Data/Game`; the template ships none |
 | **Inspector** | Custom inspector styles and editor presentation support | Core inspector assemblies/settings | Editor-only tooling; no runtime gameplay dependency |
 
 ## IAP module
@@ -327,13 +327,15 @@ Firebase is not required for local play. With `FIREBASE` enabled, the Firebase m
 
 ### Important configuration assets
 
+`Assets/Project Files/Data` is grouped by role: `Bootstrap`, `Game`, `Services`, `Economy`, `Progression`, `Monetization` and `Engine`. [Data/README.md](Assets/Project%20Files/Data/README.md) lists every asset, what it controls and who reads it.
+
 | Concern | Main location | Use it to |
 | --- | --- | --- |
-| Startup modules | `Assets/Project Files/Data/Project Init Settings.asset` | Enable/configure `InitModule` instances and their initialization data |
-| Game-wide settings | `Assets/Project Files/Data/Game Data.asset` | Set reward, revive and ad threshold defaults |
+| Startup modules | `Assets/Project Files/Data/Bootstrap/Project Init Settings.asset` | Enable/configure `InitModule` instances and their initialization data |
+| Game-wide settings | `Assets/Project Files/Data/Game/Game Data.asset` | Set reward, revive and ad threshold defaults |
 | Levels and power-ups for a new title | Title-owned data folders | Add a gameplay database/schema and mechanic configuration; the template contracts do not contain a board engine |
-| Progression | `Assets/Project Files/Data/Lives Data.asset`, `Data/Quest/`, `Data/Daily Reward/` | Configure lives, quests, and the seven-day daily-reward schedule |
-| Monetization and rewards | `Assets/Project Files/Data/Monetization Settings.asset`, `Data/Rewards/` | Configure monetization/reward definitions after provider setup |
+| Progression | `Assets/Project Files/Data/Progression/` (Lives Data, Quest Database, Daily Reward Database) | Configure lives, quests, and the seven-day daily-reward schedule |
+| Monetization and rewards | `Assets/Project Files/Data/Monetization/` (Monetization Settings, `IAP/` with product rewards, `Ads/` with placements and providers), `Data/Economy/` for currencies and free rewards | Configure monetization/reward definitions after provider setup |
 | Scenes and build | `ProjectSettings/EditorBuildSettings.asset` | Maintain scene order and enabled build scenes |
 | Unity packages | `Packages/manifest.json` | Pin or upgrade Unity Package Manager dependencies |
 

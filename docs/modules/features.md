@@ -6,7 +6,7 @@ Lives, Quest và Daily Reward giữ logic dùng chung trong `NebulaSoft Core/Fea
 
 ## Lives
 
-`LivesSystemInitModule` nhận `LivesData`, cần Save, Currency và Tween trước nó. `LivesSystem` quản lý số life, lock của ván, refill, infinite mode và thời điểm hồi. `LivesSave` lưu state, `LivesStatus` cung cấp snapshot cho UI, `Clock` có thể thay khi test. [Runtime Lives](../../Assets/NebulaSoft%20Core/Features/Lives/Runtime) · [Lives Data](../../Assets/Project%20Files/Data/Lives%20Data.asset)
+`LivesSystemInitModule` nhận `LivesData`, cần Save, Currency và Tween trước nó. `LivesSystem` quản lý số life, lock của ván, refill, infinite mode và thời điểm hồi. `LivesSave` lưu state, `LivesStatus` cung cấp snapshot cho UI, `Clock` có thể thay khi test. [Runtime Lives](../../Assets/NebulaSoft%20Core/Features/Lives/Runtime) · [Lives Data](../../Assets/Project%20Files/Data/Progression/Lives%20Data.asset)
 
 1. Tạo hoặc gắn `LivesData` vào **Lives System**. Đặt số life tối đa, thời gian hồi và prefab preview. Nếu dùng remote config, đối chiếu key `lives`.
 2. Controller kiểm tra đủ life trước khi vào ván. Chỉ gọi `LockLife()` sau khi bắt đầu ván thật. Gọi `UnlockLife(decrease: true)` khi kết thúc theo rule trừ life, hoặc `false` nếu được giữ life. Xử lý revive trước khi quyết định trừ.
@@ -40,7 +40,7 @@ bool claimed = QuestService.TryClaim(questId);
 
 **Giới hạn hiện tại.** PowerUp và RandomPowerUp chưa có grant adapter. Luồng claim currency cấp thưởng trước khi đánh dấu claimed. Một callback currency gọi lại claim cùng quest có thể cộng thưởng hai lần. Khi triển khai title, giữ claim ở một điểm vào, tránh gọi claim từ currency observer và xử lý khóa theo quest/kỳ trước khi mở rộng luồng claim. [QuestReward](../../Assets/NebulaSoft%20Core/Features/Quest/Runtime/QuestReward.cs) · [QuestService](../../Assets/NebulaSoft%20Core/Features/Quest/Runtime/QuestService.cs)
 
-**Kiểm tra.** Dùng `QuestRotationTests` cho rotation/prefab. Thử đổi ngày/tuần UTC, event chạy lại, reload khi đã claim, milestone và callback claim lồng nhau. [Database mẫu](../../Assets/Project%20Files/Data/Quest/Quest%20Database.asset)
+**Kiểm tra.** Dùng `QuestRotationTests` cho rotation/prefab. Thử đổi ngày/tuần UTC, event chạy lại, reload khi đã claim, milestone và callback claim lồng nhau. [Database mẫu](../../Assets/Project%20Files/Data/Progression/Quest%20Database.asset)
 
 ## DailyReward
 
@@ -58,7 +58,7 @@ if (state.CanClaimToday && DailyRewardService.TryClaimToday())
 }
 ```
 
-Database mẫu có PowerUp ở ngày 2, 4, 6 và 7. `DailyRewardGrant.IsAvailable()` hiện trả false cho PowerUp, nên bốn ngày này bị chặn. Với title dùng PowerUp, cần triển khai điểm cấp thưởng của game trước khi dùng lịch đó. Với lịch thử nghiệm chỉ có currency, dùng database riêng để kiểm tra đủ chu kỳ. [Lịch mẫu](../../Assets/Project%20Files/Data/Daily%20Reward/Daily%20Reward%20Database.asset) · [DailyRewardModels](../../Assets/NebulaSoft%20Core/Features/DailyReward/Runtime/DailyRewardModels.cs)
+Database mẫu có PowerUp ở ngày 2, 4, 6 và 7. `DailyRewardGrant.IsAvailable()` hiện trả false cho PowerUp, nên bốn ngày này bị chặn. Với title dùng PowerUp, cần triển khai điểm cấp thưởng của game trước khi dùng lịch đó. Với lịch thử nghiệm chỉ có currency, dùng database riêng để kiểm tra đủ chu kỳ. [Lịch mẫu](../../Assets/Project%20Files/Data/Progression/Daily%20Reward%20Database.asset) · [DailyRewardModels](../../Assets/NebulaSoft%20Core/Features/DailyReward/Runtime/DailyRewardModels.cs)
 
 **Kiểm tra.** Claim hai lần trong ngày, đổi ngày UTC, lùi clock, bỏ một ngày và lỗi giữa nhiều reward. Kiểm tra cả bảy ngày của asset title. Harness ModuleAudit có ca claim trùng và reentry.
 
