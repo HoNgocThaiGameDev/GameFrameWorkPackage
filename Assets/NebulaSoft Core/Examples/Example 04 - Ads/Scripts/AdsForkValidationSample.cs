@@ -43,7 +43,7 @@ namespace NebulaSoft.Examples
 #if MODULE_ADSKIT
             components = new FrameworkAdsComponentBridge();
             components.Configure(settings, () => service, provider as AdsKitProvider);
-            VoxelBusters.AdsKit.AdsComponentBridge.Current = components;
+            NebulaSoft.AdsKit.AdsComponentBridge.Current = components;
 #endif
             consent.RequestConsent(result =>
             {
@@ -102,8 +102,8 @@ namespace NebulaSoft.Examples
             ConsentData.OnConsentUpdated -= OnConsentUpdated;
 #if MODULE_ADSKIT
             components?.Dispose();
-            if (VoxelBusters.AdsKit.AdsComponentBridge.Current == components)
-                VoxelBusters.AdsKit.AdsComponentBridge.Current = null;
+            if (NebulaSoft.AdsKit.AdsComponentBridge.Current == components)
+                NebulaSoft.AdsKit.AdsComponentBridge.Current = null;
 #endif
             lifetime?.Cancel();
             service?.Dispose();

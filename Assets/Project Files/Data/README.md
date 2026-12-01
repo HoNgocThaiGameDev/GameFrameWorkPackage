@@ -69,7 +69,7 @@ Skin database và level database của một game mới đặt ở đây.
 | Ads/Providers/AdsKitAdMobConsent | `AdsKitAdMobConsentConfig` | Bridge đọc kết quả CMP của framework, không mở form thứ hai | AdsKitProvider |
 | Ads/Providers/DummyAdsProvider | `DummyAdsProviderConfig` | Provider giả cho Editor/test; gán vào AdsModuleSettings khi cần | Hiện chưa được gán |
 
-Thêm gói IAP mới: tạo `RewardsSet` trong `IAP/Rewards`, thêm sản phẩm trong IAP Settings. Chỉnh AdsKit tại **Window → Voxel Busters → Ads Kit → Open Settings** bằng giao diện gốc; không cần thêm Catalog/Mapping cho placement mới. Thêm SDK quảng cáo: tạo asset provider trong `Ads/Providers` rồi gán vào AdsModuleSettings.
+Thêm gói IAP mới: tạo `RewardsSet` trong `IAP/Rewards`, thêm sản phẩm trong IAP Settings. Chỉnh AdsKit tại **Window → NebulaSoft → Ads → Open Settings** bằng giao diện gốc; không cần thêm Catalog/Mapping cho placement mới. Thêm SDK quảng cáo: tạo asset provider trong `Ads/Providers` rồi gán vào AdsModuleSettings.
 
 ## Engine
 

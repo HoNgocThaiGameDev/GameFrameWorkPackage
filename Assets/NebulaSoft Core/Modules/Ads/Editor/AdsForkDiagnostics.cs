@@ -20,7 +20,7 @@ namespace NebulaSoft.Ads.EditorTools
         private void OnGUI()
         {
             EditorGUILayout.LabelField("NebulaSoft Ads — based on AdsKit", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Fork 2.3.0-nebulasoft.2 · MIT attribution retained");
+            EditorGUILayout.LabelField("Fork 2.3.0-nebulasoft.3 · MIT attribution retained");
             EditorGUILayout.LabelField("SDK baseline: GMA 11.0.0 / MAX 8.6.2 / LevelPlay 9.3.0");
             EditorGUILayout.LabelField("Target", EditorUserBuildSettings.activeBuildTarget.ToString());
             settings = (AdsModuleSettings)EditorGUILayout.ObjectField("Module Settings", settings, typeof(AdsModuleSettings), false);
@@ -39,12 +39,12 @@ namespace NebulaSoft.Ads.EditorTools
                 EditorGUILayout.EndScrollView();
             }
 #if MODULE_ADSKIT
-            if (GUILayout.Button("Select SDK settings")) Selection.activeObject = VoxelBusters.AdsKit.AdsKitSettings.Instance;
-            if (Application.isPlaying && VoxelBusters.AdsKit.AdsManager.IsInitialised)
+            if (GUILayout.Button("Select SDK settings")) Selection.activeObject = NebulaSoft.AdsKit.AdsKitSettings.Instance;
+            if (Application.isPlaying && NebulaSoft.AdsKit.AdsManager.IsInitialised)
             {
-                if (GUILayout.Button("AdMob Inspector")) VoxelBusters.AdsKit.AdsManager.AdMob?.LaunchAdDebugger();
-                if (GUILayout.Button("MAX Mediation Debugger")) VoxelBusters.AdsKit.AdsManager.AppLovin?.LaunchAdDebugger();
-                if (GUILayout.Button("LevelPlay Test Suite")) VoxelBusters.AdsKit.AdsManager.LevelPlay?.LaunchAdDebugger();
+                if (GUILayout.Button("AdMob Inspector")) NebulaSoft.AdsKit.AdsManager.AdMob?.LaunchAdDebugger();
+                if (GUILayout.Button("MAX Mediation Debugger")) NebulaSoft.AdsKit.AdsManager.AppLovin?.LaunchAdDebugger();
+                if (GUILayout.Button("LevelPlay Test Suite")) NebulaSoft.AdsKit.AdsManager.LevelPlay?.LaunchAdDebugger();
             }
 #endif
         }
@@ -67,7 +67,7 @@ namespace NebulaSoft.Ads.EditorTools
 #if MODULE_ADSKIT
                     if (ads.Settings.Provider is AdsKitProviderConfig && !System.IO.File.Exists("Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml"))
                     {
-                        bool levelPlayEnabled = VoxelBusters.AdsKit.AdsKitSettings.Instance.NetworkSettingsArray.Any(n => n.IsEnabled && n.NetworkId == "LevelPlay");
+                        bool levelPlayEnabled = NebulaSoft.AdsKit.AdsKitSettings.Instance.NetworkSettingsArray.Any(n => n.IsEnabled && n.NetworkId == "LevelPlay");
                         if (levelPlayEnabled) throw new BuildFailedException("LevelPlay is enabled but its pinned native SDK dependencies are missing. Restore IronSourceSDKDependencies.xml.");
                     }
 #if MODULE_MAX
@@ -75,7 +75,7 @@ namespace NebulaSoft.Ads.EditorTools
                         throw new BuildFailedException("Disable MAX Terms and Privacy Policy Flow: framework UMP owns startup consent.");
 #endif
                     if (ads.Settings.Provider is AdsKitProviderConfig && !report.summary.options.HasFlag(BuildOptions.Development) &&
-                        VoxelBusters.AdsKit.AdsKitSettings.Instance.ForceTestMode)
+                        NebulaSoft.AdsKit.AdsKitSettings.Instance.ForceTestMode)
                         throw new BuildFailedException("Release ads build still uses Force Test Mode. Configure this game's app/ad-unit IDs before release.");
 #endif
                 }

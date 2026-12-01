@@ -2,7 +2,7 @@
 using System;
 using NebulaSoft.Ads;
 using UnityEditor;
-using VoxelBusters.AdsKit.Editor;
+using NebulaSoft.AdsKit.Editor;
 
 namespace NebulaSoft.Ads.EditorTools
 {
@@ -24,8 +24,6 @@ namespace NebulaSoft.Ads.EditorTools
             inspector = null;
         }
 
-        [MenuItem("Window/NebulaSoft/Ads/Open Settings")]
-        private static void OpenSettings() => AdsKitSettingsEditorUtility.OpenInProjectSettings();
     }
 
     [CustomEditor(typeof(AdsModuleSettings))]

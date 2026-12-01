@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace NebulaSoft
 {
-    [Define("MODULE_ADSKIT", "VoxelBusters.AdsKit.AdsManager", "Assets/Plugins/VoxelBusters/AdsKit")]
+    [Define("MODULE_ADSKIT", "NebulaSoft.AdsKit.AdsManager", "Assets/Plugins/NebulaSoft/AdsKit")]
     [Define("MODULE_MAX", "MaxSdk", "Assets/MaxSdk")]
     [Define("MODULE_LEVELPLAY", "Unity.Services.LevelPlay.LevelPlay", "Packages/com.unity.services.levelplay")]
     [CreateAssetMenu(menuName = "NebulaSoft/Ads/Providers/Ads Kit")]
@@ -32,7 +32,7 @@ namespace NebulaSoft
 #if MODULE_ADSKIT
             var result = new List<AdPlacementDefinition>();
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            var settings = VoxelBusters.AdsKit.AdsKitSettings.Instance;
+            var settings = NebulaSoft.AdsKit.AdsKitSettings.Instance;
             foreach (var meta in settings.PlacementMetaArray)
             {
                 if (string.IsNullOrWhiteSpace(meta.Name) || !ids.Add(meta.Name)) continue;
@@ -65,7 +65,7 @@ namespace NebulaSoft
         public override IEnumerable<string> ValidateProvider(AdsCatalog catalog)
         {
 #if MODULE_ADSKIT
-            var sdkSettings = VoxelBusters.AdsKit.AdsKitSettings.Instance;
+            var sdkSettings = NebulaSoft.AdsKit.AdsKitSettings.Instance;
             if (sdkSettings == null) yield return "Ads Kit settings are missing.";
             else if (!sdkSettings.IsEnabled) yield break;
             else
@@ -86,24 +86,24 @@ namespace NebulaSoft
         }
 
 #if MODULE_ADSKIT
-        private static IEnumerable<string> ValidateNetworks(VoxelBusters.AdsKit.AdsKitSettings settings)
+        private static IEnumerable<string> ValidateNetworks(NebulaSoft.AdsKit.AdsKitSettings settings)
         {
-            var networks = new Dictionary<string, VoxelBusters.AdsKit.AdNetworkSettings>(StringComparer.Ordinal);
-            var platform = VoxelBusters.CoreLibrary.ApplicationServices.GetActiveOrSimulationPlatform();
+            var networks = new Dictionary<string, NebulaSoft.AdsKit.AdNetworkSettings>(StringComparer.Ordinal);
+            var platform = NebulaSoft.CoreLibrary.ApplicationServices.GetActiveOrSimulationPlatform();
             bool mobile = platform == RuntimePlatform.Android || platform == RuntimePlatform.IPhonePlayer;
             foreach (var network in settings.NetworkSettingsArray)
             {
                 if (!network.IsEnabled) continue;
                 if (networks.ContainsKey(network.NetworkId)) { yield return "Duplicate network: " + network.NetworkId; continue; }
                 networks.Add(network.NetworkId, network);
-                if (!VoxelBusters.AdsKit.AdsManager.IsNetworkAvailable(network.NetworkId))
+                if (!NebulaSoft.AdsKit.AdsManager.IsNetworkAvailable(network.NetworkId))
                     yield return "Enabled ads network is missing its SDK or adapter: " + network.NetworkId;
                 if (mobile)
                 {
                     network.GetApiKeysForPlatform(platform, settings.IsTestMode, out var key, out _);
                     if (string.IsNullOrWhiteSpace(key)) yield return "App/SDK key is missing for " + network.NetworkId + " on " + platform;
                     var units = new HashSet<string>(StringComparer.Ordinal);
-                    foreach (var meta in network.AdMetaArray ?? Array.Empty<VoxelBusters.AdsKit.AdMeta>())
+                    foreach (var meta in network.AdMetaArray ?? Array.Empty<NebulaSoft.AdsKit.AdMeta>())
                     {
                         var unit = meta.GetAdUnitIdForPlatform(platform, settings.IsTestMode);
                         if (string.IsNullOrWhiteSpace(unit)) yield return "Ad unit ID is missing: " + network.NetworkId + "/" + meta.Placement;
@@ -114,10 +114,10 @@ namespace NebulaSoft
             if (networks.Count == 0) yield return "Enable at least one ads network.";
             foreach (var placement in settings.PlacementMetaArray)
             {
-                var order = placement.AdType == VoxelBusters.AdsKit.AdType.Banner ? settings.NetworkPreferenceMeta.Banner :
-                    placement.AdType == VoxelBusters.AdsKit.AdType.Interstitial ? settings.NetworkPreferenceMeta.Interstitial :
-                    placement.AdType == VoxelBusters.AdsKit.AdType.Video ? settings.NetworkPreferenceMeta.Video :
-                    placement.AdType == VoxelBusters.AdsKit.AdType.RewardedInterstitial ? settings.NetworkPreferenceMeta.RewardedInterstitial : settings.NetworkPreferenceMeta.RewardedVideo;
+                var order = placement.AdType == NebulaSoft.AdsKit.AdType.Banner ? settings.NetworkPreferenceMeta.Banner :
+                    placement.AdType == NebulaSoft.AdsKit.AdType.Interstitial ? settings.NetworkPreferenceMeta.Interstitial :
+                    placement.AdType == NebulaSoft.AdsKit.AdType.Video ? settings.NetworkPreferenceMeta.Video :
+                    placement.AdType == NebulaSoft.AdsKit.AdType.RewardedInterstitial ? settings.NetworkPreferenceMeta.RewardedInterstitial : settings.NetworkPreferenceMeta.RewardedVideo;
                 var seen = new HashSet<string>(StringComparer.Ordinal);
                 bool found = false;
                 foreach (var id in order ?? Array.Empty<string>())
@@ -125,7 +125,7 @@ namespace NebulaSoft
                     if (string.IsNullOrWhiteSpace(id)) { yield return "Empty network priority: " + placement.Name; continue; }
                     if (!seen.Add(id)) yield return "Duplicate network priority: " + placement.Name + "/" + id;
                     if (!networks.TryGetValue(id, out var network)) { yield return "Priority references a disabled or unknown network: " + id; continue; }
-                    if (Array.Exists(network.AdMetaArray ?? Array.Empty<VoxelBusters.AdsKit.AdMeta>(), meta => meta.Placement == placement.Name)) found = true;
+                    if (Array.Exists(network.AdMetaArray ?? Array.Empty<NebulaSoft.AdsKit.AdMeta>(), meta => meta.Placement == placement.Name)) found = true;
                 }
                 if (!found) yield return "No preferred enabled network maps placement: " + placement.Name;
             }

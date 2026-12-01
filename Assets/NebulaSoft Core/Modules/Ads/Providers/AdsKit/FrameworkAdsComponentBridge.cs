@@ -3,10 +3,10 @@ using System;
 using System.Collections.Generic;
 using NebulaSoft.Ads;
 using UnityEngine;
-using VoxelBusters.AdsKit;
-using VoxelBusters.CoreLibrary;
+using NebulaSoft.AdsKit;
+using NebulaSoft.CoreLibrary;
 using FrameworkAds = NebulaSoft.AdsManager;
-using SdkType = VoxelBusters.AdsKit.AdType;
+using SdkType = NebulaSoft.AdsKit.AdType;
 
 namespace NebulaSoft
 {

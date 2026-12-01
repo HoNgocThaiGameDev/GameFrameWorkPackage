@@ -6,7 +6,7 @@ Tài liệu cho developer và technical designer. Bản framework gốc dùng In
 
 Unity 6000.6.8f1 | Framework 1.9.3 | Init > Menu > Game
 
-NebulaSoft Ads fork 2.3.0-nebulasoft.2 | GMA 11.0.0 | MAX 8.6.2 | LevelPlay 9.3.0 | EDM4U 1.2.187
+NebulaSoft Ads fork 2.3.0-nebulasoft.3 | GMA 11.0.0 | MAX 8.6.2 | LevelPlay 9.3.0 | EDM4U 1.2.187
 
 Ads lifecycle/consent/upgrade details: [maintained Ads fork](ads-fork.md). Older upstream installation notes below are historical; the fork guide takes precedence for Ads setup.
 
@@ -419,7 +419,7 @@ Assets/
       Integration/           Adapter Firebase và Ads riêng của game
       Prefabs/               Bootstrap và prefab còn lại của game
   Addon/ThirdParty/UIEffect-5.9.6/
-  Plugins/VoxelBusters/       Ads Kit và CoreLibrary
+  Plugins/NebulaSoft/       Ads Kit và CoreLibrary
   GoogleMobileAds/            Google Mobile Ads SDK
   ExternalDependencyManager/  Resolver native dependency
   Resources/                 Ads Kit settings và banner options
@@ -985,7 +985,7 @@ AdsModule tạo và Dispose AdsService nên dùng composition. AdsSaveBridge gi�
 | GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset | App ID native Android/iOS |
 | IAdsService | Gameplay API; không expose vendor type |
 
-Chỉnh AdsKit qua **Window → Voxel Busters → Ads Kit → Open Settings** bằng Inspector gốc. Placement, format, Auto Load, network và Banner Options lấy trực tiếp từ đó; không cần chỉnh Catalog/Mapping lần nữa. Flag enabled/preload trong AdPlacement chỉ điều khiển provider dùng catalog như Dummy. Auto Init vẫn tắt để startup consent của framework điều khiển. Test IDs của Google đã gán Android/iOS; Force Test Mode đang bật. Provider được chọn là Ads Kit; có thể đổi sang Dummy bằng asset.
+Chỉnh AdsKit qua **Window → NebulaSoft → Ads → Open Settings** bằng Inspector gốc. Placement, format, Auto Load, network và Banner Options lấy trực tiếp từ đó; không cần chỉnh Catalog/Mapping lần nữa. Flag enabled/preload trong AdPlacement chỉ điều khiển provider dùng catalog như Dummy. Auto Init vẫn tắt để startup consent của framework điều khiển. Test IDs của Google đã gán Android/iOS; Force Test Mode đang bật. Provider được chọn là Ads Kit; có thể đổi sang Dummy bằng asset.
 
 ### Presenter thuần cho continue
 
@@ -1412,7 +1412,7 @@ Firebase/Facebook code được guard FIREBASE/FACEBOOK; tên handler không ch�
 
 Ví dụ metadata của dependency: `[Define("MODULE_X", assemblyType: "Vendor.Type")]` giúp tooling phát hiện package/type. Đó là metadata compile, không tạo instance hay dependency container. Khi package bị xóa cần tắt symbol tương ứng và kiểm tra compilation; không xóa toàn bộ editor tooling nằm trong core vì một công cụ ngoài core đã bị loại bỏ.
 
-Các symbol Ads hiện tại: MODULE_ADSKIT, MODULE_ADMOB và ENABLE_VOXELBUSTERS_ADS_KIT. MODULE_IAP/UNITY_IAP_NEW chỉ bật theo adapter Unity Purchasing tương ứng. FIREBASE/FACEBOOK theo dependency thực sự có. Kiểm tra từng target vì define của Android, iOS và Standalone có thể khác.
+Các symbol Ads hiện tại: MODULE_ADSKIT, MODULE_ADMOB và ENABLE_NEBULASOFT_ADS_KIT. MODULE_IAP/UNITY_IAP_NEW chỉ bật theo adapter Unity Purchasing tương ứng. FIREBASE/FACEBOOK theo dependency thực sự có. Kiểm tra từng target vì define của Android, iOS và Standalone có thể khác.
 
 Runtime/controller không cần gọi Inspector module. Editor script đặt trong Editor folder hoặc editor-only asmdef. Asset UIEffect vendor giữ nguyên; editor custom authoring của game không đặt trong vendor folder.
 

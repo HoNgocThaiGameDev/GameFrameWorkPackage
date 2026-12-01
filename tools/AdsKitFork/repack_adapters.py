@@ -1,11 +1,11 @@
-"""Rebuild the bundled adapter sources while retaining upstream archive paths/GUIDs."""
+"""Rebuild adapter sources and migrated paths while retaining original GUIDs."""
 import gzip
 import io
 import tarfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-packages = root / "Assets/Plugins/VoxelBusters/AdsKit/EditorResources/Packages"
+packages = root / "Assets/Plugins/NebulaSoft/AdsKit/EditorResources/Packages"
 for name in ("GoogleMobileAds", "AppLovin", "LevelPlay"):
     archive_path = packages / (name + "Adapter.unitypackage")
     output = io.BytesIO()
@@ -19,13 +19,16 @@ for name in ("GoogleMobileAds", "AppLovin", "LevelPlay"):
                 path_member = lookup.get(member.name.rsplit("/", 1)[0] + "/pathname")
                 if path_member is not None:
                     relative = source.extractfile(path_member).read().decode("utf-8-sig")
+                    relative = relative.replace("Assets/Plugins/VoxelBusters/", "Assets/Plugins/NebulaSoft/")
                     asset = (root / relative).resolve()
-                    allowed = root / "Assets/Plugins/VoxelBusters/AdsKit/Generated"
+                    allowed = root / "Assets/Plugins/NebulaSoft/AdsKit/Generated"
                     if not asset.is_relative_to(allowed):
                         raise ValueError("Unexpected adapter archive path: " + relative)
                     if asset.suffix == ".cs":
                         content = asset.read_bytes()
                         updated += 1
+            elif member.name.endswith("/pathname"):
+                content = content.replace(b"Assets/Plugins/VoxelBusters/", b"Assets/Plugins/NebulaSoft/")
             if content is not None:
                 member.size = len(content)
             member.mtime = 0

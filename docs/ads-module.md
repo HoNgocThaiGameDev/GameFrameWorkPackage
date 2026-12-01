@@ -1,6 +1,6 @@
 # Ads module
 
-Module API version: **1.2.0**. Current implementation is **NebulaSoft fork 2.3.0-nebulasoft.2**; see [fork ownership, migration and verification](ads-fork.md). The following installation history describes the original upstream baseline.
+Module API version: **1.2.0**. Current implementation is **NebulaSoft fork 2.3.0-nebulasoft.3**; see [fork ownership, migration and verification](ads-fork.md). The following installation history describes the original upstream baseline.
 
  Implemented in the original GameFrameWorkPackage, using its existing InitModule system without a DI container. **Ads Kit 2.3.0** and **Google Mobile Ads 11.0.0** are installed, with **EDM4U 1.2.187** and the bundled AdMob adapter. The selected provider is Ads Kit in forced test mode, using Google's test app/ad-unit IDs.
 
@@ -35,11 +35,11 @@ Assets are under `Assets/Project Files/Data/Monetization/Ads` (placements in `Pl
 | AdsKitProvider | Uses original settings; optional old gameplay aliases | No mappings required |
 | AdsKitAdMobConsent | Consent provider factory | Consumes the framework startup CMP result |
 
-For AdsKit, configure ads in **Window → Voxel Busters → Ads Kit → Open Settings** using the original inspector. Add/remove placements, select formats, toggle Auto Load, assign Banner Ad Options, enable networks and set their platform IDs/preferences there. Runtime definitions and no-code placement lookup use those settings directly; do not create another catalog or mapping for each new placement. Existing gameplay placement references/aliases still work. The legacy default format reference is retained when present; otherwise the first original placement of that format is used.
+For AdsKit, configure ads in **Window → NebulaSoft → Ads → Open Settings** using the original inspector. Add/remove placements, select formats, toggle Auto Load, assign Banner Ad Options, enable networks and set their platform IDs/preferences there. Runtime definitions and no-code placement lookup use those settings directly; do not create another catalog or mapping for each new placement. Existing gameplay placement references/aliases still work. The legacy default format reference is retained when present; otherwise the first original placement of that format is used.
 
 Catalog providers such as Dummy still use AdPlacement assets with stable ID, format, enabled, preload and cooldown, included in an AdsCatalog.
 
-Vendor settings live at `Assets/Resources/AdsKitSettings.asset`, banner options at `Assets/Resources/DefaultBannerAdOptions.asset`, and Google settings at `Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset`. Open them through **Window → Voxel Busters → Ads Kit → Open Settings**. Auto Init On Start is off; the module owns initialization. Original Auto Load flags control initial loading (including banners) and subsequent reload/retry; the currently saved flags are off. Legacy Load Ads On Start is ignored for AdsKit; banners are shown by explicit gameplay/no-code actions. A separate consent config asset is optional: the provider uses the framework CMP bridge by default. Dummy remains available by selecting its provider asset.
+Vendor settings live at `Assets/Resources/AdsKitSettings.asset`, banner options at `Assets/Resources/DefaultBannerAdOptions.asset`, and Google settings at `Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset`. Open them through **Window → NebulaSoft → Ads → Open Settings**. Auto Init On Start is off; the module owns initialization. Original Auto Load flags control initial loading (including banners) and subsequent reload/retry; the currently saved flags are off. Legacy Load Ads On Start is ignored for AdsKit; banners are shown by explicit gameplay/no-code actions. A separate consent config asset is optional: the provider uses the framework CMP bridge by default. Dummy remains available by selecting its provider asset.
 
 For Editor ad simulation, use an Android or iOS build target: Ads Kit selects platform-specific unit IDs from the active target. Android is configured in this project. Force Test Mode stays on until a new game's own app/ad-unit IDs are supplied and native behavior is verified. Both platform app IDs and all three unit IDs currently belong to Google's test inventory.
 

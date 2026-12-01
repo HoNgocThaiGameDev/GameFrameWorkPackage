@@ -9,13 +9,14 @@ import argparse
 import hashlib
 import json
 import re
+import tarfile
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FORK = ROOT / "Assets/Plugins/VoxelBusters/AdsKit"
+FORK = ROOT / "Assets/Plugins/NebulaSoft/AdsKit"
 LOCK = FORK / "fork-files.json"
-FOLDERS = (FORK, ROOT / "Assets/Plugins/VoxelBusters/CoreLibrary")
+FOLDERS = (FORK, ROOT / "Assets/Plugins/NebulaSoft/CoreLibrary")
 
 
 def inventory():
@@ -72,13 +73,57 @@ def main():
                 if name.startswith("AdsKit/Editor/Inspectors/") or name in {
                     "AdsKit/Editor/AdsKitMenuManager.cs", "AdsKit/Editor/AdsKitSettingsEditorUtility.cs"}}
     for name, digest in ui_files.items():
-        raw = (ROOT / "Assets/Plugins/VoxelBusters" / name).read_bytes().replace(b"\r\n", b"\n")
+        raw = (ROOT / "Assets/Plugins/NebulaSoft" / name).read_bytes().replace(b"\r\n", b"\n")
+        # Branding is intentionally different; the underlying controls/layout stay upstream.
+        if name == "AdsKit/Editor/Inspectors/AdsKitSettingsInspector.cs":
+            raw = re.sub(rb"        // NEBULASOFT_BRANDING_BEGIN\n.*?        // NEBULASOFT_BRANDING_END\n\n", b"", raw, flags=re.S)
+            raw = re.sub(rb"            // NEBULASOFT_CREDITS_BEGIN\n.*?            // NEBULASOFT_CREDITS_END\n", b"", raw, flags=re.S)
+            raw = re.sub(rb'new ButtonMeta\(label: "Documentation",  onClick:', b'new ButtonMeta(label: "Tutorials",      onClick:', raw)
+            raw = re.sub(rb'new ButtonMeta\(label: "Changelog",      onClick:', b'new ButtonMeta(label: "Discord",        onClick:', raw)
+            raw = re.sub(rb'new ButtonMeta\(label: "Third-party notices", onClick:', b'new ButtonMeta(label: "Write Review",\tonClick:', raw)
+            raw = re.sub(rb'new ButtonMeta\(label: "Module guide",   onClick:', b'new ButtonMeta(label: "Subscribe",\t\tonClick:', raw)
+        elif name == "AdsKit/Editor/AdsKitMenuManager.cs":
+            raw = raw.replace(b'"Window/NebulaSoft/Ads"', b'"Window/Voxel Busters/Ads Kit"')
+        elif name == "AdsKit/Editor/AdsKitSettingsEditorUtility.cs":
+            raw = raw.replace(b'"Project/NebulaSoft/Ads"', b'"Project/Voxel Busters/Ads Kit"')
+        raw = re.sub(rb'^[ \t]*\[UnityEngine.Scripting.APIUpdating.MovedFrom\([^\n]+\)\]\n', b'', raw, flags=re.M)
+        raw = raw.replace(b'NebulaSoft.AdsKit', b'VoxelBusters.AdsKit').replace(b'NebulaSoft.CoreLibrary', b'VoxelBusters.CoreLibrary')
+        raw = raw.replace(b'ENABLE_NEBULASOFT_ADS_KIT', b'ENABLE_VOXELBUSTERS_ADS_KIT')
+        raw = raw.replace(b'com.nebulasoft.adskit', b'com.voxelbusters.adskit')
+        raw = raw.replace(b'new nebulasoft.adskit()', b'new voxelbusters.adskit()')
         assert hashlib.sha256(raw).hexdigest() == digest, f"Original Ads Kit authoring UI changed: {name}"
-    print(f"PASS: {len(ui_files)} original Ads Kit inspector/drawer/menu entry files match upstream 2.3.0.")
+    print(f"PASS: {len(ui_files)} Ads Kit authoring files match upstream 2.3.0 after explicit branding substitutions.")
+    migration_path = ROOT / "output/AdsKitFork/namespace-migration.json"
+    migration = json.loads(migration_path.read_text(encoding="utf8"))
+    for name, guid in migration["preservedGuids"].items():
+        assert (ROOT / name).exists(), f"Migrated asset is missing: {name}"
+        raw = (ROOT / name).read_bytes()
+        assert re.search(rb"^guid: " + guid.encode() + rb"\r?$", raw, re.M), f"Migrated GUID changed: {name}"
+    for item in migration["removedFiles"]:
+        assert not (ROOT / item["path"]).exists(), f"Retired promotion/bridge asset returned: {item['path']}"
+    print(f"PASS: {len(migration['preservedGuids'])} migrated GUIDs retained; {len(migration['removedFiles'])} unused assets retired.")
+    assert not (ROOT / migration["sourceRoot"]).exists(), "Old plugin root must not remain installed"
+    for folder in FOLDERS:
+        for path in folder.rglob("*.cs"):
+            source = path.read_text(encoding="utf-8-sig")
+            assert not re.search(r"^\s*(namespace|using)\s+VoxelBusters\b", source, re.M), f"Old namespace in {path}"
+        for path in folder.rglob("*.asmdef"):
+            assert "VoxelBusters" not in path.read_text(encoding="utf8"), f"Old assembly reference in {path}"
+    for item in migration["typeMappings"]:
+        source = (ROOT / item["file"]).read_text(encoding="utf-8-sig")
+        assert item["sourceAssembly"] in source and "APIUpdating.MovedFrom" in source, f"Missing type migration: {item['file']}"
+    for path in (FORK / "EditorResources/Packages").glob("*Adapter.unitypackage"):
+        with tarfile.open(path, "r:gz") as archive:
+            for member in archive.getmembers():
+                if member.isfile() and member.name.endswith("/pathname"):
+                    asset_path = archive.extractfile(member).read().decode("utf-8-sig")
+                    assert asset_path.startswith("Assets/Plugins/NebulaSoft/AdsKit/Generated"), f"Old adapter installation path: {asset_path}"
+    print("PASS: NebulaSoft namespaces, assembly references, type migrations and adapter install paths.")
     if args.export:
         destination = args.export.resolve()
         destination.parent.mkdir(parents=True, exist_ok=True)
         paths = set(current) | {LOCK.relative_to(ROOT).as_posix()}
+        paths.update(["Assets/Plugins/NebulaSoft.meta", "Assets/Plugins/NebulaSoft/AdsKit.meta", "Assets/Plugins/NebulaSoft/CoreLibrary.meta", "output/AdsKitFork/namespace-migration.json"])
         for folder in (ROOT / "Assets/NebulaSoft Core/Modules/Ads", ROOT / "Assets/NebulaSoft Core/Modules/Consent", ROOT / "Assets/NebulaSoft Core/Examples/Example 04 - Ads"):
             paths.update(p.relative_to(ROOT).as_posix() for p in folder.rglob("*") if p.is_file())
         paths.update(["docs/ads-fork.md", "docs/ads-module.md", "docs/consent-module.md", "THIRD_PARTY_NOTICES.md", "tools/AdsKitFork/audit_fork.py", "tools/AdsKitFork/repack_adapters.py", "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml", "Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml.meta"])

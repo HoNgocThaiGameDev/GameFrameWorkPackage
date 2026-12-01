@@ -324,7 +324,8 @@ namespace NebulaSoft.Tests
             foreach (var assembly in typeof(AdsService).Assembly.GetReferencedAssemblies())
             {
                 Assert.That(assembly.Name, Does.Not.StartWith("Unity"));
-                Assert.That(assembly.Name, Does.Not.StartWith("VoxelBusters"));
+                Assert.That(assembly.Name, Does.Not.StartWith("NebulaSoft.AdsKit"));
+                Assert.That(assembly.Name, Does.Not.StartWith("NebulaSoft.CoreLibrary"));
                 Assert.That(assembly.Name, Is.Not.EqualTo("Assembly-CSharp"));
             }
         }

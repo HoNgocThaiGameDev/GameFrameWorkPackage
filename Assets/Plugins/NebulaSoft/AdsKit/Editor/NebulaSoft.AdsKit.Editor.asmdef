@@ -1,0 +1,20 @@
+{
+  "name": "NebulaSoft.AdsKit.Editor",
+  "references": [
+    "NebulaSoft.CoreLibrary",
+    "NebulaSoft.CoreLibrary.NativePlugins",
+    "NebulaSoft.CoreLibrary.Editor",
+    "NebulaSoft.AdsKit",
+    "NebulaSoft.CoreLibrary.Editor.NativePlugins"
+  ],
+  "optionalUnityReferences": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": []
+}

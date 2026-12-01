@@ -5,11 +5,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using NebulaSoft.Ads;
 using UnityEngine;
-using VoxelBusters.AdsKit;
-using VoxelBusters.AdsKit.Adapters;
-using VoxelBusters.CoreLibrary;
-using SdkAds = VoxelBusters.AdsKit.AdsManager;
-using SdkAdType = VoxelBusters.AdsKit.AdType;
+using NebulaSoft.AdsKit;
+using NebulaSoft.AdsKit.Adapters;
+using NebulaSoft.CoreLibrary;
+using SdkAds = NebulaSoft.AdsKit.AdsManager;
+using SdkAdType = NebulaSoft.AdsKit.AdType;
 
 namespace NebulaSoft
 {
@@ -95,7 +95,7 @@ namespace NebulaSoft
             HideBanner(true);
             var configuration = CreateConsentProvider() is FrameworkConsentFormProvider bridge
                 ? bridge.CreateConfiguration()
-                : new ApplicationPrivacyConfiguration(VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: allowed);
+                : new ApplicationPrivacyConfiguration(NebulaSoft.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: allowed);
             SdkAds.ApplyFrameworkPrivacy(configuration);
         }
         private string Resolve(AdPlacementDefinition placement) => mappings[placement.Id];
@@ -302,7 +302,7 @@ namespace NebulaSoft
             if (SdkAds.IsInitialised)
             {
                 SdkAds.ConfigureFrameworkPlacements(Array.Empty<string>(), Array.Empty<string>());
-                SdkAds.ApplyFrameworkPrivacy(new ApplicationPrivacyConfiguration(VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: false, usesExternalCmp: true));
+                SdkAds.ApplyFrameworkPrivacy(new ApplicationPrivacyConfiguration(NebulaSoft.CoreLibrary.ConsentStatus.NotDetermined, canRequestAds: false, usesExternalCmp: true));
             }
             disposed = true;
             foreach (var detach in detachContentHandlers.ToArray()) detach();

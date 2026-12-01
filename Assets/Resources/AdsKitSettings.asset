@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37e64e32fb2cd4151be3655efff4145f, type: 3}
   m_Name: AdsKitSettings
-  m_EditorClassIdentifier: VoxelBusters.AdsKit::VoxelBusters.AdsKit.AdsKitSettings
+  m_EditorClassIdentifier: NebulaSoft.AdsKit::NebulaSoft.AdsKit.AdsKitSettings
   m_isEnabled: 1
   m_forceTestMode: 1
   m_autoLoadRetryDelay: 15

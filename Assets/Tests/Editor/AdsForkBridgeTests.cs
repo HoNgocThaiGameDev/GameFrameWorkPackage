@@ -7,7 +7,7 @@ using NebulaSoft.Ads;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using VoxelBusters.CoreLibrary;
+using NebulaSoft.CoreLibrary;
 using Assert = NUnit.Framework.Assert;
 
 namespace NebulaSoft.Tests
@@ -88,7 +88,7 @@ namespace NebulaSoft.Tests
             form.ShowConsentForm(callback: (value, error) => { Assert.That(error, Is.Null); allowed = value.CanRequestAds; });
             Assert.That(allowed, Is.True);
             Assert.That(consent.Requests, Is.Zero);
-            Assert.That(form.CreateConfiguration().UsageConsent, Is.EqualTo(VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined));
+            Assert.That(form.CreateConfiguration().UsageConsent, Is.EqualTo(NebulaSoft.CoreLibrary.ConsentStatus.NotDetermined));
             ConsentData.SetConsentGiven(false);
             form.ShowConsentForm(callback: (value, error) => Assert.That(error, Is.Not.Null));
         }
@@ -97,7 +97,7 @@ namespace NebulaSoft.Tests
         public void InstalledAdapters_AreAvailableForAllThreeBackends()
         {
             foreach (var id in new[] { "AdMob", "AppLovin", "LevelPlay" })
-                Assert.That(VoxelBusters.AdsKit.AdsManager.IsNetworkAvailable(id), Is.True, id + " SDK or adapter is missing");
+                Assert.That(NebulaSoft.AdsKit.AdsManager.IsNetworkAvailable(id), Is.True, id + " SDK or adapter is missing");
         }
 
         private sealed class CountingConsent : IConsentProvider
@@ -135,19 +135,66 @@ namespace NebulaSoft.Tests
 #if MODULE_ADSKIT
 namespace NebulaSoft.Tests
 {
+    public sealed class AdsForkMigrationTests
+    {
+        [Test]
+        public void RenamedSdk_UsesNebulaSoftNamespacesAndAssemblies()
+        {
+            Assert.That(typeof(NebulaSoft.AdsKit.AdsManager).Assembly.GetName().Name, Is.EqualTo("NebulaSoft.AdsKit"));
+            Assert.That(typeof(NebulaSoft.CoreLibrary.Error).Assembly.GetName().Name, Is.EqualTo("NebulaSoft.CoreLibrary"));
+            Assert.That(AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name.StartsWith("VoxelBusters.")), Is.False);
+        }
+
+        [Test]
+        public void SerializedSdkTypes_RetainOriginalTypeMigrationMetadata()
+        {
+            foreach (var type in new[] { typeof(NebulaSoft.AdsKit.AdsKitSettings), typeof(NebulaSoft.AdsKit.BannerAdOptionsAsset), typeof(NebulaSoft.AdsKit.AdsKitLoadAdComponent) })
+            {
+                var attribute = type.GetCustomAttributesData().Single(a => a.AttributeType == typeof(UnityEngine.Scripting.APIUpdating.MovedFromAttribute));
+                Assert.That(attribute.ConstructorArguments[1].Value, Is.EqualTo("VoxelBusters.AdsKit"));
+                Assert.That(attribute.ConstructorArguments[2].Value, Is.EqualTo("VoxelBusters.AdsKit"));
+            }
+        }
+
+        [Test]
+        public void ExistingResourceAssets_KeepScriptGuidsAndLoadRenamedTypes()
+        {
+            var settings = AssetDatabase.LoadAssetAtPath<NebulaSoft.AdsKit.AdsKitSettings>("Assets/Resources/AdsKitSettings.asset");
+            var options = AssetDatabase.LoadAssetAtPath<NebulaSoft.AdsKit.BannerAdOptionsAsset>("Assets/Resources/DefaultBannerAdOptions.asset");
+            Assert.That(settings, Is.Not.Null);
+            Assert.That(options, Is.Not.Null);
+            Assert.That(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(MonoScript.FromScriptableObject(settings))), Is.EqualTo("37e64e32fb2cd4151be3655efff4145f"));
+            Assert.That(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(MonoScript.FromScriptableObject(options))), Is.EqualTo("5970d4e4f7edc43ab8e638af0092f440"));
+            Assert.That(settings.PlacementMetaArray.Length, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void UpstreamPromotionProviders_AndOldPluginRootAreRemoved()
+        {
+            Assert.That(AssetDatabase.IsValidFolder("Assets/Plugins/VoxelBusters"), Is.False);
+            var types = typeof(NebulaSoft.CoreLibrary.Editor.SettingsObjectInspector).Assembly.GetTypes();
+            Assert.That(types.Any(t => t.Name == "ProxySettingsProvider" || t.Name == "ProxyMenuManager" || t.Name == "InstallPath"), Is.False);
+        }
+    }
+}
+#endif
+
+#if MODULE_ADSKIT
+namespace NebulaSoft.Tests
+{
     public sealed class AdsKitAuthoringTests
     {
-        private VoxelBusters.AdsKit.AdsKitSettings previous, sdk;
+        private NebulaSoft.AdsKit.AdsKitSettings previous, sdk;
         private AdsKitProviderConfig provider;
         private AdsModuleSettings module;
         private AdPlacement alias;
-        private static readonly System.Reflection.FieldInfo SharedSettings = typeof(VoxelBusters.AdsKit.AdsKitSettings)
+        private static readonly System.Reflection.FieldInfo SharedSettings = typeof(NebulaSoft.AdsKit.AdsKitSettings)
             .GetField("s_sharedInstance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
 
         [SetUp]
         public void SetUp()
         {
-            previous = VoxelBusters.AdsKit.AdsKitSettings.Instance;
+            previous = NebulaSoft.AdsKit.AdsKitSettings.Instance;
             sdk = UnityEngine.Object.Instantiate(previous);
             SharedSettings.SetValue(null, sdk);
             provider = ScriptableObject.CreateInstance<AdsKitProviderConfig>();
@@ -178,9 +225,9 @@ namespace NebulaSoft.Tests
         [Test]
         public void PlacementAndAutoLoadEdits_AreUsedWithoutCreatingFrameworkAssets()
         {
-            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("new_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, false));
+            SetPlacements(new NebulaSoft.AdsKit.AdPlacementMeta("new_reward", NebulaSoft.AdsKit.AdType.RewardedVideo, false));
             Assert.That(module.CreateDefinitions().Single().Preload, Is.False);
-            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("new_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, true));
+            SetPlacements(new NebulaSoft.AdsKit.AdPlacementMeta("new_reward", NebulaSoft.AdsKit.AdType.RewardedVideo, true));
             var definition = module.CreateDefinitions().Single();
             Assert.That(definition.Id, Is.EqualTo("new_reward"));
             Assert.That(definition.Format, Is.EqualTo(AdFormat.Rewarded));
@@ -191,7 +238,7 @@ namespace NebulaSoft.Tests
         [Test]
         public void LegacyAlias_KeepsGameplayIdButUsesOriginalFormatAndAutoLoad()
         {
-            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("native_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, true));
+            SetPlacements(new NebulaSoft.AdsKit.AdPlacementMeta("native_reward", NebulaSoft.AdsKit.AdType.RewardedVideo, true));
             alias = ScriptableObject.CreateInstance<AdPlacement>();
             Set(alias, "id", "old_gameplay_id");
             Set(alias, "format", AdFormat.Interstitial);
@@ -212,11 +259,11 @@ namespace NebulaSoft.Tests
             Assert.That(module.CreateDefinitions(), Is.Empty, "Removing a placement in Ads Kit must remove its stale alias too.");
         }
 
-        [TestCase(VoxelBusters.AdsKit.AdType.Video, AdFormat.Interstitial)]
-        [TestCase(VoxelBusters.AdsKit.AdType.RewardedInterstitial, AdFormat.Rewarded)]
-        public void OriginalExtendedFormats_KeepTheirNativeSettings(VoxelBusters.AdsKit.AdType type, AdFormat format)
+        [TestCase(NebulaSoft.AdsKit.AdType.Video, AdFormat.Interstitial)]
+        [TestCase(NebulaSoft.AdsKit.AdType.RewardedInterstitial, AdFormat.Rewarded)]
+        public void OriginalExtendedFormats_KeepTheirNativeSettings(NebulaSoft.AdsKit.AdType type, AdFormat format)
         {
-            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("extended", type, false));
+            SetPlacements(new NebulaSoft.AdsKit.AdPlacementMeta("extended", type, false));
             Assert.That(module.CreateDefinitions().Single().Format, Is.EqualTo(format));
             using (var runtime = provider.CreateProvider()) Assert.That(runtime.Id, Is.EqualTo("AdsKit"));
             Assert.That(sdk.PlacementMetaArray.Single().AdType, Is.EqualTo(type));
@@ -233,7 +280,7 @@ namespace NebulaSoft.Tests
         [Test]
         public void NoCode_NewPlacementWorksWithoutCatalogOrMapping()
         {
-            SetPlacements(new VoxelBusters.AdsKit.AdPlacementMeta("new_reward", VoxelBusters.AdsKit.AdType.RewardedVideo, false));
+            SetPlacements(new NebulaSoft.AdsKit.AdPlacementMeta("new_reward", NebulaSoft.AdsKit.AdType.RewardedVideo, false));
             var backend = new AuthoringProvider();
             using (var service = new AdsService(backend, module.CreateDefinitions(), () => 0))
             {
@@ -249,7 +296,7 @@ namespace NebulaSoft.Tests
             }
         }
 
-        private void SetPlacements(params VoxelBusters.AdsKit.AdPlacementMeta[] placements) => Set(sdk, "m_placementMetaArray", placements);
+        private void SetPlacements(params NebulaSoft.AdsKit.AdPlacementMeta[] placements) => Set(sdk, "m_placementMetaArray", placements);
         private static void Set(object target, string field, object value) => target.GetType()
             .GetField(field, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(target, value);
 

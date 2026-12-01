@@ -37,9 +37,9 @@ namespace NebulaSoft
             ConsentData.OnConsentUpdated += ApplyConsentState;
             ApplyConsentState(ConsentData.IsConsentGiven);
 #if MODULE_ADSKIT
-            componentBridge = VoxelBusters.AdsKit.AdsComponentBridge.Current as FrameworkAdsComponentBridge ?? new FrameworkAdsComponentBridge();
+            componentBridge = NebulaSoft.AdsKit.AdsComponentBridge.Current as FrameworkAdsComponentBridge ?? new FrameworkAdsComponentBridge();
             componentBridge.Configure(settings, () => service, provider as AdsKitProvider);
-            VoxelBusters.AdsKit.AdsComponentBridge.Current = componentBridge;
+            NebulaSoft.AdsKit.AdsComponentBridge.Current = componentBridge;
 #endif
         }
 

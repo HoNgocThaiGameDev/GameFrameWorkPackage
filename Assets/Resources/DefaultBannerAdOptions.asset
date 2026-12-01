@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5970d4e4f7edc43ab8e638af0092f440, type: 3}
   m_Name: DefaultBannerAdOptions
-  m_EditorClassIdentifier: VoxelBusters.AdsKit::VoxelBusters.AdsKit.BannerAdOptionsAsset
+  m_EditorClassIdentifier: NebulaSoft.AdsKit::NebulaSoft.AdsKit.BannerAdOptionsAsset
   m_positionPreset: 0
   m_absolutePosition: {x: 0, y: 0}
   m_sizeType: Custom

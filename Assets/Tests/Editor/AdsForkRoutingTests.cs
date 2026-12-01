@@ -5,10 +5,10 @@ using System.Reflection;
 using NebulaSoft.Ads;
 using NUnit.Framework;
 using UnityEngine;
-using VoxelBusters.AdsKit;
-using VoxelBusters.AdsKit.Adapters;
-using VoxelBusters.CoreLibrary;
-using SdkConsent = VoxelBusters.CoreLibrary.ConsentStatus;
+using NebulaSoft.AdsKit;
+using NebulaSoft.AdsKit.Adapters;
+using NebulaSoft.CoreLibrary;
+using SdkConsent = NebulaSoft.CoreLibrary.ConsentStatus;
 using Assert = NUnit.Framework.Assert;
 
 namespace NebulaSoft.Tests
@@ -29,13 +29,13 @@ namespace NebulaSoft.Tests
             manager = AdsManagerImpl.Create("Ads fork routing test", settings);
             objects.Add(manager.gameObject);
             manager.GetAdPlacementMetaWithPlacement("test");
-            Set(manager, "m_placementMetaArray", new[] { new AdPlacementMeta("test", VoxelBusters.AdsKit.AdType.Interstitial, false) });
+            Set(manager, "m_placementMetaArray", new[] { new AdPlacementMeta("test", NebulaSoft.AdsKit.AdType.Interstitial, false) });
             Set(manager, "m_privacyConfig", new ApplicationPrivacyConfiguration(SdkConsent.NotDetermined, canRequestAds: true));
             Set(manager, "<IsInitialised>k__BackingField", true);
             first = Network("First"); second = Network("Second");
             Set(manager, "m_activeNetworks", new AdNetworkAdapter[] { first, second });
-            Set(manager, "m_networkPreferenceMap", new Dictionary<VoxelBusters.AdsKit.AdType, AdNetworkAdapter[]>
-            { [VoxelBusters.AdsKit.AdType.Interstitial] = new AdNetworkAdapter[] { first, second } });
+            Set(manager, "m_networkPreferenceMap", new Dictionary<NebulaSoft.AdsKit.AdType, AdNetworkAdapter[]>
+            { [NebulaSoft.AdsKit.AdType.Interstitial] = new AdNetworkAdapter[] { first, second } });
             manager.PreferredLoadAdMode = LoadAdMode.Sequential;
         }
 
@@ -75,19 +75,19 @@ namespace NebulaSoft.Tests
         public void NoCode_BannerOptionsReachSdkWithoutCatalogOrMappings()
         {
             var sharedSettings = typeof(AdsKitSettings).GetField("s_sharedInstance", BindingFlags.NonPublic | BindingFlags.Static);
-            var sharedManager = typeof(VoxelBusters.AdsKit.AdsManager).GetProperty("SharedInstance", BindingFlags.NonPublic | BindingFlags.Static);
+            var sharedManager = typeof(NebulaSoft.AdsKit.AdsManager).GetProperty("SharedInstance", BindingFlags.NonPublic | BindingFlags.Static);
             var oldSettings = sharedSettings.GetValue(null);
             var oldManager = sharedManager.GetValue(null);
             var oldConsent = ConsentData.IsConsentGiven;
             var oldConsentProvider = ConsentData.Provider;
             var providerConfig = ScriptableObject.CreateInstance<AdsKitProviderConfig>();
             var module = ScriptableObject.CreateInstance<AdsModuleSettings>();
-            var meta = new[] { new AdPlacementMeta("test", VoxelBusters.AdsKit.AdType.Banner, false) };
+            var meta = new[] { new AdPlacementMeta("test", NebulaSoft.AdsKit.AdType.Banner, false) };
             Set(settings, "m_placementMetaArray", meta);
             Set(settings, "m_isEnabled", true);
             Set(manager, "m_placementMetaArray", meta);
-            Set(manager, "m_networkPreferenceMap", new Dictionary<VoxelBusters.AdsKit.AdType, AdNetworkAdapter[]>
-                { [VoxelBusters.AdsKit.AdType.Banner] = new AdNetworkAdapter[] { first, second } });
+            Set(manager, "m_networkPreferenceMap", new Dictionary<NebulaSoft.AdsKit.AdType, AdNetworkAdapter[]>
+                { [NebulaSoft.AdsKit.AdType.Banner] = new AdNetworkAdapter[] { first, second } });
             Set(module, "provider", providerConfig);
             try
             {
@@ -225,7 +225,7 @@ namespace NebulaSoft.Tests
         [Test]
         public void Scheduler_HandlesReloadAndDoesNotSkipNextOperationWhenCurrentCompletes()
         {
-            var type = typeof(VoxelBusters.CoreLibrary.AsyncOperation<LoadAdResult>).Assembly.GetType("VoxelBusters.CoreLibrary.AsyncOperationManager");
+            var type = typeof(NebulaSoft.CoreLibrary.AsyncOperation<LoadAdResult>).Assembly.GetType("NebulaSoft.CoreLibrary.AsyncOperationManager");
             var targetsField = type.GetField("s_targets", BindingFlags.NonPublic | BindingFlags.Static);
             var update = type.GetMethod("UpdateTargets", BindingFlags.NonPublic | BindingFlags.Static);
             var previous = targetsField.GetValue(null);
@@ -269,12 +269,12 @@ namespace NebulaSoft.Tests
         public override void DiscardAd(string placement) => Discards++;
         public override void SetPaused(bool paused) { }
         public override void SetPrivacyConfiguration(ApplicationPrivacyConfiguration config) { }
-        public override void SetUser(VoxelBusters.CoreLibrary.User user) { }
+        public override void SetUser(NebulaSoft.CoreLibrary.User user) { }
         public override void SetUserSettings(UserSettings settings) { }
         public override void SetOrientation(ScreenOrientation orientation) { }
-        public void Respond(bool success) => SendLoadAdStateChangeEvent(new AdNetworkLoadAdStateInfo("unit", VoxelBusters.AdsKit.AdType.Interstitial,
+        public void Respond(bool success) => SendLoadAdStateChangeEvent(new AdNetworkLoadAdStateInfo("unit", NebulaSoft.AdsKit.AdType.Interstitial,
             NetworkId, "test", success ? AdPlacementState.ReadyToShow : AdPlacementState.LoadFailed,
-            success ? null : VoxelBusters.AdsKit.AdError.LoadFail("no fill")));
+            success ? null : NebulaSoft.AdsKit.AdError.LoadFail("no fill")));
     }
 }
 #endif

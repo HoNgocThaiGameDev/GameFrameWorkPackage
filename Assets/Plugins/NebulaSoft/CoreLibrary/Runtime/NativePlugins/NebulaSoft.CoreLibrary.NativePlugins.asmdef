@@ -1,0 +1,14 @@
+{
+    "name": "NebulaSoft.CoreLibrary.NativePlugins",
+    "references": [
+        "NebulaSoft.CoreLibrary"
+    ],
+    "optionalUnityReferences": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": []
+}

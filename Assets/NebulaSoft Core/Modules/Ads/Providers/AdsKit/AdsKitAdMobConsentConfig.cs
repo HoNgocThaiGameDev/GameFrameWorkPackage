@@ -1,7 +1,7 @@
 #if MODULE_ADSKIT
 using System;
 using UnityEngine;
-using VoxelBusters.AdsKit;
+using NebulaSoft.AdsKit;
 
 namespace NebulaSoft
 {

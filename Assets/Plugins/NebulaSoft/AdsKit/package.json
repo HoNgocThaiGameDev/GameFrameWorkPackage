@@ -1,0 +1,28 @@
+{
+  "name": "com.nebulasoft.adskit",
+  "displayName": "NebulaSoft Ads",
+  "version": "2.3.0-nebulasoft.3",
+  "unity": "2021.3",
+  "unityRelease": "45f2",
+  "description": "Ads Kit is an Unity plugin that simplifies ad integration across multiple ad networks - AdMob, AppLovin, LevelPlay. With a unified API, you can easily manage Banner, Interstitial, and Rewarded ads, reducing the complexity of handling different SDKs.",
+  "documentationUrl": "https://github.com/HoNgocThaiGameDev/GameFrameWorkPackage/blob/experiment-ads-module/docs/ads-fork.md",
+  "keywords": [
+    "ads",
+    "admob",
+    "levelplay",
+    "banner",
+    "interstitial",
+    "rewarded ad",
+    "monetize",
+    "ads kit",
+    "unity"
+  ],
+  "dependencies": {
+    "com.google.external-dependency-manager": "1.2.187"
+  },
+  "author": {
+    "name": "NebulaSoft",
+    "url": "https://github.com/HoNgocThaiGameDev/GameFrameWorkPackage"
+  },
+  "license": "MIT"
+}

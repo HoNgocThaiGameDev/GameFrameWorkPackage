@@ -1,5 +1,78 @@
 {
   "changedExistingGuids": [],
   "missingMeta": [],
-  "duplicateGuids": {}
+  "duplicateGuids": {},
+  "retainedMigratedGuids": 634,
+  "intentionallyRetiredGuids": [
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/Inspectors/ProxyMenuManager.cs",
+      "guid": "8d5313a9f9e1b4bcdb89c991f700da78",
+      "reason": "Unused upstream promotion/settings placeholder or commented-out installer"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/Inspectors/ProxySettingsProvider.cs",
+      "guid": "c3cf9ccd372c74ed1a07c9da30675268",
+      "reason": "Unused upstream promotion/settings placeholder or commented-out installer"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/Inspectors/InstallPath.cs",
+      "guid": "ccdff37e3ee3d41f794ef3d1b107b01d",
+      "reason": "Unused upstream promotion/settings placeholder or commented-out installer"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/PackageServices/AssetPackageDependencyResolver.cs",
+      "guid": "5aafeb5c45eb14356b966fa280363556",
+      "reason": "Unused upstream promotion/settings placeholder or commented-out installer"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeArrayBuffer.cs",
+      "guid": "a52488425b5bc4c80b4bb039aadb50c0",
+      "reason": "Unused Essential Kit Java binding; no matching Java implementation is distributed with Ads"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeErrorInfo.cs",
+      "guid": "1e539da62bb21417e9d35885ea7a66e8",
+      "reason": "Unused Essential Kit Java binding; no matching Java implementation is distributed with Ads"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Runtime/NativePlugins/Android/Common/NativeErrorInfoExtensions.cs",
+      "guid": "91d2713f2f415490881b49d41d2374bd",
+      "reason": "Unused Essential Kit Java binding; no matching Java implementation is distributed with Ads"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/Inspectors",
+      "guid": "d402a199f95044159bdc2107cdcd3334",
+      "reason": "Empty promotion-only assembly/folders or unused upstream logo"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/NebulaSoft.CoreLibrary.Editor.Experimental.asmdef",
+      "guid": "894a53a1f4f2e4ecd8784477b7c79b98",
+      "reason": "Empty promotion-only assembly/folders or unused upstream logo"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental/PackageServices",
+      "guid": "eb5fe327595d0453e96752fdceb6dced",
+      "reason": "Empty promotion-only assembly/folders or unused upstream logo"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/CoreLibrary/Editor/Experimental",
+      "guid": "3e4381b029b7441f28679a1978aee2bf",
+      "reason": "Empty promotion-only assembly/folders or unused upstream logo"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/AdsKit/EditorResources/Textures/logo.png",
+      "guid": "37129a3ead4094b2fade6df71b94232e",
+      "reason": "Empty promotion-only assembly/folders or unused upstream logo"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/AdsKit/EditorResources/Textures",
+      "guid": "e4ad6a9a747174fec81c3bc12f1f5539",
+      "reason": "Empty promotion-only assembly/folders or unused upstream logo"
+    },
+    {
+      "path": "Assets/Plugins/NebulaSoft/AdsKit/Resources/Internal/TapjoyUnity.prefab",
+      "guid": "4a5c73817c3d14121b6ccac362e84ce0",
+      "reason": "Unused upstream Tapjoy placeholder has missing external scripts; no Tapjoy SDK or references in this template"
+    }
+  ]
 }

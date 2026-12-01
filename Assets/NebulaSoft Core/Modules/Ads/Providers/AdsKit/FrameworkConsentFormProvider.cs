@@ -1,6 +1,6 @@
 #if MODULE_ADSKIT
-using VoxelBusters.AdsKit;
-using VoxelBusters.CoreLibrary;
+using NebulaSoft.AdsKit;
+using NebulaSoft.CoreLibrary;
 
 namespace NebulaSoft
 {
@@ -14,7 +14,7 @@ namespace NebulaSoft
         {
             bool allowed = ConsentData.IsConsentGiven && ConsentData.Provider?.CanRequestAds == true;
             return new ApplicationPrivacyConfiguration(
-                usageConsent: VoxelBusters.CoreLibrary.ConsentStatus.NotDetermined,
+                usageConsent: NebulaSoft.CoreLibrary.ConsentStatus.NotDetermined,
                 isAgeRestrictedUser: IsAgeRestrictedUser,
                 canRequestAds: allowed,
                 usesExternalCmp: true,

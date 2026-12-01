@@ -1,0 +1,29 @@
+#if UNITY_EDITOR
+using NebulaSoft.CoreLibrary;
+
+namespace NebulaSoft.AdsKit.Editor.Clients
+{
+    public class LevelPlayAsset : AdNetworkAssetInfo
+    {
+       #region Constructors
+
+       public LevelPlayAsset()
+            : base(networkId: AdNetworkServiceId.kLevelPlay,
+                   name: "Level Play",
+                   description: "Created by the leading mobile game engine Unity and Iron Source.",
+                   importPaths: new string[]
+                   {
+                       "Packages/com.unity.services.levelplay@9.3.0", // 9.3.0 from 9.2.0 from 8.7.0
+                       $"{AdsKitSettings.Package.GetEditorResourcesPath()}/Packages/LevelPlayAdapter.unitypackage",
+                   },
+                   installPaths: new string[]
+                   {
+                       "Packages/com.unity.services.levelplay",
+                       $"{AdsKitSettings.Package.GetGeneratedPath()}/LevelPlay",
+                   })
+        { }
+
+        #endregion
+    }
+}
+#endif

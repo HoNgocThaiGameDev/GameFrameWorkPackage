@@ -1,0 +1,21 @@
+{
+  "name": "com.nebulasoft.corelibrary",
+  "displayName": "NebulaSoft Ads Core Library",
+  "version": "1.0.7",
+  "unity": "2018.3",
+  "description": "Core Library is a foundation library that provides useful datatypes, design patterns and utility methods.",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "2.0.0"
+  },
+  "keywords": [
+    "nebulasoft",
+    "unity",
+    "core-library"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "NebulaSoft",
+    "url": "https://github.com/HoNgocThaiGameDev/GameFrameWorkPackage"
+  },
+  "documentationUrl": "https://github.com/HoNgocThaiGameDev/GameFrameWorkPackage/blob/experiment-ads-module/docs/ads-fork.md"
+}

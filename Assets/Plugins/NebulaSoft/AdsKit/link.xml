@@ -1,0 +1,8 @@
+﻿<linker>
+  <assembly fullname="NebulaSoft.AdsKit" preserve="all">
+  </assembly>
+
+  <assembly fullname="Assembly-CSharp-firstpass">
+    <namespace fullname="NebulaSoft.AdsKit.Adapters" preserve="all" />
+  </assembly>
+</linker>

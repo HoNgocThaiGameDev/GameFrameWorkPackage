@@ -27,7 +27,7 @@ namespace NebulaSoft.Tests
             var config = AssetDatabase.LoadAssetAtPath<AdsModuleSettings>("Assets/Project Files/Data/Monetization/Ads/AdsModuleSettings.asset");
             Assert.That(config.Provider, Is.TypeOf<AdsKitProviderConfig>());
             Assert.That(config.ValidateSettings(), Is.Empty);
-            Assert.That(VoxelBusters.AdsKit.AdsKitSettings.Instance.ForceTestMode, Is.True);
+            Assert.That(NebulaSoft.AdsKit.AdsKitSettings.Instance.ForceTestMode, Is.True);
             // Enable all formats for this test without changing the template's placement assets.
             var definitions = config.Catalog.CreateDefinitions().Select(p => new AdPlacementDefinition(p.Id, p.Format, true, true)).ToArray();
             var failures = new System.Collections.Generic.List<string>();
@@ -37,17 +37,17 @@ namespace NebulaSoft.Tests
                 service.SetConsentAllowed(true);
                 var init = service.InitializeAsync(timeout.Token);
                 while (!init.IsCompleted && !timeout.IsCancellationRequested) { EditorApplication.QueuePlayerLoopUpdate(); service.Tick(); yield return null; }
-                Assert.That(init.IsCompleted, Is.True, "SDK initialization timed out. SDK ready: " + VoxelBusters.AdsKit.AdsManager.IsInitialised + "; frames: " + Time.frameCount);
+                Assert.That(init.IsCompleted, Is.True, "SDK initialization timed out. SDK ready: " + NebulaSoft.AdsKit.AdsManager.IsInitialised + "; frames: " + Time.frameCount);
                 Assert.That(init.Result, Is.True, "SDK initialization failed. " + string.Join("\n", failures));
                 service.ShowBanner(config.Banner);
-                while ((VoxelBusters.AdsKit.AdsManager.GetAdPlacementState(config.Banner.Id) != VoxelBusters.AdsKit.AdPlacementState.Showing || service.GetState(config.Interstitial) != AdState.Ready ||
+                while ((NebulaSoft.AdsKit.AdsManager.GetAdPlacementState(config.Banner.Id) != NebulaSoft.AdsKit.AdPlacementState.Showing || service.GetState(config.Interstitial) != AdState.Ready ||
                         service.GetState(config.Rewarded) != AdState.Ready) && !timeout.IsCancellationRequested)
                 { EditorApplication.QueuePlayerLoopUpdate(); service.Tick(); yield return null; }
-                Assert.That(service.GetState(config.Interstitial), Is.EqualTo(AdState.Ready), "SDK state: " + VoxelBusters.AdsKit.AdsManager.GetAdPlacementState(config.Interstitial.Id) + "; frame " + Time.frameCount + "; " + string.Join("\n", failures));
-                Assert.That(service.GetState(config.Rewarded), Is.EqualTo(AdState.Ready), "SDK state: " + VoxelBusters.AdsKit.AdsManager.GetAdPlacementState(config.Rewarded.Id));
-                Assert.That(VoxelBusters.AdsKit.AdsManager.GetAdPlacementState(config.Banner.Id), Is.EqualTo(VoxelBusters.AdsKit.AdPlacementState.Showing));
+                Assert.That(service.GetState(config.Interstitial), Is.EqualTo(AdState.Ready), "SDK state: " + NebulaSoft.AdsKit.AdsManager.GetAdPlacementState(config.Interstitial.Id) + "; frame " + Time.frameCount + "; " + string.Join("\n", failures));
+                Assert.That(service.GetState(config.Rewarded), Is.EqualTo(AdState.Ready), "SDK state: " + NebulaSoft.AdsKit.AdsManager.GetAdPlacementState(config.Rewarded.Id));
+                Assert.That(NebulaSoft.AdsKit.AdsManager.GetAdPlacementState(config.Banner.Id), Is.EqualTo(NebulaSoft.AdsKit.AdPlacementState.Showing));
                 service.Tick();
-                var size = VoxelBusters.AdsKit.AdsManager.AdMob.GetAdViewProxy(config.Banner.Id).Size;
+                var size = NebulaSoft.AdsKit.AdsManager.AdMob.GetAdViewProxy(config.Banner.Id).Size;
                 if (size.HasValue && size.Value.x > 0 && size.Value.y > 0)
                 {
                     Assert.That(service.Banner.IsVisible, Is.True);
@@ -85,11 +85,11 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
-using VoxelBusters.AdsKit;
-using VoxelBusters.CoreLibrary;
+using NebulaSoft.AdsKit;
+using NebulaSoft.CoreLibrary;
 using Assert = NUnit.Framework.Assert;
-using SdkAds = VoxelBusters.AdsKit.AdsManager;
-using SdkType = VoxelBusters.AdsKit.AdType;
+using SdkAds = NebulaSoft.AdsKit.AdsManager;
+using SdkType = NebulaSoft.AdsKit.AdType;
 
     public sealed class AdsForkSdkPlayModeTests
     {

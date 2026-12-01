@@ -1,6 +1,6 @@
-# NebulaSoft Ads fork: 2.3.0-nebulasoft.2
+# NebulaSoft Ads fork: 2.3.0-nebulasoft.3
 
-Internal Assets-based fork of AdsKit 2.3.0. Unity baseline: **6000.6.8f1**. Upstream namespaces, assemblies, resource names and existing GUIDs are retained. The studio maintains this version; it does not claim exclusive authorship of upstream code.
+Internal Assets-based fork of AdsKit 2.3.0. Unity baseline: **6000.6.8f1**. The maintained SDK uses `NebulaSoft.AdsKit` / `NebulaSoft.CoreLibrary` namespaces and assemblies under `Assets/Plugins/NebulaSoft`. Existing retained asset GUIDs and resource names are preserved. The studio maintains this version; it does not claim exclusive authorship of upstream code.
 
 ## Source and dependency ownership
 
@@ -39,15 +39,25 @@ No Ads keeps the existing save key `advertisement_forced_ad` and permanent `-1` 
 
 ## Editor, no-code and sample
 
-Open **Window → Voxel Busters → Ads Kit → Open Settings**, or **Edit → Project Settings → Voxel Busters → Ads Kit**. This reuses the unchanged original 2.3.0 inspector: General/Services/Help, placement rows with Auto Load and banner options, network configuration panels, app/ad-unit IDs, network preferences and test devices. The version suffix identifies the maintained fork. The audit checks inspector/drawer/menu entry files against pinned upstream hashes.
+Open **Window → NebulaSoft → Ads → Open Settings**, or **Edit → Project Settings → NebulaSoft → Ads**. The NebulaSoft Ads header uses an NS badge and studio maintainer line; Help links to local framework documentation and third-party notices; original source credit and licenses are retained in those notices. The original 2.3.0 configuration controls remain: General/Services/Help, placement rows with Auto Load and banner options, network configuration panels, app/ad-unit IDs, network preferences and test devices. The version suffix identifies the maintained fork. The audit checks inspector/drawer/menu entry files against pinned upstream hashes after explicit namespace/header/help/menu substitutions.
 
-The existing framework AdsSettings, AdsModuleSettings and AdsKitProviderConfig inspectors reuse that same inspector when AdsKit is selected. Framework integration and legacy aliases are collapsed underneath; no second catalog/mapping edit is required. **Window → NebulaSoft → Ads → Open Settings** opens the same Project Settings page. Diagnostic state and SDK debuggers are separate at **Window → NebulaSoft → Ads → Advanced → Diagnostics**.
+The existing framework AdsSettings, AdsModuleSettings and AdsKitProviderConfig inspectors reuse that same inspector when AdsKit is selected. Framework integration and legacy aliases are collapsed underneath; no second catalog/mapping edit is required. Diagnostic state and SDK debuggers are separate at **Window → NebulaSoft → Ads → Advanced → Diagnostics**.
 
-Original no-code component classes/GUIDs and menus are retained under **Add Component → Voxel Busters → Ads Kit**. A configured AdsModule installs the bridge, so actions share its consent, No Ads and fullscreen policies. Initialise starts/awaits that service after startup consent; Load forwards the component's options asset. New original placement names work directly. Components retain their upstream path when no host bridge is installed. Video and Rewarded Interstitial keep their original SDK type/priority lists; host contracts classify them as interstitial and rewarded respectively. Serialized reward events retain SDK amount/type when supplied; unavailable metadata is reported as unavailable, not invented.
+Original no-code component classes/GUIDs are retained; their menus are under **Add Component → NebulaSoft → Ads**. A configured AdsModule installs the bridge, so actions share its consent, No Ads and fullscreen policies. Initialise starts/awaits that service after startup consent; Load forwards the component's options asset. New original placement names work directly. Components retain their upstream path when no host bridge is installed. Video and Rewarded Interstitial keep their original SDK type/priority lists; host contracts classify them as interstitial and rewarded respectively. Serialized reward events retain SDK amount/type when supplied; unavailable metadata is reported as unavailable, not invented.
 
 Open **Ads Fork Validation.unity** under Example 04 - Ads. It derives banner, interstitial and rewarded placements from the shared original Ads Kit settings and existing Google test inventory. It has its own UMP startup, manual load/show buttons, event trace, privacy options and an in-memory No Ads QA switch. Run the scene by itself with an Android/iOS Editor target. It is a developer sample, not an IAP entitlement implementation. SDK configuration remains shared with the template; select/configure MAX or LevelPlay in SDK settings before testing those backends.
 
 Banner spacers use positive display-pixel measurements supplied by the provider. Unknown geometry reserves no invented height. Arbitrary banner placement, native safe-area behavior and backend-specific dimensions require device verification; Editor simulation is insufficient evidence.
+
+## Namespace and asset migration (.3)
+
+The plugin root moved from `Assets/Plugins/VoxelBusters` to `Assets/Plugins/NebulaSoft`, keeping each retained `.meta` GUID. Assembly names and namespace prefixes changed to `NebulaSoft.AdsKit` / `NebulaSoft.CoreLibrary`; framework references, link.xml, serialized editor class IDs and `ENABLE_NEBULASOFT_ADS_KIT` were updated together. The bundled adapter unitypackages contain the migrated paths and source, so installing a network cannot restore the old directory.
+
+`MovedFrom` metadata records 74 original type/assembly identities. These old strings are intentional migration data, not active namespaces. Copyright comments, upstream source URLs, license/provenance records, audit comparisons and migration tests retain original names. The current package metadata identifies NebulaSoft as maintainer; third-party notices identify the upstream author.
+
+When upgrading a project from .2, replace/move the old SDK tree with its `.meta` files; do not leave both trees installed. Custom scripts and assembly references using the old API prefix must be updated to `NebulaSoft`. Existing placement resource assets remain at their original Resources paths. The export targets an existing framework template; use the repository migration commit for the complete change including ProjectSettings and resource metadata.
+
+`output/AdsKitFork/namespace-migration.json` records renamed types, retained GUIDs, reference files and intentional removals. The local pre-migration checkpoint is `Library/AdsKitFork/Before-namespace-migration.zip`. Roll back the whole migration together; restoring only an asmdef or the folder name will create inconsistent references.
 
 ## Reuse, upgrade and rollback
 
@@ -55,21 +65,21 @@ Banner spacers use positive display-pixel measurements supplied by the provider.
 2. Install SDKs from their recorded official sources, keeping one EDM4U installation. LevelPlay is pinned in `Packages/manifest.json`; MAX import excludes its duplicate resolver. Do not install cross-mediation adapters automatically.
 3. Import the fork/integration while retaining `.meta` files. Assign the game's SDK settings, platform app/unit IDs, CMP vendors and privacy options entry point. Configure `AdsModuleSettings` in Project Init Settings.
 4. Run configuration validation and all Ads/Consent tests. Test device callbacks, reward/close, background/resume, orientation, safe area, No Ads and consent changes before release.
-5. For an update, compare with the pinned source, review upstream changes and merge only intentional changes. Preserve GUIDs and namespace/assembly identities. Update the manifest, notices, changelog and dependency locks together.
+5. For an update, compare with the pinned source, review upstream changes and merge only intentional changes. Preserve retained GUIDs and the current NebulaSoft namespace/assembly identities. Update the manifest, notices, changelog and dependency locks together.
 6. Rebuild adapter archives after editing generated adapters, then record and verify the reviewed inventory:
 
 ```powershell
 python -X utf8 tools/AdsKitFork/repack_adapters.py
 python -X utf8 tools/AdsKitFork/audit_fork.py --record
 python -X utf8 tools/AdsKitFork/audit_fork.py
-python -X utf8 tools/AdsKitFork/audit_fork.py --export output/AdsKitFork/nebula-ads-2.3.0-nebulasoft.2.zip
+python -X utf8 tools/AdsKitFork/audit_fork.py --export output/AdsKitFork/nebula-ads-2.3.0-nebulasoft.3.zip
 ```
 
 The initial checkpoint is `Library/AdsKitFork/Before-nebulasoft.1.zip`. Rollback the Ads/Consent integration, settings and SDK/package pins together from a reviewed version. Preserve unrelated user changes. Do not import the unpatched upstream adapter archives over this fork.
 
 ## Release verification
 
-Verified on 2026-12-01: **137/137 selected Unity tests passed** on the Android Editor target, including eight original-authoring/no-code option regressions, real SDK Editor simulations for AdMob, MAX and LevelPlay, routing/consent/no-code regressions, IAP, Save and scene smoke tests. Both template and validation sample configuration validation passed. Existing upstream GUIDs are unchanged and no duplicate GUIDs were found.
+Verified on 2026-12-02: **141/141 selected Unity tests passed** on the Android Editor target, including four namespace/asset migration checks, eight original-authoring/no-code option regressions, real SDK Editor simulations for AdMob, MAX and LevelPlay, routing/consent/no-code regressions, IAP, Save and scene smoke tests. Both template and validation sample configuration validation passed. The migration retained 634 asset GUIDs; 14 unused assets/folders were intentionally retired. No duplicate GUIDs were found. All 23 retained SDK prefabs load without missing scripts, no VoxelBusters assembly is loaded, and no old vendor menu or settings provider is registered.
 
 Automated evidence belongs in `output/AdsKitFork/verification.json`. **No player build was run, as requested by the user.** A passing Editor suite proves the exercised managed/simulation behavior. Android IL2CPP/AAB, iOS export/archive, physical-device delivery, consent presentation, native geometry and fresh-project native integration remain unverified release gates. No Android device was attached and this Windows Editor has no iOS support module or Xcode. The legacy standalone ModuleAudit harness also cannot compile because its existing source list omits `IIAPStore`; Unity's actual IAP regression tests passed.
 

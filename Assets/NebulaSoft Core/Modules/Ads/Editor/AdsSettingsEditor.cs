@@ -43,7 +43,7 @@ namespace NebulaSoft
             {
                 serializedObject.Update();
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("moduleSettings"));
-                EditorGUILayout.HelpBox("Provider integration and gameplay presentation settings. Configure Ads Kit networks and placements in Window > Voxel Busters > Ads Kit > Open Settings.", MessageType.Info);
+                EditorGUILayout.HelpBox("Provider integration and gameplay presentation settings. Configure networks and placements in Window > NebulaSoft > Ads > Open Settings.", MessageType.Info);
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("noAdsRewardSprite"));
 #if MODULE_ADSKIT
                 if (module == null || !(module.Provider is AdsKitProviderConfig))

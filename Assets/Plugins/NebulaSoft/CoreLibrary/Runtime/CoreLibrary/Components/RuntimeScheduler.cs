@@ -1,0 +1,68 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+
+namespace NebulaSoft.CoreLibrary
+{
+    
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "VoxelBusters.CoreLibrary", "VoxelBusters.CoreLibrary", "RuntimeScheduler")]
+    internal class RuntimeScheduler : PrivateSingletonBehaviour<RuntimeScheduler>, IScheduler
+	{
+        #region Fields
+
+        private event Callback UpdateEvent;  
+
+        #endregion
+
+        #region Static methods
+
+        public static RuntimeScheduler Initialize()
+        {
+            return GetSingleton();
+        }
+
+        #endregion
+
+        #region Unity methods
+
+        private void Update()
+        {
+            SendUpdateEvent();
+        }
+
+        #endregion
+
+        #region Private methods
+
+        private void SendUpdateEvent()
+        {
+            UpdateEvent?.Invoke();
+        }
+
+        #endregion
+
+        #region IScheduler implementation
+
+        event Callback IScheduler.Update
+        {
+            add { UpdateEvent += value; }
+            remove { UpdateEvent -= value; }
+        }
+
+        void IScheduler.StartCoroutine(IEnumerator routine)
+        {
+            StartCoroutine(routine);
+        }
+
+        void IScheduler.StopCoroutine(IEnumerator routine)
+        {
+            StopCoroutine(routine);
+        }
+
+        void IScheduler.StopAllCoroutines()
+        {
+            StopAllCoroutines();
+        }
+
+        #endregion
+    }
+}
