@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.0 — 2026-12-01
+
+IAP store adapters: purchasing SDKs become plug-ins. Public APIs and overloads are kept; projects without a store asset behave as before.
+
+- New assembly `NebulaSoft.Purchasing.Contracts` with the store port `IIAPStore`, SDK-free models (`StoreProductDefinition`, `StoreProductInfo`, `StorePurchase`, `StorePurchaseFailure`, `StoreRestoreResult`) and `IAPStoreConfig`, a ScriptableObject that creates an adapter. `ProductType` and `PurchaseFailureReason` moved into it (same namespace, same GUIDs).
+- `IAPSettings.StoreConfig` selects the adapter by asset. `IAPManager.Init(IAPSettings, IIAPStore)` injects a store from code (tests, QA builds, custom startup). `IAPManager.StoreId` reports the active adapter. With no store asset the existing define-based selection is used.
+- `IAPStoreWrapper` connects any adapter to `IAPManager` and owns the framework rules: grant and save before confirming, deduplicate by transaction, leave failed grants and unknown products unconfirmed for redelivery, restore entitlements without granting again, analytics without `MODULE_IAP`, and the loading panel.
+- New assembly `NebulaSoft.Purchasing.Simulated` with `SimulatedIAPStore` and its config asset: the reference adapter and test double. It redelivers unconfirmed orders, replays owned products on restore and can simulate connection and purchase failures.
+- `ProductData(StoreProductInfo)` constructor for adapter metadata.
+- Docs: `docs/iap-module.md` explains how to add an IAP SDK without editing the core.
+- Tests: new `IAPStorePortTests` (7) inject the store through the public API instead of reflection on `IAPManager`.
+
+Validation: runtime, Editor and test assemblies compile with 0 errors, including the two new assemblies. `SimulatedIAPStore` checks passed 15/15 outside Unity. Not yet run: the Unity EditMode suite. The Unity IAP 4/5 wrappers are unchanged and still use the earlier `IAPWrapper` path because the Unity Purchasing package is not installed in this project, so their migration could not be compiled here.
+
 ## 1.5.1 — 2026-12-01
 
 Lives fixes. Public APIs are kept; new members are additive.

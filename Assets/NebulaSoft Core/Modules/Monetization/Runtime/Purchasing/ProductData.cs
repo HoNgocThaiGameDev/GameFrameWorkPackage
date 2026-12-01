@@ -38,6 +38,17 @@ namespace NebulaSoft
             IsSubscribed = false;
         }
 
+        /// <summary>Store metadata from any <see cref="IIAPStore"/> adapter.</summary>
+        public ProductData(StoreProductInfo info)
+        {
+            if (info == null) throw new System.ArgumentNullException(nameof(info));
+            ProductType = info.Type;
+            Price = info.Price;
+            ISOCurrencyCode = info.IsoCurrencyCode;
+            LocalizedPriceString = info.LocalizedPrice;
+            IsSubscribed = info.IsSubscribed;
+        }
+
         public string GetLocalPrice()
         {
             if (!string.IsNullOrWhiteSpace(LocalizedPriceString))

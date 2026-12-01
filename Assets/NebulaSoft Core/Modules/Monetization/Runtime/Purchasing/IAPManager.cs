@@ -56,6 +56,7 @@ namespace NebulaSoft
 
         private static IAPSettings settings;
         private static IAPWrapper wrapper;
+        private static IIAPStore injectedStore;
         private static Save save;
         private static bool hasModuleConfiguration;
         // Set once startup asks the store to connect (after the consent stage). Reconnects are
@@ -96,6 +97,19 @@ namespace NebulaSoft
             initializationRequested = true;
             StartInitialization();
         }
+
+        /// <summary>Starts IAP with a store created by the caller (a custom SDK adapter, a QA store
+        /// or a test double) instead of <see cref="IAPSettings.StoreConfig"/>. The caller keeps
+        /// ownership: the store is reused for reconnects and disposed by the caller.</summary>
+        public static void Init(IAPSettings iapSettings, IIAPStore store)
+        {
+            if (store == null) throw new System.ArgumentNullException(nameof(store));
+            if (!IsInitialized && !IsInitializing) injectedStore = store;
+            Init(iapSettings);
+        }
+
+        /// <summary>Id of the active store adapter ("unity-iap", "simulated", ...), or the legacy wrapper type name.</summary>
+        public static string StoreId => (wrapper as IAPStoreWrapper)?.Store.Id ?? wrapper?.GetType().Name;
 
         /// <summary>Number of store connection failures since the last successful initialization.</summary>
         public static int FailedInitializationAttempts => failedInitializationAttempts;
@@ -146,7 +160,7 @@ namespace NebulaSoft
                 save = SaveController.GetSaveObject<Save>("iapGlobalSave");
                 foreach (var item in settings.StoreItems ?? new IAPItem[0]) item.Init();
                 wrapper?.Dispose();
-                wrapper = GetPlatformWrapper();
+                wrapper = CreateWrapper();
                 await wrapper.Init(settings);
                 IAPIntegration.TryFlushPendingTransactions();
             }
@@ -444,6 +458,26 @@ namespace NebulaSoft
             }
         }
 
+        // Store selection: injected store, then the configured adapter asset, then the built-in
+        // define-based wrapper so projects without a store asset keep their current behavior.
+        private static IAPWrapper CreateWrapper()
+        {
+            if (injectedStore != null) return new IAPStoreWrapper(injectedStore, ownsStore: false);
+
+            IAPStoreConfig storeConfig = settings.StoreConfig;
+            if (storeConfig != null)
+            {
+                var problems = storeConfig.Validate();
+                if (problems != null && problems.Count > 0)
+                    throw new System.InvalidOperationException("Invalid IAP store configuration:\n" + string.Join("\n", problems));
+                IIAPStore store = storeConfig.CreateStore();
+                if (store == null) throw new System.InvalidOperationException(storeConfig.name + " did not create a store.");
+                return new IAPStoreWrapper(store);
+            }
+
+            return GetPlatformWrapper();
+        }
+
         private static IAPWrapper GetPlatformWrapper()
         {
 #if MODULE_IAP
@@ -467,6 +501,7 @@ namespace NebulaSoft
             IsRestoreInProgress = false;
             ActivePurchaseKey = null;
             wrapper = null;
+            injectedStore = null;
             settings = null;
             save = null;
             hasModuleConfiguration = false;

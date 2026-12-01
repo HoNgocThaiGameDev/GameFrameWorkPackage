@@ -1,0 +1,7 @@
+{
+    "name": "NebulaSoft.Purchasing.Contracts",
+    "rootNamespace": "NebulaSoft",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

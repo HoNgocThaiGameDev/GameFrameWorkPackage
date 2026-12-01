@@ -13,6 +13,10 @@ namespace NebulaSoft
         public bool UseFakeStore => useFakeStore;
         [SerializeField] FakeStoreMode fakeStoreMode;
         public FakeStoreMode FakeStoreMode => fakeStoreMode;
+        [SerializeField, Tooltip("Store adapter asset. Leave empty to keep the built-in selection (Unity IAP with MODULE_IAP, otherwise the dummy store).")]
+        IAPStoreConfig storeConfig;
+        /// <summary>Store adapter used by IAPManager. Null keeps the built-in selection.</summary>
+        public IAPStoreConfig StoreConfig => storeConfig;
         [SerializeField, Hide] IAPItem[] storeItems;
         public IAPItem[] StoreItems => storeItems;
 

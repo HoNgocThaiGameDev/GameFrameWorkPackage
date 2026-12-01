@@ -45,6 +45,31 @@ Adapters use persistent transaction deduplication. Mobile/editor purchase saves 
 
 Custom Reward implementations must complete state changes synchronously and avoid partially mutating state before throwing. A multi-reward set that throws after earlier rewards changed state is not automatically rolled back; keep reward operations reliable or idempotent. Arbitrary external side effects are not an atomic transaction with the local save. Local purchase records do not restore consumed currency after reinstall or establish server-authoritative receipt validation.
 
+## Store adapters (add an IAP SDK without editing core)
+
+Since 1.6.0 the store is a plug-in. The core (`IAPManager`, rewards, saves, deduplication, analytics, loading panel) talks to one port, `IIAPStore`, in the `NebulaSoft.Purchasing.Contracts` assembly. Each SDK lives in its own assembly that references only the contracts.
+
+Store selection, first match wins:
+1. A store passed in code: `IAPManager.Init(settings, store)` (tests, QA, custom startup). The caller owns and disposes it.
+2. **Store Config** on IAP Settings: any `IAPStoreConfig` asset, for example **Create > NebulaSoft > IAP Stores > Simulated Store**.
+3. Empty Store Config: the built-in selection below (Unity IAP with `MODULE_IAP`, otherwise the dummy store). Existing projects keep working unchanged.
+
+To add an SDK (RevenueCat, a native store, another IAP package):
+1. Create a folder with an asmdef that references `NebulaSoft.Purchasing.Contracts` and the SDK. Add `defineConstraints` (for example `MODULE_REVENUECAT`) so the folder is skipped when the SDK is not installed.
+2. Implement `IIAPStore`: `Initialize` → `Initialized` / `InitializationFailed`; `Purchase` → `PurchasePending` or `PurchaseFailed`; `ConfirmPurchase` acknowledges the order; `RestorePurchases` replays owned products as `PurchasePending` with `isRestored: true`, then `RestoreFinished`; `GetProduct` returns price and ownership. Raise events on the main thread. Never grant rewards in the adapter.
+3. Implement an `IAPStoreConfig` subclass that returns the adapter from `CreateStore()` and reports problems from `Validate()`.
+4. Create the asset and assign it to **Store Config** on IAP Settings.
+
+Rules the core applies to every adapter:
+- Rewards are granted and saved before `ConfirmPurchase`. If the grant or save fails the order stays unconfirmed, and the store must deliver it again later (normally on the next `Initialize`).
+- Grants are deduplicated by `SHA-256(transactionId) + ":" + storeProductId`, the same identity the Unity IAP 5 adapter uses, so switching adapters for the same store does not grant old orders twice.
+- Restored purchases only restore entitlements (`RestoreReward`) of non-consumables; they never grant rewards again.
+- Unknown products are logged and left unconfirmed.
+
+`SimulatedIAPStore` (assembly `NebulaSoft.Purchasing.Simulated`) is the reference adapter and the test double: it redelivers unconfirmed orders, replays owned products on restore, and can simulate connection or purchase failures. See `IAPStorePortTests`.
+
+The Unity IAP 4/5 wrappers still use the earlier `IAPWrapper` path. Moving them onto `IIAPStore` needs the Unity Purchasing package installed so the adapter can be compiled and tested.
+
 ## Testing and optional SDK
 
 Without Unity Purchasing the framework selects DummyIAPWrapper. With IAP 5, Use Fake Store also selects Dummy; the legacy Fake Store UI mode only applies to the IAP 4 adapter. It simulates completion and does not contact a store. Test data should use separate local saves.

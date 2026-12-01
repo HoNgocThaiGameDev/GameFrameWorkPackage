@@ -1,0 +1,9 @@
+{
+    "name": "NebulaSoft.Purchasing.Simulated",
+    "rootNamespace": "NebulaSoft",
+    "references": [
+        "NebulaSoft.Purchasing.Contracts"
+    ],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}
