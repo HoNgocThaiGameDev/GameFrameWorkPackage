@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.2 — 2026-12-01
+
+- Removed `IDFALoadingTask` and `ConsentRequirementStatus` from `Modules/Consent/Runtime`; nothing referenced them in code or assets. `IDFALoadingTask` was an older copy of `ATTTaskBehavior` that called the missing `AdsManager.IsIDFADetermined()` and would have broken iOS builds once `MODULE_IDFA` was enabled. The iOS tracking prompt stays handled by `ATTTaskBehavior` on the SDKs prefab.
+
+Validation: all assemblies compile with 0 errors. Not yet run: the Unity EditMode suite.
+
 ## 1.9.1 — 2026-12-01
 
 Folder reorganization. Files moved with their `.meta` files, so GUIDs, assembly names, namespaces and class names are unchanged; assets and prefabs need no edits.

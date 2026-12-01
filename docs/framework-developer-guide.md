@@ -4,7 +4,7 @@
 
 Tài liệu cho developer và technical designer. Bản framework gốc dùng InitModule, không dùng DI container. Đối chiếu README, tài liệu Ads/IAP/Save và source trong dự án ngày 11/10/2026.
 
-Unity 6000.6.8f1 | Framework 1.9.1 | Init > Menu > Game
+Unity 6000.6.8f1 | Framework 1.9.2 | Init > Menu > Game
 
 Ads Kit 2.3.0 | Google Mobile Ads 11.0.0 | EDM4U 1.2.187
 
